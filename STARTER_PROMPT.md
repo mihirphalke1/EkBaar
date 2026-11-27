@@ -15,7 +15,7 @@ Then run the build on autopilot, phase by phase from docs/BUILD_PLAN.md, through
 - Pause only at the MIHIR CHECK points in BUILD_PLAN (tell me exactly what to look at), before you hit a usage limit (run /handoff first so nothing is lost), or if a non-negotiable in CLAUDE.md cannot be met. Otherwise keep going.
 - Keep your messages to me short. The detail belongs in LOGS.md and docs/STATE.md.
 
-The goal is a product that wins: it must start with `docker compose up` and no keys, look and feel like something an ASHA could use today, use Wispr Flow for real (the Flow app types into the Bolo box, and our mic uses the Wispr Flow API when WISPR_API_KEY is set), compute money only with code from the NHM rulebook, and ship with a simple README, a 5-slide deck PDF and a demo script. Begin.
+The goal is a product that wins: it must start with `docker compose up` and no keys, look and feel like something an ASHA could use today, use Wispr Flow for real (the Flow app's bubble and desktop app type into the Bolo and remark boxes; our mic uses the browser Web Speech API), compute money only with code from the NHM rulebook, and ship with a simple README, a 5-slide deck PDF and a demo script. Begin.
 ```
 
 ## After that, you mostly type one of these

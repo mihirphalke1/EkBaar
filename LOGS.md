@@ -31,3 +31,20 @@ Entry format:
 **For Sunita:** No direct user impact yet; the app opens with one command and no keys.
 **Next:** Phase 2 rules engine.
 - 2026-11-27 17:03 IST · commit · feat: phase 1 foundation
+
+## 2026-11-27 17:04 IST · pm · verified scaffold-release (Phase 1)
+**Did:** Checked Phase 1 claims myself.
+**How it works:** The app shell builds, runs in Docker on port 3000 with no .env, and shows the seeded beneficiary count from the browser database.
+**Files:** none (verification only)
+**Checked:** npx tsc --noEmit -> clean; npm test -> 2 passed; bash scripts/verify.sh -> VERIFY_OK (6/6, Playwright smoke passed against container)
+**For Sunita:** The app opens with demo data on first load, with no setup.
+**Next:** Finish the Wispr Flow API removal in docs, commit, then MIHIR CHECK C1.
+
+## 2026-11-27 17:05 IST · pm · Wispr Flow API dropped; app dictation only
+**Did:** Removed the Wispr Flow API layer by Mihir's decision (no API access): no /api/transcribe, no WISPR_API_KEY, no WAV encoder. Rewrote CLAUDE.md rule 8 and all specs, agent files and final-check.sh to match. Marked Phase 1 DONE.
+**How it works:** Wispr Flow is used as the app: its phone bubble or desktop app types the ASHA's words into our normal text box, and we read the box after a short pause. Our own mic uses the browser's built-in speech recognition (Hindi, Marathi). Both end in the same parser. Gemini is the only optional key; with no keys the app still runs fully on rules.
+**Files:** CLAUDE.md, docs/*.md (WISPR_FLOW, BUILD_PLAN, UI_SPEC, README_SPEC, DECK_SPEC, DEMO_SCRIPT, DEPLOY, REFERENCES, STATE, PRODUCT_BRIEF, PARSER_SPEC, DESIGN_FOR_SUNITA), .claude/agents/*.md, START_HERE.md, KICKOFF_PROMPTS.md, STARTER_PROMPT.md, scripts/final-check.sh
+**Checked:** grep WISPR_API_KEY|transcribe|lib/audio -> no hits outside LOGS.md; deck has one future-work line
+**For Sunita:** She taps the Wispr Flow bubble and speaks; the words land in the Bolo box. If the phone mic is blocked she gets a kind message pointing her to the bubble or typing.
+**Next:** MIHIR CHECK C1, then Phase 2 Rules engine.
+- 2026-11-27 17:05 IST · commit · chore: use Wispr Flow app dictation only

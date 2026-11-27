@@ -38,22 +38,22 @@ Panels:
 
 ## Slide 3: HOW IT WORKS AND WHY IT IS SAFE
 Headline pill: "**Speech in, checked record out.** The AI only listens; plain code decides money and safety."
-Left: flow diagram drawn with HTML boxes and arrows (text in boxes): Wispr Flow app bubble / in-app mic via Wispr Flow API (with her names as context) / keyboard -> Bolo box -> Understand (Gemini if key, offline rule parser always) -> Read-back and "haan" -> Registers (ANC, HBNC, HBYC, immunisation, TB) -> Claim (NHM rulebook) -> ANM verifies -> Print formats.
+Left: flow diagram drawn with HTML boxes and arrows (text in boxes): Wispr Flow app bubble / in-app mic (phone speech recognition) / keyboard -> Bolo box -> Understand (Gemini if key, offline rule parser always) -> Read-back and "haan" -> Registers (ANC, HBNC, HBYC, immunisation, TB) -> Claim (NHM rulebook) -> ANM verifies -> Print formats.
 Right: phone screenshot of the confirm card (image) plus caption text.
 Bottom panel "Trust rules": source quote for every value · nothing saved without confirmation · range checks (Hb 3 to 20, BP 60 to 250) · very low Hb shows only a fixed referral line, no medical advice · no Aadhaar, synthetic data, data stays on the device · designed for DPDP Rules 2025 duties that start in 2027 (R14).
-Small text: "Built with Next.js, Dexie (on-device storage), Wispr Flow API, Google Gemini (optional), Web Speech API, Docker. Runs with `docker compose up`, no keys needed."
+Small text: "Built with Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Runs with `docker compose up`, no keys needed."
 
 ## Slide 4: WHAT WE DEPEND ON
 Headline pill: "**Every outside service has a fallback.** If all of them fail, EkBaar still works offline by typing."
 Table (real HTML table):
 | Dependency | Used for | Cost today | Risk | If it fails or gets costly |
 | Wispr Flow app | Dictation into the Bolo and remark boxes | Free tier with weekly word limit; Pro about $12 to $15 a month, lower India pricing | Needs internet; Marathi support not confirmed | In-app mic or typing; same parser |
-| Wispr Flow API | In-app mic: audio to text with her names and medical words as context | Billed by usage tokens; no built-in limits (R10) | Access is by approval; cost grows with use; needs internet | App caps clips at 60 s and limits daily use; falls back to phone speech recognition, then typing |
 | Google Gemini | Understanding free-form speech | Free tier with daily limits; paid Flash-Lite is low cost | Quotas, model renames, free-tier data use | Offline rule parser runs automatically; model name is a setting |
-| Browser speech (Web Speech API) | Fallback mic and read-back voice | Free | Needs HTTPS; voices and on-device packs vary by phone (R12) | Wispr Flow or typing; read-back text always on screen |
+| Browser speech (Web Speech API) | In-app mic and read-back voice | Free | Needs HTTPS; voices and on-device packs vary by phone (R12) | Wispr Flow or typing; read-back text always on screen |
 | Hosting (Vercel / Render free) | Live demo link | Free | Render sleeps after 15 minutes idle (R13) | Data lives on the phone; run locally with Docker |
 | NHM incentive rules | Claim amounts | Free (public PDF) | Rates and state top-ups change | Rules are one data file; update without code changes |
 Below: "Real deployment: Wispr Flow enterprise or Privacy Mode, a paid Gemini tier with no training on data, state-hosted server for sync."
+Future work line: "Future work: a Wispr Flow API integration is possible, so our own mic could use Flow too."
 
 ## Slide 5: LAUNCH PLAN AND REFERENCES
 Left half "Launch plan" as a 4-step timeline:

@@ -11,7 +11,7 @@
 | R7 | HBNC recording format fields; HBYC card fields | NHM HBNC and HBYC handbook for ASHA Facilitators | https://nhm.gov.in/New-Update-2022-24/CH-Programmes/HBNC-&-HBYC-Resource-%20Material/HBYC-Handbook-for-Asha-Facilator-Book.pdf |
 | R8 | Maharashtra ASHA unions: pending honorarium Nov 2025 to Mar 2026 | Navbharat Live, Nashik, Mar 2026 | https://navbharatlive.com/maharashtra/nashik/nashik-asha-workers-memorandum-pending-honorarium-demands-1601335.html |
 | R9 | Gat pravartak (ASHA facilitator) structure in Maharashtra | NHM Maharashtra, ASHA scheme page | https://nhm.maharashtra.gov.in/en/scheme/accredited-social-health-activist-asha/ |
-| R10 | Wispr Flow API: exclusive access, keys from the developer platform, base64 16 kHz WAV input, context with dictionary words and names, billed by usage tokens with no dashboard limits; Flow app on Android as a floating bubble, needs internet | Wispr Flow API docs and Android page | https://api-docs.wisprflow.ai/rest_api_transcribe.md , https://api-docs.wisprflow.ai/request_schema.md , https://api-docs.wisprflow.ai/usage_billing.md , https://wisprflow.ai/android |
+| R10 | Wispr Flow app on Android as a floating bubble that types into any text box, needs internet | Wispr Flow Android page | https://wisprflow.ai/android |
 | R11 | Gemini structured output with JSON schema | Google AI for Developers | https://ai.google.dev/api/generate-content |
 | R12 | Web Speech API, on-device recognition availability | MDN | https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API |
 | R13 | Render free web services spin down after 15 minutes idle, about a minute to wake | Render docs and pricing | https://render.com/docs/free |

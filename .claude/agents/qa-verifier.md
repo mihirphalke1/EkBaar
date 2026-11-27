@@ -16,7 +16,7 @@ Run, in order:
 4. Failure cases from docs/PARSER_SPEC.md: ambiguous name, unknown name, Hb 25, Hb 6.5 (only referral text), "nahi, Hb 8.9" correction, empty input, offline (Playwright `context.setOffline(true)`): parsing still works with rules and the sync badge shows pending.
 5. UX checklist from UI_SPEC: tap targets >= 48 px, contrast, every status has icon plus text, Hindi and Marathi toggle covers all visible strings, no English-only error messages on ASHA screens, no console errors, Lighthouse-style basics (page weight, no layout shift on confirm cards).
 6. The Sunita test from docs/DESIGN_FOR_SUNITA.md on every ASHA screen (7 questions, PASS/FAIL with a one-line reason each), and the Vandana check on the ANM screen.
-7. With no keys, the mic falls back gracefully; /api/transcribe answers engine "none".
+7. With no keys, /api/extract answers engine "rules"; with the Web Speech API absent, the mic shows the friendly Wispr Flow / typing message.
 8. `bash scripts/final-check.sh` in the release phase.
 
 Write docs/QA_REPORT.md: a table of checks with PASS/FAIL, then bugs ranked P0 (breaks submission), P1 (visible in demo), P2 (polish), each with exact repro steps and the file most likely responsible. Return a 10-line summary to the PM.

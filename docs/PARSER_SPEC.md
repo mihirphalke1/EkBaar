@@ -1,6 +1,6 @@
 # Parser spec (lib/parser) and fixtures
 
-Input: free text from the Bolo box (typed by Wispr Flow, the browser mic, or the keyboard). Roman Hindi, Devanagari Hindi, Marathi, or a mix, with English medical words and digits or number words. Output:
+Input: free text from the Bolo box (typed by the Wispr Flow app, the browser Web Speech mic, or the keyboard). Roman Hindi, Devanagari Hindi, Marathi, or a mix, with English medical words and digits or number words. Output:
 
 ```ts
 type ParseResult =

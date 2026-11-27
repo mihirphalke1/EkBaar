@@ -17,6 +17,6 @@ check "Deck PDF has extractable text"          "pdftotext deck/EkBaar_Deck.pdf -
 check "Deck PDF under 10 MB"                   "[ \$(wc -c < deck/EkBaar_Deck.pdf) -lt 10000000 ]"
 check "Own code is well over 300 lines"        "[ \$(find app components lib -name '*.ts*' | xargs cat | wc -l) -gt 1500 ]"
 check "No Aadhaar fields"                      "! grep -rqi 'aadhaar' app components lib public/seed 2>/dev/null"
-check "No secrets committed"                   "! git grep -qE 'AIza[0-9A-Za-z_-]{20,}' && ! git grep -qE 'WISPR_API_KEY=[A-Za-z0-9_-]{16,}'"
+check "No secrets committed"                   "! git grep -qE 'AIza[0-9A-Za-z_-]{20,}'"
 
 if [ $fail -eq 0 ]; then echo "ALL CHECKS PASSED. Ready to submit."; else echo "Fix the FAIL lines before submitting."; exit 1; fi

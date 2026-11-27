@@ -14,7 +14,7 @@ Hard requirements:
 - `.gitignore` must ignore `.env` and `.env*.local` but NOT `.env.example` (add `!.env.example` after any `.env*` line). Also ignore `.env.verify-bak`, `test-results/`, `playwright-report/`.
 - `next.config.ts`: `output: "standalone"`. No build-time reads of secrets.
 - Dockerfile: multi-stage on `node:22-alpine`, `npm ci`, `npm run build`, run `node server.js` with `ENV PORT=3000 HOSTNAME=0.0.0.0`, copy `public` and `.next/static`.
-- docker-compose.yml: one service `web`, `build: .`, `ports: - "3000:3000"`, environment `WISPR_API_KEY=${WISPR_API_KEY:-}`, `GEMINI_API_KEY=${GEMINI_API_KEY:-}` and `GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}`, `restart: unless-stopped`. NEVER use `env_file`.
+- docker-compose.yml: one service `web`, `build: .`, `ports: - "3000:3000"`, environment `GEMINI_API_KEY=${GEMINI_API_KEY:-}` and `GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}`, `restart: unless-stopped`. NEVER use `env_file`.
 - `<html lang="hi" data-app="ekbaar">` in the root layout.
 - Dexie schema (see docs/SEED_SPEC.md and docs/PRODUCT_BRIEF.md data model). Seed from `public/seed/*.json` on first load only; add a "Reset demo data" action.
 - Simple hand-written service worker: cache-first for static assets and seed JSON, network-first for `/api/*`. Register it from a client component. Manifest with name "EkBaar", short_name "EkBaar", Hindi description, theme colour from docs/UI_SPEC.md, icons generated as simple SVG/PNG.

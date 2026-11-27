@@ -17,7 +17,7 @@ What she is proud of: knowing every family in her area, safe deliveries.
 | Her reality | Design decision |
 |---|---|
 | Hands busy, eyes on the mother | Voice first; big targets; she can confirm by saying "haan" without looking |
-| Sends voice notes, rarely types | Bolo box accepts Wispr Flow, the in-app mic, or typing; never a long form |
+| Sends voice notes, rarely types | Bolo box accepts the Wispr Flow bubble, the in-app mic (phone speech recognition), or typing; never a long form |
 | Mixed Marathi, Hindi and English | Accept all three in one sentence; keep ANC/BP/Hb in English; UI in her chosen language |
 | Class-10 reading level, tired at night | Short words, one idea per line, icons with words, numbers big |
 | Afraid of mistakes and blame | Nothing saves without "haan"; easy "Nahi, badlo"; Undo for 5 seconds; errors say what to do, never "invalid" or "error" |

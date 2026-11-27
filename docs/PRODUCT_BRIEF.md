@@ -22,7 +22,7 @@ What EkBaar fixes: duplicate writing, earned items missing from claims, claims c
 3. Block accounts staff (future). Receives verified claims.
 
 ## Core flows
-1. **Speak a visit.** On the Aaj (Today) screen she taps the Bolo box and speaks through Wispr Flow's voice bubble, or taps EkBaar's mic (Wispr Flow API), or types: "Aaj Rekha Pawar ka chautha ANC hua, BP 110 by 70, Hb 9.8. Meena ke bachche ka saatve din ka visit kiya."
+1. **Speak a visit.** On the Aaj (Today) screen she taps the Bolo box and speaks through Wispr Flow's voice bubble, or taps EkBaar's mic (phone speech recognition), or types: "Aaj Rekha Pawar ka chautha ANC hua, BP 110 by 70, Hb 9.8. Meena ke bachche ka saatve din ka visit kiya."
 2. **Understand.** Parser splits into events, matches names to her list, extracts readings with source quotes.
 3. **Confirm.** One card per event, read aloud numbers first: "Rekha Pawar, chautha ANC. BP 110 by 70. Hb 9.8. Sahi hai?" She says or taps Haan / Nahi. On Nahi: "Kya galat hai?" and she speaks only the fix.
 4. **Fill everything.** A confirmed event updates every register it belongs to (ANC register, HBNC tracker, due list) and the claim engine recomputes lines.
@@ -44,4 +44,4 @@ What EkBaar fixes: duplicate writing, earned items missing from claims, claims c
 - Never save without confirmation. Never delete history; corrections create new events.
 - Works with no network and no keys (rule parser, local data). Sync is a demo stub.
 - Synthetic data only. No Aadhaar, bank or phone numbers.
-- Wispr Flow in two layers: the Flow app types into EkBaar, and EkBaar's mic uses the Wispr Flow API with her names as context (docs/WISPR_FLOW.md). Everything still works without either.
+- Wispr Flow as the app: the Flow bubble on her phone and the desktop app on the ANM laptop type into EkBaar (docs/WISPR_FLOW.md). EkBaar's mic uses the browser Web Speech API. Everything still works with typing alone.

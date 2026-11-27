@@ -13,14 +13,14 @@ You are the build team. The human (Mihir) is the owner. The main session acts as
 5. Hb below 7 shows ONLY the fixed referral text from `lib/safety.ts`. No diagnosis, no treatment advice, no words "anaemia", "diagnosis", "treatment" in generated output.
 6. No Aadhaar, bank account or phone numbers of beneficiaries anywhere. Synthetic demo data only. Every printout says "EkBaar prototype. Not an official government format."
 7. Git authorship: Mihir is the sole author of every commit. NEVER run `git commit`, `git push`, `git config` or `git reset` directly. To commit, run `bash scripts/commit.sh "<message>"`. Never write "Co-Authored-By", "Generated with Claude Code", or any mention of Claude/AI tools in commit messages, code comments, README or deck.
-8. Wispr Flow is used in two real ways (see docs/WISPR_FLOW.md): (A) the Flow app's dictation types into the native `<textarea>` "Bolo" box and the ANM remark box; (B) the in-app mic sends audio to the Wispr Flow REST API through `/api/transcribe` when `WISPR_API_KEY` is set. Without the key the mic falls back to the browser Web Speech API, then typing. Every path feeds the same `parse()`. The key stays server-side; protect Mihir's credits (60 s cap, one request at a time, daily cap).
+8. Wispr Flow is used as the app only (see docs/WISPR_FLOW.md): its floating bubble on the phone and its desktop app on the laptop type into the native `<textarea>` "Bolo" box and the ANM remark box, and we parse on the `input` event after a short pause (debounce about 800 ms). Our own mic button uses only the browser Web Speech API (hi-IN, mr-IN); if unsupported or permission is denied, show a friendly message pointing to the Wispr Flow bubble or typing. Every path (Wispr Flow, Web Speech, typing) feeds the same `parse()`. `GEMINI_API_KEY` is the only optional key.
 9. Light theme only. UI must look like a finished product an ASHA could use today, not a template. Every ASHA screen must pass the Sunita test in docs/DESIGN_FOR_SUNITA.md; when two options are close, pick the one that is simpler and kinder for a tired ASHA on a basic phone.
 10. Write real code. No copying a starter template beyond `create-next-app`. The repo must clearly contain far more than 300 lines of our own code.
 
 ## Stack (do not add more without a reason written in docs/STATE.md)
-Next.js (App Router, TypeScript, `output: "standalone"`), React, Tailwind CSS, shadcn/ui CLI, at most two Aceternity UI components, lucide-react icons, Dexie (IndexedDB) for all app data, zod, `@google/genai` (server route only), Wispr Flow REST API via plain `fetch` (server route only), Vitest, Playwright. Node 22 alpine in Docker. Fonts via `next/font`: Mukta or Noto Sans Devanagari (one family for Latin and Devanagari).
+Next.js (App Router, TypeScript, `output: "standalone"`), React, Tailwind CSS, shadcn/ui CLI, at most two Aceternity UI components, lucide-react icons, Dexie (IndexedDB) for all app data, zod, `@google/genai` (server route only), Vitest, Playwright. Node 22 alpine in Docker. Fonts via `next/font`: Mukta or Noto Sans Devanagari (one family for Latin and Devanagari).
 
-Data lives in the browser (Dexie), seeded on first load. The server is stateless: `/api/transcribe` (Wispr Flow API proxy), `/api/extract` (Gemini proxy with rule fallback) and `/api/sync` (demo acknowledgement). This keeps Docker, Vercel and Render behaviour identical.
+Data lives in the browser (Dexie), seeded on first load. The server is stateless: `/api/extract` (Gemini proxy with rule fallback) and `/api/sync` (demo acknowledgement). This keeps Docker, Vercel and Render behaviour identical.
 
 ## Commands
 - `npm run dev` (local), `npm run build`, `npm test` (Vitest), `npm run e2e` (Playwright)
@@ -30,14 +30,13 @@ Data lives in the browser (Dexie), seeded on first load. The server is stateless
 - `bash scripts/commit.sh "<message>"` to commit (only at the end of a task, after verify passes)
 
 ## Architecture map
-- `app/` routes: `/` (ASHA Today), `/registers`, `/claim`, `/anm`, `/print/[view]`, `/about`, `app/api/transcribe`, `app/api/extract`, `app/api/sync`, `app/manifest.ts`
+- `app/` routes: `/` (ASHA Today), `/registers`, `/claim`, `/anm`, `/print/[view]`, `/about`, `app/api/extract`, `app/api/sync`, `app/manifest.ts`
 - `components/` UI pieces (bolo-box, mic-button, confirm-card, hbnc-tracker, register-table, claim-line, money-meter, lang-toggle, role-switch, sync-badge)
 - `lib/parser/` rule parser (numbers, ordinals, services, names, split, normalise) and `lib/extract.ts` (client: call API, timeout 4 s, fall back to rules)
 - `lib/rules/` incentive catalog + claim builder (pure functions, fully tested)
 - `lib/db.ts` Dexie schema, `lib/seed.ts`, `public/seed/*.json`
 - `lib/i18n/{hi,mr,en}.ts` all user-facing strings
-- `lib/audio/` recorder (16 kHz mono capture, level meter) and WAV/base64 encoder for the Wispr Flow API
-- `lib/speech.ts` listen() chooses Wispr Flow API, then browser SpeechRecognition; speak() uses speechSynthesis
+- `lib/speech.ts` listen() uses browser SpeechRecognition (hi-IN, mr-IN) with a friendly unsupported/denied message; speak() uses speechSynthesis
 - `lib/safety.ts` range checks and fixed referral strings
 - `tests/unit`, `tests/e2e`, `tests/fixtures/utterances.json`
 - `deck/` 5-slide HTML deck and exported `deck/EkBaar_Deck.pdf`

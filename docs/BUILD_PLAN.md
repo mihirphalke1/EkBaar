@@ -5,7 +5,7 @@ Deadline: 30 Nov, 11:59 pm IST, single submission. Target: everything green by t
 Golden path (the e2e test and the demo): open `/` with no key, insert the golden sentence into the Bolo box, parse (rules), confirm Rekha Pawar ANC 4 (BP 110/70, Hb 9.8) and Meena Bhoir newborn day 7, see ANC register row and HBNC tracker at 2 of 6, open Paisa, confirm Ravi Wagh TB completion from "earned but not claimed", attach a proof photo to Rekha's line, see totals 2,300 / 850 approved / 1,450 pending (RULEBOOK demo scenario), switch to ANM, see the source quote "Hb 9.8", approve a line, open /print/claim.
 
 ## Phase 1: Foundation (scaffold-release)
-Tasks: Next.js app, shadcn init, tokens stub, root layout with `data-app="ekbaar"`, Dexie schema, seed JSON per SEED_SPEC with relative dates, seed loader + reset, PWA manifest + simple service worker, Dockerfile, docker-compose.yml, `.env.example`, `/api/extract` stub returning `{engine:"rules", kind:"empty"}`, `/api/transcribe` stub returning `{engine:"none",reason:"key_not_set"}`, `/api/sync` stub, Vitest + Playwright config with one smoke test, extend scripts/verify.sh only if needed.
+Tasks: Next.js app, shadcn init, tokens stub, root layout with `data-app="ekbaar"`, Dexie schema, seed JSON per SEED_SPEC with relative dates, seed loader + reset, PWA manifest + simple service worker, Dockerfile, docker-compose.yml, `.env.example`, `/api/extract` stub returning `{engine:"rules", kind:"empty"}`, `/api/sync` stub, Vitest + Playwright config with one smoke test, extend scripts/verify.sh only if needed.
 Acceptance: `bash scripts/verify.sh` prints VERIFY_OK with no .env; home page shows the EkBaar shell and seeded beneficiary count.
 **MIHIR CHECK C1**: open http://localhost:3000, then push: `git push -u origin main`.
 
@@ -14,11 +14,11 @@ Tasks: everything in RULEBOOK.md as pure functions with tests, including the dem
 Acceptance: all rules tests green; `monthSummary` reproduces 1,000 / 850 / 150 before demo and 2,300 / 850 / 1,450 after.
 
 ## Phase 3: Parser and extraction (parser-voice)
-Tasks: full PARSER_SPEC, fixtures (copy docs/fixtures/utterances.json to tests/fixtures and extend to 60+), Wispr Flow API layer per docs/WISPR_FLOW.md (recorder, WAV encoder, `/api/transcribe`), `/api/extract` with Gemini + fallback, `lib/extract.ts` client with 4 s timeout, `lib/speech.ts`, `lib/safety.ts`.
-Acceptance: 100% on core fixtures, >= 90% field accuracy overall printed per language; curl without keys returns engine "rules" (extract) and "none" (transcribe); with keys in .env, extract returns "gemini" and a recorded WAV of the golden sentence returns engine "wispr" with sensible text (log the transcript and latency in LOGS.md).
+Tasks: full PARSER_SPEC, fixtures (copy docs/fixtures/utterances.json to tests/fixtures and extend to 60+), `/api/extract` with Gemini + fallback, `lib/extract.ts` client with 4 s timeout, `lib/speech.ts` (Web Speech API only, per docs/WISPR_FLOW.md), `lib/safety.ts`.
+Acceptance: 100% on core fixtures, >= 90% field accuracy overall printed per language; curl without keys returns engine "rules" (extract); with GEMINI_API_KEY in .env, extract returns "gemini".
 
 ## Phase 4: ASHA experience (ui-asha)
-Tasks: tokens and fonts, app shell (header, bottom nav, sync badge, language toggle, role switch placeholder), Aaj screen (money meter, Bolo card with Flow hint, mic with waveform, Try chips, confirm sheet with source-quote highlight, read-back, voice/tap yes-no, corrections, ambiguous/unknown, safety banners, toast + undo + "+₹" chip), Aaj ke kaam list, Register tabs with HBNC/HBYC steppers, first-run coach card, i18n hi/mr complete for these screens.
+Tasks: tokens and fonts, app shell (header, bottom nav, sync badge, language toggle, role switch placeholder), Aaj screen (money meter, Bolo card with Flow hint and 800 ms debounced parse, Web Speech mic, Try chips, confirm sheet with source-quote highlight, read-back, voice/tap yes-no, corrections, ambiguous/unknown, safety banners, toast + undo + "+₹" chip), Aaj ke kaam list, Register tabs with HBNC/HBYC steppers, first-run coach card, i18n hi/mr complete for these screens.
 Acceptance: golden path up to the HBNC tracker passes in Playwright at 390x844; UI_SPEC checklist items for these screens pass; screenshots saved.
 **MIHIR CHECK C2**: open on your laptop and phone (`npm run dev`, or the Vercel preview), try one sentence with Wispr Flow, and give any UI feedback in one message. Type `continue` when done.
 

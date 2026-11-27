@@ -18,7 +18,7 @@ Deadline: **30 Nov 2026, 11:59 pm IST, one submission only.** Plan to be done on
 | `KICKOFF_PROMPTS.md` | Every other prompt you may need |
 | `LOGS.md` | Shared build log: every agent writes what it did and how it works, in plain words |
 | `docs/DESIGN_FOR_SUNITA.md` | Who we design for and the 7-question "Sunita test" every screen must pass |
-| `docs/WISPR_FLOW.md` | How the Flow app and the Wispr Flow API are both used |
+| `docs/WISPR_FLOW.md` | How the Wispr Flow app is used, and how our mic works |
 
 ## Setup (about 15 minutes)
 1. **Install / check**: Node 22 (20.9 or newer), Git, Docker Desktop (open it so it is running), and Claude Code updated to the latest version (`claude --version`). Optional: `brew install poppler` for the deck text check.
@@ -39,7 +39,7 @@ Deadline: **30 Nov 2026, 11:59 pm IST, one submission only.** Plan to be done on
    ```json
    { "attribution": { "commit": "", "pr": "" } }
    ```
-6. **Keys (optional, the app works without them)**: `cp .env.example .env`, then paste your **Wispr Flow API key** (platform.wisprflow.ai > API Keys) into `WISPR_API_KEY`, and optionally a free Gemini key (aistudio.google.com) into `GEMINI_API_KEY`. Claude Code is blocked from reading `.env`, so your keys stay private. Add the same keys in Vercel later as server-side env vars.
+6. **Keys (optional, the app works without them)**: `cp .env.example .env`, then optionally paste a free Gemini key (aistudio.google.com) into `GEMINI_API_KEY`. It is the only key. Claude Code is blocked from reading `.env`, so your key stays private. Add the same key in Vercel later as a server-side env var.
 7. **Start Claude Code** in the repo folder: `claude`. Accept the trust prompt for the folder (this activates the project settings). Type `/model` and pick Sonnet to make your Pro quota last. Paste the prompt from **STARTER_PROMPT.md**. It runs a health check, then builds on autopilot and logs everything in LOGS.md.
 
 ## Your touchpoints
@@ -65,8 +65,7 @@ Deadline: **30 Nov 2026, 11:59 pm IST, one submission only.** Plan to be done on
 ## Wispr Flow setup for the demo
 - Android 13+ phone: install Wispr Flow, allow mic, "display over other apps" and text insertion; pick Hindi/Hinglish. Test Marathi separately; the demo uses Hinglish.
 - Mac: install Wispr Flow for the ANM remark part.
-- Flow needs internet. The app's own mic (Wispr Flow API) needs HTTPS on a phone, so test it on the Vercel link.
-- Your API credits are protected in code: 60-second clips, one request at a time, a daily cap per browser. Check usage at platform.wisprflow.ai > Billing after testing.
+- Flow needs internet. The app's own mic (browser Web Speech API) needs HTTPS on a phone, so test it on the Vercel link.
 
 ## Reading the build
 Open `LOGS.md` any time. Each entry says what was done, how it works in plain words, what was tested, and what it changes for Sunita. Use it to prepare for judge questions at the finale.

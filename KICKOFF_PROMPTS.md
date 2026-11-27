@@ -72,11 +72,6 @@ Use docs-readme to rewrite README.md exactly per docs/README_SPEC.md, then deck-
 /ship
 ```
 
-## Optional: test the Wispr Flow API mic (after you put WISPR_API_KEY in .env)
-```
-Restart with docker compose up --build -d. Check GET /api/transcribe reports enabled. Generate a short 16 kHz WAV test clip with the browser recorder in a Playwright test (or ask me to record one in the app), send it through /api/transcribe, and log the engine, transcript and latency in LOGS.md. Do not send more than 5 test clips; my credits are limited.
-```
-
 ## Optional: check the parser with Gemini
 Put your key in `.env` (Claude cannot read .env, by design), then:
 ```

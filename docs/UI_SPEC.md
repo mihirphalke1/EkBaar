@@ -40,10 +40,10 @@ Top to bottom:
    - Title "Visit ke baare mein boliye" / "भेटीबद्दल बोला".
    - Native `<textarea>` 4+ rows, 20 px font, placeholder in Hindi with an example, `autoFocus` on load, `inputMode="text"`, `lang` set from the language toggle.
    - Hint chip under it: "Wispr Flow se boliye: bubble dabaiye aur boliye" with a small keyboard-mic icon (text only, no Wispr logo).
-   - Right of the hint: round **mic button** (saffron, 64 px). It uses the Wispr Flow API when the server has a key (engine chip "Wispr Flow"), else the phone's speech recognition (chip "Phone ki awaaz pehchaan"). Show a small "Sun raha hai... 0:07" timer, cap at 60 s. While listening: pulsing ring + live 5-bar waveform from the Web Audio analyser; interim text appears in the textarea. Use an Aceternity moving-border or a simple CSS ring here.
-   - "Samjho" (understand) primary button, full width. Parsing also auto-triggers 1.3 s after the last `input` event when text ends with punctuation or contains a service keyword.
+   - Right of the hint: round **mic button** (saffron, 64 px). It uses only the browser Web Speech API (hi-IN or mr-IN from the language toggle). Show a small "Sun raha hai..." label while listening, with a pulsing ring; interim text appears in the textarea. If speech recognition is not supported or permission is denied, show: "Mic is phone par nahi chalta. Wispr Flow bubble se boliye ya keyboard se likhiye." Use an Aceternity moving-border or a simple CSS ring here.
+   - "Samjho" (understand) primary button, full width. Parsing also auto-triggers about 800 ms after the last `input` event (debounced), so Wispr Flow dictation parses on its own after a short pause.
    - **Try chips** (for judges, dismissible, shown when there are no events today): 3 sample sentences from the demo (the golden sentence, a Marathi one, a query "Aaj kaun kaun baaki hai?"). Tapping inserts the text as if dictated, with a typewriter effect.
-   - Two small chips after parsing: how the words arrived ("Wispr Flow" / "Phone mic" / "Typed") and how they were understood ("Offline samajh" rules or "AI samajh" Gemini). If no key: tiny grey text "AI key set nahi hai, offline parser chal raha hai".
+   - Two small chips after parsing: how the words arrived ("Phone mic" when our mic filled it, else "Wispr Flow / typed", since Flow types like a keyboard) and how they were understood ("Offline samajh" rules or "AI samajh" Gemini). If no key: tiny grey text "AI key set nahi hai, offline parser chal raha hai".
 4. **Confirm sheet** (appears after parsing): a bottom sheet with a stack of cards, "1 / 2" indicator.
    - Card header: beneficiary avatar = initials in a coloured circle (no photos), name in big type, husband/parent + hamlet small, service pill ("ANC 4", "Navjat bhet: din 7").
    - Value chips: `BP 110/70`, `Hb 9.8`, `Wajan 2.9 kg`. Under each chip, faint italic source quote ("Hb 9.8"). Tapping a chip highlights the quote inside a collapsed "Aapne kaha" panel showing the full original text with the matched span marked in primary-50.
@@ -102,7 +102,7 @@ Hindi copy may be in Roman (Hinglish) as above, matching how ASHAs text, or Deva
 
 ## 6. Interactions checklist (QA uses this, together with the Sunita test in DESIGN_FOR_SUNITA.md)
 - [ ] Bolo textarea accepts Flow text; parse on pause and on button; never auto-saves.
-- [ ] Mic shows live waveform and interim text; graceful message when unsupported.
+- [ ] Mic shows a listening ring and interim text; friendly message when unsupported or denied.
 - [ ] Every value shows its source quote; tap highlights it in the original text.
 - [ ] Read-back speaks numbers first; replay button; text always visible.
 - [ ] Voice and tap yes/no both work; correction changes only the named field.
@@ -117,7 +117,7 @@ Hindi copy may be in Roman (Hinglish) as above, matching how ASHAs text, or Deva
 - [ ] 48 px targets, WCAG AA contrast, no console errors, no layout shift.
 - [ ] Print views look like paper registers.
 - [ ] Drafts survive reload: Bolo text and unconfirmed cards come back.
-- [ ] Mic engine chip shows Wispr Flow / Phone mic / Typed correctly; no-key fallback is silent and smooth.
+- [ ] Input chip shows Phone mic or Wispr Flow / typed correctly; no-key fallback is silent and smooth.
 
 ## 7. Component sources
 shadcn/ui: button, card, badge, tabs, drawer/sheet, dialog, progress, sonner (toast), table, input, textarea, toggle-group, skeleton. Aceternity (max two): moving-border (mic), background-beams or spotlight (/about only). 21st.dev: optional small components (for example a number ticker for the money meter) if they match tokens. Restyle everything to the tokens; never ship a component's default demo colours.
