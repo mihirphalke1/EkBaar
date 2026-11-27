@@ -125,3 +125,20 @@ Checked: tsc clean, 110 tests green, curl returned engine rules with both events
 For Sunita: Speaking visits in her own words now turns into confirm cards.
 Next: PM runs the keyed Gemini check.
 - 2026-11-27 22:41 IST · commit · feat: parser, safety, extract and speech
+
+## 2026-11-27 22:42 IST · pm · verified parser-voice (Phase 3 no-key)
+**Did:** Checked the Phase 3 no-key work. Paused for Mihir to add the optional Gemini key.
+**How it works:** With no key, the server reads the golden sentence with the rule parser and returns two visits: Rekha Pawar ANC 4 with BP 110/70 and Hb 9.8, and Meena Bhoir newborn day 7. Each field carries the exact words it came from.
+**Files:** none (verification only)
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> 110 passed; curl POST localhost:3000/api/extract (no .env) -> engine "rules", both events; no Wispr API or transcribe code in app/lib
+**For Sunita:** One sentence becomes two correct visits, even with no internet key.
+**Next:** Keyed check with GEMINI_API_KEY (Mihir adds it to .env), then Phase 4.
+
+## 2026-11-27 23:21 IST · pm · Phase 3 DONE, Phase 4 plan
+**Did:** Closed Phase 3 without the keyed Gemini check (Mihir has no key) and planned Phase 4 ASHA experience for ui-asha.
+**How it works:** The app understands spoken visits with plain rules alone, so it needs no key at all. Phase 4 builds the screens Sunita uses: speak or type once, check the read-back, confirm, and see her registers and money update.
+**Files:** docs/STATE.md
+**Checked:** Phase 3 no-key acceptance verified earlier (110 tests, curl engine "rules")
+**For Sunita:** Next she gets the real Aaj screen with the Bolo box.
+**Next:** ui-asha builds Phase 4.
+- 2026-11-27 23:21 IST · commit · docs: close phase 3, plan phase 4

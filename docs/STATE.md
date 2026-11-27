@@ -6,21 +6,20 @@
 | 1 Foundation | scaffold-release | DONE | 2026-11-27 | Next.js shell, Dexie + seed (40 beneficiaries), PWA, Docker, /api/extract + /api/sync stubs; VERIFY_OK. Awaiting MIHIR CHECK C1. |
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
 | 3 Parser and extraction | parser-voice | NO-KEY PART DONE | 2026-11-27 | Rule parser, safety, extract client, speech, /api/extract. Keyed Gemini check still to run by PM after GEMINI_API_KEY is added. |
-| 4 ASHA experience | ui-asha | TODO | | |
+| 4 ASHA experience | ui-asha | IN PROGRESS | 2026-11-27 | |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | TODO | | |
 | 6 Hardening and polish | qa-verifier + owners | TODO | | |
 | 7 README, deck, demo | docs-readme, deck-writer | TODO | | |
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-Phase 3 Parser and extraction (parser-voice), started 2026-11-27.
-1. lib/parser: normalise, numbers (Hindi/Marathi/Hinglish words + digits), ordinals, services, name matching, utterance split, per PARSER_SPEC.
-2. tests/fixtures/utterances.json: copy docs/fixtures and extend to 60+; accuracy report per language.
-3. lib/safety.ts: range checks (Hb, BP, newborn weight) and fixed referral text for Hb < 7.
-4. /api/extract: Gemini (GEMINI_API_KEY, server only) with source_quote substring check, rule fallback; lib/extract.ts client with 4 s timeout.
-5. lib/speech.ts: Web Speech API only (hi-IN, mr-IN) + speechSynthesis; friendly fallback when unsupported or denied.
-6. No-key checks first; then pause for Mihir to add GEMINI_API_KEY to .env for the keyed check.
-Acceptance: 100% core fixtures, >= 90% field accuracy per language; curl without keys -> engine "rules"; with key -> "gemini".
+Phase 4 ASHA experience (ui-asha), started 2026-11-27.
+1. Design tokens and Mukta font per UI_SPEC; light theme; app shell (header, bottom nav, sync badge, language toggle, role switch placeholder).
+2. Aaj screen: money meter, Bolo card (native textarea, parse on input after about 800 ms, hint "Wispr Flow se boliye: bubble dabaiye aur boliye"), mic (Web Speech) with waveform and friendly fallback, Try chips.
+3. Confirm sheet: source-quote highlight, read-back, voice/tap yes-no, corrections, ambiguous/unknown names, safety banners (range re-check, Hb < 7 referral), toast + undo + "+₹" chip.
+4. Aaj ke kaam list, Register tabs with HBNC/HBYC steppers, first-run coach card.
+5. i18n hi/mr complete for these screens.
+Acceptance: golden path up to the HBNC tracker passes in Playwright at 390x844; UI_SPEC checklist for these screens passes; screenshots saved. Then MIHIR CHECK C2.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
@@ -29,6 +28,7 @@ Acceptance: 100% core fixtures, >= 90% field accuracy per language; curl without
 - lib/speech / lib/safety: `listen(lang: "hi"|"mr", onText?(text,isFinal)) -> {result: Promise<{ok:true,text}|{ok:false,reason:"unsupported"|"denied"|"no-speech"|"network"|"aborted"|"error",message}>, stop()}` (Web Speech API only, start from a tap); `message` is the friendly Wispr Flow / typing text (`FRIENDLY_MIC_MESSAGE` hi, mr). `isListenSupported()`, `speak(text, lang): Promise<boolean>` (no-op false when unsupported), `stopSpeaking()`, `isSpeakSupported()`. safety: `checkReadings(readings, {newborn?}) -> {outOfRange, referral, flags}`, `RANGES`, `REFERRAL_TEXT {hi, mr}` (the only text for Hb < 7), `RECHECK_TEXT`, `containsForbidden(text)`.
 
 ## Decisions
+- Mihir has no Gemini key (2026-11-27): the keyed Gemini acceptance check is skipped. The Gemini path stays in code, untested live; the demo runs on the rule parser. Docs and deck must not claim Gemini was tested live.
 - Paisa screen shows two earned-but-not-claimed prompts from the seed: Ravi Wagh TB (demo action) and Meena Bhoir JSY delivery (realistic second prompt; adding her delivery event would add 300 to the month). Demo confirms only Ravi; Ravi's prompt is listed first.
 - Vitest test and hook timeout raised to 30 s (cold imports under parallel load caused flaky failures).
 - Data lives in the browser (Dexie); server is stateless. Same behaviour on Docker, Vercel, Render.
