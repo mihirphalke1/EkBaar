@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Keeps Mihir the sole author: strips AI attribution trailers, then fails if any remain.
+MSG_FILE="$1"
+sed -i.bak -E '/^[Cc]o-[Aa]uthored-[Bb]y:.*([Cc]laude|[Aa]nthropic|noreply@anthropic)/d;/[Gg]enerated with .*[Cc]laude/d;/claude\.ai\/code/d;/^Claude-Session:/d' "$MSG_FILE" && rm -f "$MSG_FILE.bak"
+if grep -qiE 'co-authored-by:.*(claude|anthropic)|generated with .*claude|claude-session' "$MSG_FILE"; then
+  echo "commit-msg hook: AI attribution found in commit message. Commit blocked." >&2
+  exit 1
+fi
+exit 0

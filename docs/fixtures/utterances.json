@@ -1,0 +1,565 @@
+{
+ "_note": "Core parser fixtures. T = demo today. beneficiaryId refers to docs/SEED_SPEC.md. 'quotes' lists expected source quotes where given; other fields must still have exact-substring quotes. Copy to tests/fixtures/utterances.json and extend to 60+.",
+ "fixtures": [
+  {
+   "input": "Aaj Rekha Pawar ka chautha ANC hua, BP 110 by 70, Hb 9.8. Meena ke bachche ka saatve din ka visit kiya.",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4,
+      "readings": {
+       "bpSys": 110,
+       "bpDia": 70,
+       "hb": 9.8
+      },
+      "quotes": {
+       "visitNumber": "chautha ANC",
+       "bp": "BP 110 by 70",
+       "hb": "Hb 9.8"
+      }
+     },
+     {
+      "beneficiaryId": "b03",
+      "service": "HBNC",
+      "visitDay": 7
+     }
+    ]
+   },
+   "note": "Golden demo sentence"
+  },
+  {
+   "input": "Aaj Rekha Pawar ka chautha ANC hua. BP 110/70, Hb 9.8.",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4,
+      "readings": {
+       "bpSys": 110,
+       "bpDia": 70,
+       "hb": 9.8
+      }
+     }
+    ]
+   },
+   "note": "Wispr Flow style punctuation"
+  },
+  {
+   "input": "आज रेखा पवार का चौथा ANC हुआ, BP 110 बाय 70, Hb 9.8",
+   "lang": "hi-deva",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4,
+      "readings": {
+       "bpSys": 110,
+       "bpDia": 70,
+       "hb": 9.8
+      }
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Rekha Pawar ka chautha ANC, BP ek sau das by sattar, Hb nau point aath",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4,
+      "readings": {
+       "bpSys": 110,
+       "bpDia": 70,
+       "hb": 9.8
+      }
+     }
+    ]
+   },
+   "note": "Number words"
+  },
+  {
+   "input": "आज रेखा पवारची चौथी तपासणी झाली, बीपी 110 बाय 70, एचबी 9.8",
+   "lang": "mr-deva",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4,
+      "readings": {
+       "bpSys": 110,
+       "bpDia": 70,
+       "hb": 9.8
+      }
+     }
+    ]
+   },
+   "note": "Marathi"
+  },
+  {
+   "input": "Rekha ka chautha ANC hua, Hb 9.8",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "match": "ambiguous",
+      "candidates": [
+       "b01",
+       "b02"
+      ],
+      "service": "ANC",
+      "visitNumber": 4,
+      "readings": {
+       "hb": 9.8
+      }
+     }
+    ]
+   },
+   "note": "Two Rekhas, no surname"
+  },
+  {
+   "input": "Ganesh ki patni Rekha ka chautha ANC hua",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4
+     }
+    ]
+   },
+   "note": "Husband name breaks tie"
+  },
+  {
+   "input": "Rekha Jadhav ka teesra ANC hua, BP 120 by 80",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b02",
+      "service": "ANC",
+      "visitNumber": 3,
+      "readings": {
+       "bpSys": 120,
+       "bpDia": 80
+      }
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Meena Bhoir ke bachche ka saatve din ka visit, bachcha theek hai, wajan 2.9 kilo",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b03",
+      "service": "HBNC",
+      "visitDay": 7,
+      "readings": {
+       "weightKg": 2.9
+      }
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "मीना भोईरच्या बाळाची सातव्या दिवसाची भेट केली",
+   "lang": "mr-deva",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b03",
+      "service": "HBNC",
+      "visitDay": 7
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Savita Thakare ke bachche ka 14ve din ka visit kiya",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b09",
+      "service": "HBNC",
+      "visitDay": 14
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Aarav Pawar ka nau mahine ka visit kiya, wajan 8.1 kilo",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b05",
+      "service": "HBYC",
+      "childAgeMonths": 9,
+      "readings": {
+       "weightKg": 8.1
+      }
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Ishaan Valvi ka teen mahine ka HBYC visit hua",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b10",
+      "service": "HBYC",
+      "childAgeMonths": 3
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Siddhi Valvi ke sab teeke poore ho gaye",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b06",
+      "service": "FULL_IMMUNISATION"
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Ishaan Valvi ko Penta teesra laga",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b10",
+      "service": "IMMUNISATION",
+      "vaccine": "Penta-3"
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Ravi Wagh ka TB ka course poora ho gaya",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b07",
+      "service": "TB_COMPLETION"
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "रवी वाघचा टीबीचा उपचार पूर्ण झाला",
+   "lang": "mr-deva",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b07",
+      "service": "TB_COMPLETION"
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Pooja Gharat ka dusra ANC, BP 118 by 76, Hb 10.2",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b08",
+      "service": "ANC",
+      "visitNumber": 2,
+      "readings": {
+       "bpSys": 118,
+       "bpDia": 76,
+       "hb": 10.2
+      }
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Pooja Gharat ka dusra ANC, Hb sadhe nau",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b08",
+      "service": "ANC",
+      "visitNumber": 2,
+      "readings": {
+       "hb": 9.5
+      }
+     }
+    ]
+   },
+   "note": "sadhe = +0.5"
+  },
+  {
+   "input": "Pooja Gharat ka dusra ANC, Hb 6.5",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b08",
+      "service": "ANC",
+      "visitNumber": 2,
+      "readings": {
+       "hb": 6.5
+      },
+      "flags": [
+       "REFERRAL"
+      ]
+     }
+    ]
+   },
+   "note": "Referral text only"
+  },
+  {
+   "input": "Pooja Gharat ka dusra ANC, Hb 25",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b08",
+      "service": "ANC",
+      "visitNumber": 2,
+      "readings": {
+       "hb": 25
+      },
+      "flags": [
+       "OUT_OF_RANGE"
+      ]
+     }
+    ]
+   },
+   "note": "Out of range"
+  },
+  {
+   "input": "Pooja Gharat ka dusra ANC, BP 300 by 70",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b08",
+      "service": "ANC",
+      "visitNumber": 2,
+      "readings": {
+       "bpSys": 300,
+       "bpDia": 70
+      },
+      "flags": [
+       "OUT_OF_RANGE"
+      ]
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "input": "Kal Pooja Gharat ka dusra ANC hua tha",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b08",
+      "service": "ANC",
+      "visitNumber": 2,
+      "date": "T-1"
+     }
+    ]
+   },
+   "note": "kal = yesterday"
+  },
+  {
+   "input": "Sunanda Kamble ka pehla ANC hua",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "match": "unknown",
+      "spoken": "Sunanda Kamble",
+      "service": "ANC",
+      "visitNumber": 1
+     }
+    ]
+   },
+   "note": "Unknown name, must ask before adding"
+  },
+  {
+   "input": "Haan toh matlab aaj Rekha Pawar ka chautha ANC hua aur Meena ke bachche ka saatve din ka visit",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "events",
+    "events": [
+     {
+      "beneficiaryId": "b01",
+      "service": "ANC",
+      "visitNumber": 4
+     },
+     {
+      "beneficiaryId": "b03",
+      "service": "HBNC",
+      "visitDay": 7
+     }
+    ]
+   },
+   "note": "Filler words, aur separator"
+  },
+  {
+   "input": "Aaj kaun kaun baaki hai?",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "intent",
+    "intent": "DUE_TODAY"
+   }
+  },
+  {
+   "input": "आज कोण कोण बाकी आहे?",
+   "lang": "mr-deva",
+   "expect": {
+    "kind": "intent",
+    "intent": "DUE_TODAY"
+   }
+  },
+  {
+   "input": "Mera is mahine ka kitna bana?",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "intent",
+    "intent": "MONTH_TOTAL"
+   }
+  },
+  {
+   "input": "Is mahine ka claim banao",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "intent",
+    "intent": "BUILD_CLAIM"
+   }
+  },
+  {
+   "input": "या महिन्याचा क्लेम तयार कर",
+   "lang": "mr-deva",
+   "expect": {
+    "kind": "intent",
+    "intent": "BUILD_CLAIM"
+   }
+  },
+  {
+   "input": "haan",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "confirm",
+    "value": "yes"
+   }
+  },
+  {
+   "input": "ho",
+   "lang": "mr",
+   "expect": {
+    "kind": "confirm",
+    "value": "yes"
+   }
+  },
+  {
+   "input": "barobar",
+   "lang": "mr",
+   "expect": {
+    "kind": "confirm",
+    "value": "yes"
+   }
+  },
+  {
+   "input": "नाही",
+   "lang": "mr-deva",
+   "expect": {
+    "kind": "confirm",
+    "value": "no"
+   }
+  },
+  {
+   "input": "nahi, Hb 8.9",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "confirm",
+    "value": "no",
+    "correction": {
+     "hb": 8.9
+    }
+   }
+  },
+  {
+   "input": "nahi, aath point nau",
+   "lang": "hinglish",
+   "expect": {
+    "kind": "confirm",
+    "value": "no",
+    "correction": {
+     "value": 8.9
+    }
+   },
+   "note": "No field named: return the bare number; UI applies it to the field it asked about (or the only numeric field if just one)."
+  },
+  {
+   "input": "",
+   "lang": "any",
+   "expect": {
+    "kind": "empty"
+   }
+  }
+ ]
+}

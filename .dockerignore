@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.env
+.env*.local
+.env.verify-bak
+test-results
+playwright-report
+docs
+deck
+*.md
+!README.md

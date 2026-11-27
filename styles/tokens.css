@@ -1,0 +1,24 @@
+/* EkBaar design tokens (docs/UI_SPEC.md section 2). Light theme only. */
+:root {
+  --eb-bg: #f7f6f2;
+  --eb-surface: #ffffff;
+  --eb-surface-2: #f1f0ea;
+  --eb-border: #e3e1d8;
+  --eb-ink: #1c2230;
+  --eb-ink-muted: #5a6272;
+  --eb-ink-faint: #8a90a0;
+  --eb-primary: #0b5d4b;
+  --eb-primary-600: #0e6e59;
+  --eb-primary-50: #e8f3ef;
+  --eb-on-primary: #ffffff;
+  --eb-accent: #e07a00;
+  --eb-accent-50: #fff3e0;
+  --eb-success: #1e7f3c;
+  --eb-success-50: #e7f5ec;
+  --eb-warning: #a15c00;
+  --eb-warning-50: #fff4e0;
+  --eb-danger: #b42318;
+  --eb-danger-50: #fdecea;
+  --eb-info: #1d4e89;
+  --eb-info-50: #e8f0fa;
+}

@@ -1,0 +1,73 @@
+{
+ "month": "current",
+ "lines": [
+  {
+   "id": "cl01",
+   "itemCode": "JSY_ANC",
+   "beneficiaryId": "b04",
+   "amount": 300,
+   "triggerEventIds": [],
+   "proofRequired": [
+    "MCP card ANC page"
+   ],
+   "status": "approved",
+   "proofs": [
+    "MCP card (demo)"
+   ]
+  },
+  {
+   "id": "cl02",
+   "itemCode": "JSY_DELIVERY",
+   "beneficiaryId": "b04",
+   "amount": 300,
+   "triggerEventIds": [],
+   "proofRequired": [
+    "Discharge slip"
+   ],
+   "status": "approved",
+   "proofs": [
+    "Discharge slip (demo)"
+   ]
+  },
+  {
+   "id": "cl03",
+   "itemCode": "HBNC",
+   "beneficiaryId": "b04",
+   "amount": 250,
+   "triggerEventIds": [],
+   "proofRequired": [
+    "HBNC format signed by ANM"
+   ],
+   "status": "approved",
+   "proofs": [
+    "HBNC format (demo)"
+   ]
+  },
+  {
+   "id": "cl04",
+   "itemCode": "HBYC_VISIT",
+   "beneficiaryId": "b05",
+   "amount": 50,
+   "triggerEventIds": [],
+   "proofRequired": [
+    "HBYC card"
+   ],
+   "status": "submitted",
+   "proofs": [
+    "HBYC card (demo)"
+   ]
+  },
+  {
+   "id": "cl05",
+   "itemCode": "FULL_IMMUNISATION",
+   "beneficiaryId": "b06",
+   "amount": 100,
+   "triggerEventIds": [],
+   "proofRequired": [
+    "MCP card immunisation page"
+   ],
+   "status": "submitted",
+   "proofs": []
+  }
+ ]
+}
