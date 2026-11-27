@@ -27,3 +27,5 @@ As in RULEBOOK.md "Demo scenario": Kavita lines approved with proof; Aarav HBYC 
 
 ## Settings
 language `hi`, role `asha`, area `rural`, ashaName "Sunita Patil", anmName "Vandana More", village "Jambhulpada", block/taluka "Wada", district "Palghar".
+
+Generated beneficiaries must keep the demo numbers: no current-month line may be earned by seed events beyond the five stored lines (mothers delivered this month are home births; older institutional deliveries carry a JSY_DELIVERY event dated before the current month; no TB seeding event inside the current month). Meena (b03) is the one institutional mother without a JSY_DELIVERY event.

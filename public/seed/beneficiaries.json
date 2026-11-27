@@ -255,7 +255,7 @@
   "mcpCardNo": "MCP-DEMO-0122",
   "category": "mother_newborn",
   "deliveryDate": "T-3",
-  "deliveryPlace": "institutional",
+  "deliveryPlace": "home",
   "childName": "Baby of Nanda More",
   "childDob": "T-3"
  },
@@ -269,7 +269,7 @@
   "mcpCardNo": "MCP-DEMO-0123",
   "category": "mother_newborn",
   "deliveryDate": "T-9",
-  "deliveryPlace": "institutional",
+  "deliveryPlace": "home",
   "childName": "Baby of Usha Jadhav",
   "childDob": "T-9"
  },
@@ -297,7 +297,7 @@
   "mcpCardNo": "MCP-DEMO-0125",
   "category": "mother_newborn",
   "deliveryDate": "T-21",
-  "deliveryPlace": "institutional",
+  "deliveryPlace": "home",
   "childName": "Baby of Seema Bhoir",
   "childDob": "T-21"
  },
@@ -325,7 +325,7 @@
   "mcpCardNo": "MCP-DEMO-0127",
   "category": "mother_newborn",
   "deliveryDate": "T-33",
-  "deliveryPlace": "home",
+  "deliveryPlace": "institutional",
   "childName": "Baby of Rohini Dhodi",
   "childDob": "T-33"
  },
@@ -352,10 +352,10 @@
   "hamlet": "Thakurpada",
   "mcpCardNo": "MCP-DEMO-0129",
   "category": "mother_newborn",
-  "deliveryDate": "T-45",
+  "deliveryDate": "T-40",
   "deliveryPlace": "institutional",
   "childName": "Baby of Manisha Patil",
-  "childDob": "T-45"
+  "childDob": "T-40"
  },
  {
   "area": "rural",

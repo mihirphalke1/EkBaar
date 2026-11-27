@@ -65,3 +65,20 @@ Entry format:
 **For Sunita:** Money and missing-proof flags are now computed in one tested place; no AI involved.
 **Next:** Seed fixes for b28, b36 (see STATE); ASHA/claim UI.
 - 2026-11-27 18:57 IST · commit · feat: rules engine and claim builder
+
+## 2026-11-27 19:00 IST · pm · verified rules-engine (Phase 2)
+**Did:** Checked Phase 2 claims. Found a seed mismatch and a flaky test; sent the seed fix to scaffold-release.
+**How it works:** The rules give the right demo numbers on the six demo people, but extra seed events would add two more lines (1,300 instead of 1,000) and extra "earned but not claimed" prompts.
+**Files:** none (verification only)
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> first run 2 failed (rules-demo duplicate check, seed reset), next 4 runs 49 passed (flaky)
+**For Sunita:** The demo screen must show her exact numbers and only Ravi's TB as the missed claim, so the story is clear.
+**Next:** scaffold-release fixes seed and the flaky tests.
+
+## 2026-11-27 19:09 IST · scaffold-release · Seed matches demo scenario
+Did: fixed gen-seed so seed events derive 1,000/850/150; added seed-demo test; raised vitest timeouts (flaky cause: 5 s default under cold imports).
+How it works: see STATE.md handoff.
+Files: scripts/gen-seed.mjs, public/seed/*, tests/unit/seed-demo.test.ts, vitest.config.mts, docs.
+Checked: tsc clean, vitest x5 green.
+For Sunita: Paisa shows Ravi's TB (and Meena's delivery) as unclaimed.
+Next: verify and commit.
+- 2026-11-27 19:12 IST · commit · fix: seed matches demo scenario

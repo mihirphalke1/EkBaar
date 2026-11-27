@@ -23,7 +23,7 @@ add({ id: "b04", name: "Kavita Dhodi", nameDevanagari: "कविता धो�
 add({ id: "b05", name: "Aarav Pawar", nameDevanagari: "आरव पवार", husbandOrParent: "Sangita Pawar", hamlet: "Patilpada", category: "child", childName: "Aarav Pawar", childDob: "T-275", mcpCardNo: "MCP-DEMO-0105" },
   [["HBYC", "T-185", { childAgeMonths: 3 }], ["HBYC", "T-95", { childAgeMonths: 6 }], ["HBYC", "T-3", { childAgeMonths: 9 }]]);
 add({ id: "b06", name: "Siddhi Valvi", nameDevanagari: "सिद्धी वळवी", husbandOrParent: "Lata Valvi", hamlet: "Wadipada", category: "child", childName: "Siddhi Valvi", childDob: "T-335", mcpCardNo: "MCP-DEMO-0106" },
-  [["IMMUNISATION", "T-5", { vaccine: "full" }]]);
+  [["HBYC", "T-245", { childAgeMonths: 3 }], ["HBYC", "T-155", { childAgeMonths: 6 }], ["HBYC", "T-65", { childAgeMonths: 9 }], ["IMMUNISATION", "T-5", { vaccine: "full" }]]);
 add({ id: "b07", name: "Ravi Wagh", nameDevanagari: "रवी वाघ", husbandOrParent: "n/a", hamlet: "Kolipada", category: "tb", tbStartDate: "T-190", tbExpectedEndDate: "T-7", nikshayNotifiedDate: "T-189" },
   [["NIKSHAY_SEEDING", "T-180"]]);
 add({ id: "b08", name: "Pooja Gharat", nameDevanagari: "पूजा घरत", husbandOrParent: "Vikas Gharat", hamlet: "Gavthan", category: "pregnant", lmp: "T-60", edd: "T+220", mcpCardNo: "MCP-DEMO-0108" },
@@ -51,11 +51,14 @@ for (let i = 0; i < 25; i++) {
     const ancs = Math.min(4, Math.floor((-lmp - 30) / 55));
     add({ ...base, category: "pregnant", lmp: T(lmp), edd: T(lmp + 280) }, Array.from({ length: Math.max(ancs, 0) }, (_, k) => ["ANC", T(lmp + 60 + k * 55), { visitNumber: k + 1 }]));
   } else if (i < 18) {
-    const dd = -(3 + (i - 10) * 6);
-    const inst = i % 3 !== 0;
+    // i=17 is T-40 (not T-45) so day 42 is still ahead and HBNC is not complete this month.
+    const dd = i === 17 ? -40 : -(3 + (i - 10) * 6);
+    // Recent mothers (delivered this month) are home births so no JSY_DELIVERY is owed; older
+    // institutional mothers have their JSY_DELIVERY recorded in an earlier month (not in this claim).
+    const inst = dd <= -27;
     const days = inst ? [3, 7, 14, 21, 28, 42] : [1, 3, 7, 14, 21, 28, 42];
     add({ ...base, category: "mother_newborn", deliveryDate: T(dd), deliveryPlace: inst ? "institutional" : "home", childName: `Baby of ${f} ${s}`, childDob: T(dd) },
-      days.filter((d) => dd + d <= -1).map((d, k) => ["HBNC", T(dd + d), { visitNumber: k + 1, visitDay: d }]));
+      [...(inst ? [["JSY_DELIVERY", T(dd)]] : []), ...days.filter((d) => dd + d <= -1).map((d, k) => ["HBNC", T(dd + d), { visitNumber: k + 1, visitDay: d }])]);
   } else {
     const months = [4, 5, 7, 8, 10, 13, 14][i - 18];
     add({ ...base, name: `Baby ${f} ${s}`, nameDevanagari: `बाळ ${fd} ${sd}`, husbandOrParent: `${f} ${s}`, category: "child", childName: `Baby of ${f} ${s}`, childDob: T(-months * 30 - 3) },
@@ -66,7 +69,7 @@ for (let i = 0; i < 5; i++) {
   const [f, fd, s, sd] = men[i];
   const start = -(20 + i * 35);
   add({ id: id(), name: `${f} ${s}`, nameDevanagari: `${fd} ${sd}`, husbandOrParent: "n/a", hamlet: H[(i + 2) % 5], category: "tb", tbStartDate: T(start), tbExpectedEndDate: T(start + 180), nikshayNotifiedDate: T(start + 2) },
-    i % 2 === 0 ? [["NIKSHAY_SEEDING", T(start + 6)]] : []);
+    i % 2 === 0 && i > 0 ? [["NIKSHAY_SEEDING", T(start + 6)]] : []);
 }
 if (n !== 41) throw new Error(`expected b11..b40, got up to b${n - 1}`);
 
