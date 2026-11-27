@@ -6,7 +6,7 @@
 | 1 Foundation | scaffold-release | DONE | 2026-11-27 | Next.js shell, Dexie + seed (40 beneficiaries), PWA, Docker, /api/extract + /api/sync stubs; VERIFY_OK. Awaiting MIHIR CHECK C1. |
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
 | 3 Parser and extraction | parser-voice | DONE | 2026-11-27 | Rule parser (106 fixtures), safety, /api/extract with rule fallback, lib/extract 4 s timeout, Web Speech only. Keyed Gemini check skipped (no key). |
-| 4 ASHA experience | ui-asha | DONE (awaiting MIHIR CHECK C2) | 2026-11-27 | Aaj, confirm sheet, registers, i18n hi/mr/en; 8 e2e green; VERIFY_OK |
+| 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. Awaiting MIHIR CHECK C2. |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | TODO | | |
 | 6 Hardening and polish | qa-verifier + owners | TODO | | |
 | 7 README, deck, demo | docs-readme, deck-writer | TODO | | |
@@ -36,7 +36,8 @@ Acceptance: golden path up to the HBNC tracker passes in Playwright at 390x844; 
 - JSY ANC incentive paid once per pregnancy at ANC 4 (interpretation of NHM list; configurable).
 
 ## Open bugs
-(none yet)
+- P2: eslint reports 11 errors (react-hooks/refs in app/page.tsx and use-voice.ts, no-explicit-any in lib/speech.ts). Not in verify; fix in Phase 6.
+- P2: no axe/contrast audit or network-off offline test yet; Phase 6.
 
 ## Handoffs
 (each subagent appends: date, agent, what was built, files, how to test, known gaps)

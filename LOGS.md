@@ -160,3 +160,12 @@ Checked: tsc clean, vitest 110 green, Playwright 8 green at 390x844 against npm 
 For Sunita: she speaks once, hears the numbers back, says haan, sees rupees added and the next due visit.
 Next: verify.sh, STATE handoff, commit.
 - 2026-11-27 23:34 IST · commit · feat: ASHA Aaj screen, confirm flow and registers
+
+## 2026-11-27 23:35 IST · pm · Phase 4 DONE (verified)
+**Did:** Verified Phase 4 ASHA experience and closed it; paused for MIHIR CHECK C2.
+**How it works:** Sunita speaks or types one sentence into the Bolo box. The app splits it into visits and shows one card per visit with the exact words each value came from, reads it back, and saves on "Haan, sahi hai". Registers and the newborn tracker update at once.
+**Files:** docs/STATE.md
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> 110 passed; bash scripts/verify.sh -> VERIFY_OK, 8/8 e2e at 390x844 against Docker; reviewed docs/screenshots/confirm-sheet.png
+**For Sunita:** One sentence fills two visits; she sees and hears what was understood before anything is saved.
+**Next:** MIHIR CHECK C2, then Phase 5 Money, ANM and reports.
+- 2026-11-27 23:35 IST · commit · docs: close phase 4
