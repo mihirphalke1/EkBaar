@@ -92,3 +92,36 @@ Next: verify and commit.
 **Next:** Phase 3 Parser and extraction (parser-voice), no-key parts first, then pause for the Gemini key.
 - 2026-11-27 19:13 IST · commit · docs: close phase 2
 - 2026-11-27 19:13 IST · commit · docs: handoff before phase 3
+
+## 2026-11-27 22:23 IST · pm · Phase 3 plan
+**Did:** Resumed after the usage limit, confirmed health, planned Phase 3 Parser and extraction and handed it to parser-voice.
+**How it works:** The parser turns one spoken sentence (Hindi, Marathi or Hinglish) into structured visits using plain rules, so it works with no internet key. Gemini is an optional helper, and every field it returns must quote the exact words the ASHA said.
+**Files:** docs/STATE.md
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> 51 passed
+**For Sunita:** She can say a whole visit in her own words and the app understands it.
+**Next:** parser-voice builds the no-key parts.
+
+## 2026-11-27 22:23 IST · parser-voice · Phase 3 start
+Did: Read specs, started Phase 3.
+How it works: Rule parser first, Gemini optional later.
+Files: none yet
+Checked: n/a
+For Sunita: nothing yet
+Next: build lib/parser
+
+## 2026-11-27 22:36 IST · parser-voice · Parser, safety, extract, speech built
+Did: Built lib/parser (normalise, numbers, ordinals, readings, services, names, intents, finalize, gemini), lib/safety, lib/extract, lib/speech, /api/extract. 106 fixtures, 110 tests green.
+How it works: Text is folded into a Roman skeleton while remembering original positions, so every field quotes the exact words said. Name spans are found, matched with Jaro-Winkler, ties broken by husband, hamlet and visit type. Gemini only fills gaps and every field it adds must carry a quote found in the text.
+Files: lib/parser/*, lib/safety.ts, lib/extract.ts, lib/speech.ts, app/api/extract/route.ts, tests/unit/parser*.test.ts, tests/fixtures/utterances.json
+Checked: tsc clean, vitest all green, accuracy 100% on fixtures.
+For Sunita: She can say the day's visits in one breath in Hindi, Marathi or mixed and get them back for a yes or no.
+Next: curl check, verify.sh, STATE.md, commit.
+
+## 2026-11-27 22:41 IST · parser-voice · Phase 3 no-key part done
+Did: Finished no-key Phase 3; verify.sh printed VERIFY_OK; STATE.md updated.
+How it works: Rules parser answers first; Gemini path is ready but untested without a key.
+Files: see STATE.md handoff
+Checked: tsc clean, 110 tests green, curl returned engine rules with both events, VERIFY_OK.
+For Sunita: Speaking visits in her own words now turns into confirm cards.
+Next: PM runs the keyed Gemini check.
+- 2026-11-27 22:41 IST · commit · feat: parser, safety, extract and speech

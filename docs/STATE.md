@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | 1 Foundation | scaffold-release | DONE | 2026-11-27 | Next.js shell, Dexie + seed (40 beneficiaries), PWA, Docker, /api/extract + /api/sync stubs; VERIFY_OK. Awaiting MIHIR CHECK C1. |
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
-| 3 Parser and extraction | parser-voice | TODO | | Rule parser, /api/extract (Gemini + fallback), lib/speech.ts (Web Speech only), lib/safety.ts |
+| 3 Parser and extraction | parser-voice | NO-KEY PART DONE | 2026-11-27 | Rule parser, safety, extract client, speech, /api/extract. Keyed Gemini check still to run by PM after GEMINI_API_KEY is added. |
 | 4 ASHA experience | ui-asha | TODO | | |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | TODO | | |
 | 6 Hardening and polish | qa-verifier + owners | TODO | | |
@@ -13,13 +13,20 @@
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-HANDOFF 2026-11-27 19:15 IST (usage limit). Phases 1 and 2 DONE and committed. Next: Phase 3 Parser and extraction (parser-voice). Run the no-key parts first (parser, fixtures 60+, /api/extract with Gemini + rule fallback, lib/extract.ts 4 s timeout, lib/speech.ts Web Speech only, lib/safety.ts). Then PAUSE and ask Mihir to `cp .env.example .env`, add GEMINI_API_KEY if he has one, and reply "keys set" (never paste keys in chat). No Wispr Flow API anywhere. Resume with /resume.
+Phase 3 Parser and extraction (parser-voice), started 2026-11-27.
+1. lib/parser: normalise, numbers (Hindi/Marathi/Hinglish words + digits), ordinals, services, name matching, utterance split, per PARSER_SPEC.
+2. tests/fixtures/utterances.json: copy docs/fixtures and extend to 60+; accuracy report per language.
+3. lib/safety.ts: range checks (Hb, BP, newborn weight) and fixed referral text for Hb < 7.
+4. /api/extract: Gemini (GEMINI_API_KEY, server only) with source_quote substring check, rule fallback; lib/extract.ts client with 4 s timeout.
+5. lib/speech.ts: Web Speech API only (hi-IN, mr-IN) + speechSynthesis; friendly fallback when unsupported or denied.
+6. No-key checks first; then pause for Mihir to add GEMINI_API_KEY to .env for the keyed check.
+Acceptance: 100% core fixtures, >= 90% field accuracy per language; curl without keys -> engine "rules"; with key -> "gemini".
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
 - lib/rules: see the 2026-11-27 rules-engine handoff below (import from `@/lib/rules`). `deriveClaimLines(events, bens, month, settings?, existing?)`, `mergeClaimLines(stored, derived)`, `monthSummary(lines, proofs, month)`, `findMissingProof(lines, proofs)`, `findUnclaimed(events, bens, today, settings?)`, `findInProgress(...)`, `nextDueVisits(events, bens, today, settings?)`, `CATALOG`, `amountFor(code, area)`.
-- lib/parser / lib/extract:
-- lib/speech / lib/safety:
+- lib/parser / lib/extract: `parse(text, beneficiaries: BeneficiaryLite[], {today?}): ParseResult` from `@/lib/parser` (pure, sync, works offline; `BeneficiaryLite` = id, name, nameDevanagari?, husbandOrParent, hamlet, category, so a Dexie `Beneficiary` fits). Result kinds: `events` (DraftEvent[] + warnings, engine), `intent` (DUE_TODAY | MONTH_TOTAL | BUILD_CLAIM), `confirm` (yes/no + optional `correction`, bare number comes as `correction.value`), `empty`. Every result has `engine`. DraftEvent follows PARSER_SPEC; `sourceQuotes` keys: beneficiary, service, visitNumber, visitDay, childAgeMonths, vaccine, bp (bpSys+bpDia), hb, weightKg, date (date only when a date word was said; default is today). Name match: exact | fuzzy | ambiguous (candidates = ids) | unknown (spoken kept). Client: `extract(text, beneficiaries, {today?, timeoutMs?=4000})` from `@/lib/extract` posts to /api/extract and falls back to local `parse()`. Server only: `@/lib/parser/gemini` (never import it in client code). `sanitizeEvent(ev, utterance)` drops any field whose quote is not a substring.
+- lib/speech / lib/safety: `listen(lang: "hi"|"mr", onText?(text,isFinal)) -> {result: Promise<{ok:true,text}|{ok:false,reason:"unsupported"|"denied"|"no-speech"|"network"|"aborted"|"error",message}>, stop()}` (Web Speech API only, start from a tap); `message` is the friendly Wispr Flow / typing text (`FRIENDLY_MIC_MESSAGE` hi, mr). `isListenSupported()`, `speak(text, lang): Promise<boolean>` (no-op false when unsupported), `stopSpeaking()`, `isSpeakSupported()`. safety: `checkReadings(readings, {newborn?}) -> {outOfRange, referral, flags}`, `RANGES`, `REFERRAL_TEXT {hi, mr}` (the only text for Hb < 7), `RECHECK_TEXT`, `containsForbidden(text)`.
 
 ## Decisions
 - Paisa screen shows two earned-but-not-claimed prompts from the seed: Ravi Wagh TB (demo action) and Meena Bhoir JSY delivery (realistic second prompt; adding her delivery event would add 300 to the month). Demo confirms only Ravi; Ravi's prompt is listed first.
@@ -61,5 +68,12 @@ HANDOFF 2026-11-27 19:15 IST (usage limit). Phases 1 and 2 DONE and committed. N
 - scripts/gen-seed.mjs changed, public/seed regenerated (40 beneficiaries, 97 events): b28 delivery moved to T-40 (day 42 not reached); b36 has no Nikshay seeding event; mothers delivered this month (b21,b22,b23,b24) are home births; older institutional mothers (b25 to b28) have a JSY_DELIVERY event dated before this month; b06 has HBYC 3/6/9 m events.
 - Result at T=2026-11-27: deriving from ALL seed events gives 1,000 / 850 / 150 (missing proof 100). findUnclaimed gives exactly two prompts: TB_COMPLETION b07 (Ravi) and JSY_DELIVERY b03 (Meena, fixed record with no delivery event; adding one would add 300 to the month). UI may show Ravi first or hide the JSY_DELIVERY prompt in the demo.
 - Tests: tests/unit/seed-demo.test.ts. Flaky seed/rules-demo tests: cause was the default 5 s timeout hit during cold imports under parallel load; vitest.config.mts now sets testTimeout/hookTimeout 30 s. 5 consecutive full runs green. No test logic changed.
+
+### 2026-11-27 parser-voice, Phase 3 Parser and extraction (no-key part)
+- Built: `lib/parser/{types,normalise,numbers,ordinals,readings,services,names,intents,finalize,gemini,index}.ts`, `lib/safety.ts`, `lib/extract.ts`, `lib/speech.ts`, `app/api/extract/route.ts`. Added dependency `@google/genai` (spec stack; server route only).
+- How it works: `normalise` transliterates Devanagari to a Roman skeleton and keeps a per-character map back to the original, so quotes are exact substrings. Readings, ordinals, day/month phrases and services are read from tokens; names are found as spans before ka/ki/ke/cha/chi/la (or attached Marathi suffixes), matched with Jaro-Winkler on a consonant skeleton; ties are broken by husband name ("Ganesh ki patni"), hamlet, then service category; else `ambiguous`. Events are cut at each name, "aur" and date words move to the next event.
+- Tests: `npx vitest run tests/unit/parser*.test.ts` (fixtures in tests/fixtures/utterances.json, 106 fixtures, 37 core = 100%). Accuracy table is printed by the "field accuracy" test: hi 100%, hi-deva 100%, hinglish 100%, mr 100%, mr-deva 100%, overall 561/561 fields. Extras were written by the same agent, so real speech will score lower; add recordings from Flow when available.
+- /api/extract: rules always run first; with GEMINI_API_KEY and a visit-like text Gemini (`GEMINI_MODEL`, default gemini-2.5-flash, temperature 0, JSON schema) is called with a 4 s limit, output zod-validated, quote-checked, merged under rules (never overrides rules values), `engine:"gemini"`. Intents and yes/no never call Gemini. Without a body list it uses the seed names. Keyed path is UNTESTED live.
+- Known gaps: no date words beyond aaj/kal/parso/"N tarikh"; Marathi "kal" is treated as yesterday; "N ve mahine" ordinals only to 10; names that equal a stop word cannot be matched; ANC visit number from a bare digit only when next to the keyword; unknown-name spans only appear before a particle (ka/ki/ke/ko/cha/chi/che/la/ne).
 
 ## History
