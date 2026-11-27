@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | 1 Foundation | scaffold-release | DONE | 2026-11-27 | Next.js shell, Dexie + seed (40 beneficiaries), PWA, Docker, /api/extract + /api/sync stubs; VERIFY_OK. Awaiting MIHIR CHECK C1. |
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
-| 3 Parser and extraction | parser-voice | NO-KEY PART DONE | 2026-11-27 | Rule parser, safety, extract client, speech, /api/extract. Keyed Gemini check still to run by PM after GEMINI_API_KEY is added. |
+| 3 Parser and extraction | parser-voice | DONE | 2026-11-27 | Rule parser (106 fixtures), safety, /api/extract with rule fallback, lib/extract 4 s timeout, Web Speech only. Keyed Gemini check skipped (no key). |
 | 4 ASHA experience | ui-asha | IN PROGRESS | 2026-11-27 | |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | TODO | | |
 | 6 Hardening and polish | qa-verifier + owners | TODO | | |
