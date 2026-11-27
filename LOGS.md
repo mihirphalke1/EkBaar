@@ -211,3 +211,12 @@ Checked: tsc clean, vitest 110, playwright 19 on dev.
 For Sunita: ANM sees her words and photo, queries come back as a remark on her claim line.
 Next: verify.sh, commit.
 - 2026-11-28 00:04 IST · commit · feat: ANM dashboard, print views and about page
+
+## 2026-11-28 00:05 IST · pm · Phase 5 DONE (verified)
+**Did:** Verified Phase 5 and closed it. Logged a P1: the demo numbers depend on the real date. Planned Phase 6.
+**How it works:** The whole story now runs end to end. Sunita speaks two visits, claims Ravi's forgotten TB money, adds a proof photo, and sends the claim. The ANM sees each line with the exact words it came from, approves it, and prints the claim form.
+**Files:** docs/STATE.md
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> 110 passed; bash scripts/verify.sh -> VERIFY_OK, 19/19 e2e against Docker; reviewed docs/screenshots/anm.png
+**For Sunita:** Her ANM can check and approve her claim without asking her to repeat anything.
+**Next:** qa-verifier full pass for Phase 6.
+- 2026-11-28 00:05 IST · commit · docs: close phase 5, plan phase 6

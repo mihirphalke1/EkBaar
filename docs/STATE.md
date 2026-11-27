@@ -7,17 +7,17 @@
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
 | 3 Parser and extraction | parser-voice | DONE | 2026-11-27 | Rule parser (106 fixtures), safety, /api/extract with rule fallback, lib/extract 4 s timeout, Web Speech only. Keyed Gemini check skipped (no key). |
 | 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. C2 checked. |
-| 5 Money, ANM, reports | ui-asha, ui-anm-reports | DONE | 2026-11-27 | /claim, /anm, /print/*, /about built; golden path e2e green |
-| 6 Hardening and polish | qa-verifier + owners | TODO | | |
+| 5 Money, ANM, reports | ui-asha, ui-anm-reports | DONE | 2026-11-28 | Paisa (unclaimed, proof camera, send to ANM, voice summary), ANM dashboard with quotes and remarks, print views with disclaimer, /about; full golden path 19/19 e2e on dev and Docker. |
+| 6 Hardening and polish | qa-verifier + owners | IN PROGRESS | 2026-11-28 | |
 | 7 README, deck, demo | docs-readme, deck-writer | TODO | | |
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-Phase 5 Money, ANM and reports, started 2026-11-27. (Phase 4 DONE, C2 checked.)
-1. ui-asha: Paisa /claim screen: earned-but-not-claimed (Ravi first), missing proof with camera capture, claim lines, send to ANM, voice summary per RULEBOOK.
-2. ui-anm-reports: ANM dashboard (/anm) with source quotes and approve/return with remark textarea (Wispr Flow types into it).
-3. ui-anm-reports: print views per REPORTS_SPEC (/print/[view]) with the prototype disclaimer; /about page; role switch.
-Acceptance: full golden path green in Playwright against npm run dev and against Docker via verify.sh (totals 2,300 / 850 / 1,450); print views render.
+Phase 6 Hardening and polish, started 2026-11-28. (Phase 5 DONE.)
+1. qa-verifier: full pass (verify.sh, final-check.sh, Playwright, no-key fresh start, mobile viewport, UX vs UI_SPEC, offline, i18n, a11y), writes docs/QA_REPORT.md.
+2. Owners fix all P0/P1, including the date-dependence P1 in Open bugs and the eslint errors.
+3. Check: empty and error states, Reset demo data, ?demoToday=, lazy ANM, no heavy libs on ASHA screens.
+Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
@@ -34,6 +34,7 @@ Acceptance: full golden path green in Playwright against npm run dev and against
 - JSY ANC incentive paid once per pregnancy at ANC 4 (interpretation of NHM list; configurable).
 
 ## Open bugs
+- P1: demo numbers depend on today's date. Seed dates are relative, so near a month start (judging will likely happen in December) lines may fall into the previous month and Paisa would not show 1,000/850/150. e2e pins 2026-11-27. Fix: the app must show the demo scenario on any real date with no query param (e.g. default demo month anchored so all demo events land in the same month), keeping ?demoToday= for recording.
 - P2: eslint reports 11 errors (react-hooks/refs in app/page.tsx and use-voice.ts, no-explicit-any in lib/speech.ts). Not in verify; fix in Phase 6.
 - P2: no axe/contrast audit or network-off offline test yet; Phase 6.
 
