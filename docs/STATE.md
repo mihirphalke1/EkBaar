@@ -13,13 +13,7 @@
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-Phase 2 Rules engine (rules-engine), started 2026-11-27. (Phase 1 DONE; C1 checked and pushed.)
-1. Incentive catalog in lib/rules as typed data, every amount and rule from docs/RULEBOOK.md.
-2. Completion rules (ANC 4, HBNC 6 of 6 etc.), eligibility, once-per-pregnancy JSY rule.
-3. Claim builder: claim lines from events, missing-proof flags, earned-but-unclaimed detection.
-4. monthSummary: total / approved / pending.
-5. Unit tests for every rule, plus the demo scenario: 1,000 / 850 / 150 before, 2,300 / 850 / 1,450 after.
-Acceptance: all rules tests green; tsc clean.
+HANDOFF 2026-11-27 19:15 IST (usage limit). Phases 1 and 2 DONE and committed. Next: Phase 3 Parser and extraction (parser-voice). Run the no-key parts first (parser, fixtures 60+, /api/extract with Gemini + rule fallback, lib/extract.ts 4 s timeout, lib/speech.ts Web Speech only, lib/safety.ts). Then PAUSE and ask Mihir to `cp .env.example .env`, add GEMINI_API_KEY if he has one, and reply "keys set" (never paste keys in chat). No Wispr Flow API anywhere. Resume with /resume.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.

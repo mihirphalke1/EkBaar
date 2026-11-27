@@ -91,3 +91,4 @@ Next: verify and commit.
 **For Sunita:** She sees exactly what she earned and what she forgot to claim, like Ravi's TB course worth 1,000.
 **Next:** Phase 3 Parser and extraction (parser-voice), no-key parts first, then pause for the Gemini key.
 - 2026-11-27 19:13 IST · commit · docs: close phase 2
+- 2026-11-27 19:13 IST · commit · docs: handoff before phase 3
