@@ -1,5 +1,5 @@
 import { getDb, type Beneficiary, type Proof, type EkBaarDB, type Settings, type VisitEvent } from "./db";
-import { demoToday, resolveOffset } from "./dates";
+import { demoToday, resolveOffset, seedAnchor } from "./dates";
 
 const DATE_KEYS = ["lmp", "edd", "deliveryDate", "childDob", "tbStartDate", "tbExpectedEndDate", "nikshayNotifiedDate"] as const;
 
@@ -28,7 +28,7 @@ function placeholderProof(label: string): Promise<Blob | undefined> {
 
 /** Writes all seed data into an empty database. Returns the beneficiary count. */
 export async function seedDatabase(db: EkBaarDB = getDb(), pin?: string | null): Promise<number> {
-  const today = demoToday(pin);
+  const today = seedAnchor(demoToday(pin));
   const [bens, events, claim, settings] = await Promise.all([
     load<Beneficiary[]>("beneficiaries"),
     load<VisitEvent[]>("events"),
@@ -59,7 +59,7 @@ export async function seedDatabase(db: EkBaarDB = getDb(), pin?: string | null):
     await db.events.bulkPut(events.map((e) => ({ ...e, date: resolveOffset(e.date, today), createdAt: now })));
     await db.claimLines.bulkPut(lines as never);
     await db.proofs.bulkPut(proofs);
-    await db.settings.put({ ...settings, id: "main", demoToday: pin ?? undefined, seededAt: now });
+    await db.settings.put({ ...settings, id: "main", demoToday: today, seededAt: now });
   });
   return bens.length;
 }

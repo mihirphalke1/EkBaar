@@ -18,3 +18,14 @@ export function resolveOffset(value: string, today: string): string {
 export function demoToday(pin?: string | null, now: Date = new Date()): string {
   return pin && /^\d{4}-\d{2}-\d{2}$/.test(pin) ? pin : isoDate(now);
 }
+
+/**
+ * Seed anchor: the day the relative seed dates are resolved against. Seed offsets reach back up to
+ * 14 days and must stay inside the current month (Ravi's TB end, Meena's visits), so early in a month
+ * the anchor is the 15th. The app then treats that day as "today" (settings.demoToday).
+ */
+export const SEED_MIN_DAY = 15;
+export function seedAnchor(today: string): string {
+  const day = Number(today.slice(8, 10));
+  return day >= SEED_MIN_DAY ? today : `${today.slice(0, 8)}${String(SEED_MIN_DAY)}`;
+}

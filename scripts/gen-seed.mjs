@@ -52,7 +52,9 @@ for (let i = 0; i < 25; i++) {
     add({ ...base, category: "pregnant", lmp: T(lmp), edd: T(lmp + 280) }, Array.from({ length: Math.max(ancs, 0) }, (_, k) => ["ANC", T(lmp + 60 + k * 55), { visitNumber: k + 1 }]));
   } else if (i < 18) {
     // i=17 is T-40 (not T-45) so day 42 is still ahead and HBNC is not complete this month.
-    const dd = i === 17 ? -40 : -(3 + (i - 10) * 6);
+    // The anchor day is 15..31 of the month, so month start is T-14..T-30: an institutional mother's
+    // JSY_DELIVERY (dated at delivery) must be at or before T-31 to stay out of the current month (b25 is T-31).
+    const dd = i === 17 ? -40 : i === 14 ? -31 : -(3 + (i - 10) * 6);
     // Recent mothers (delivered this month) are home births so no JSY_DELIVERY is owed; older
     // institutional mothers have their JSY_DELIVERY recorded in an earlier month (not in this claim).
     const inst = dd <= -27;
@@ -62,7 +64,7 @@ for (let i = 0; i < 25; i++) {
   } else {
     const months = [4, 5, 7, 8, 10, 13, 14][i - 18];
     add({ ...base, name: `Baby ${f} ${s}`, nameDevanagari: `बाळ ${fd} ${sd}`, husbandOrParent: `${f} ${s}`, category: "child", childName: `Baby of ${f} ${s}`, childDob: T(-months * 30 - 3) },
-      [3, 6, 9, 12].filter((m) => m < months).map((m) => ["HBYC", T(-(months - m) * 30), { childAgeMonths: m }]));
+      [3, 6, 9, 12].filter((m) => m < months).map((m) => ["HBYC", T(-(months - m) * 30 - 1), { childAgeMonths: m }]));
   }
 }
 for (let i = 0; i < 5; i++) {

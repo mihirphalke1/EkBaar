@@ -35,7 +35,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 
 ## Open bugs
 (from docs/QA_REPORT.md, 2026-11-28; no P0)
-- P1: demo numbers depend on today's date (owner scaffold-release + rules-engine). With ?demoToday=2026-12-01/12-05/2027-01-02 the golden path ends 1,300/850/450 (Ravi TB event dated T-3 falls in the previous month); with no param on 11-28..30 Paisa starts at 1,300 and on 12-31 at 1,500. Works on 11-27 and 12-15. Fix so any real date shows 1,000/850/150 then 2,300/850/1,450.
+- RESOLVED 2026-11-28 (scaffold-release): demo numbers depend on today's date. See handoff "Date-independent seed" below.
 - P1: final-check "No Aadhaar fields" fails on the about.trust.3 copy (hi/en) (ui-anm-reports). Reword.
 - P1: axe color-contrast on sync badge, tab triggers, status chips; "Paisa dekhein" aria-label mismatch (ui-asha).
 - P1: eslint 22 errors (react-hooks/refs in app/page, claim page, use-voice, app-provider, money-meter, coach-card, claim-line, proof-zoom; no-explicit-any in lib/speech.ts and parser tests; rules-of-hooks in tests/e2e/fixtures.ts).
@@ -105,3 +105,9 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 ### 2026-11-28 ui-anm-reports, fixes found at verify
 - Seed dates are relative, so e2e now pins today via tests/e2e/fixtures.ts (`?demoToday=2026-11-27` appended to every goto). Import `test`/`expect` from "./fixtures" in new specs.
 - app/page.tsx: the Aaj date line is prerendered at build time, which caused React hydration error #418 in Docker when the build day differs from today; added suppressHydrationWarning on that paragraph.
+
+
+## Handoff 2026-11-28 (scaffold-release): date-independent seed
+- Design: `seedAnchor(today)` in lib/dates.ts. Seed offsets resolve against the real date (or ?demoToday pin) when its day is 15 or later, otherwise against the 15th of that month; the anchor is stored in `settings.demoToday`, so the app's "today" is frozen at seed time (up to 14 days ahead of the real date early in a month; resets re-anchor). Keeps all T-14 events and Ravi's TB end inside the month.
+- scripts/gen-seed.mjs: b25 delivery T-31 (JSY_DELIVERY stays out of any 31-day month); child HBYC history at -(gap*30)-1 so a visit never lands on T-30. public/seed regenerated (40 beneficiaries, 98 events). lib/rules untouched.
+- Tests: tests/unit/seed-demo.test.ts sweeps every day of Nov 2026 to Feb 2027 plus 2028-02-29 (before scenario, unclaimed prompts, golden path 2,300/850/1,450, Meena 2 of 6). tests/e2e/demo-dates.spec.ts runs the golden path with pins 2026-12-01 and 2027-01-31, no param, and faked clocks 2026-12-01 and 2027-01-31. fixtures.ts pinning unchanged for other specs.

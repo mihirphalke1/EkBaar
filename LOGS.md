@@ -237,3 +237,12 @@ Next: owners fix P1, re-run verify.
 **For Sunita:** Clearer badges, and the app always tells the same true story.
 **Next:** scaffold-release fixes the date dependence.
 - 2026-11-28 00:12 IST · commit · docs: QA report for phase 6
+
+## 2026-11-28 00:18 IST · scaffold-release · Seed holds on any date
+Did: Fixed P1 date dependence. Seed anchor = real/pinned day if >= 15 else the 15th; stored in settings.demoToday.
+How it works: lib/dates seedAnchor; gen-seed moved b25 delivery to T-31 and HBYC history to -30n-1 so nothing crosses a month edge.
+Files: lib/dates.ts, lib/seed.ts, scripts/gen-seed.mjs, public/seed/*, tests/unit/seed-demo.test.ts, tests/e2e/demo-dates.spec.ts, docs/STATE.md
+Checked: 242 unit date cases and 5 e2e date cases pass.
+For Sunita: money numbers are always the same on any day.
+Next: verify and commit.
+- 2026-11-28 00:19 IST · commit · fix: demo scenario holds on any date
