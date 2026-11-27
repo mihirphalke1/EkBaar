@@ -82,3 +82,12 @@ Checked: tsc clean, vitest x5 green.
 For Sunita: Paisa shows Ravi's TB (and Meena's delivery) as unclaimed.
 Next: verify and commit.
 - 2026-11-27 19:12 IST · commit · fix: seed matches demo scenario
+
+## 2026-11-27 19:13 IST · pm · Phase 2 DONE
+**Did:** Verified the seed fix and closed Phase 2 Rules engine.
+**How it works:** Every rupee comes from a small rule list in lib/rules. The app adds up the lines for the month, marks which ones still need a proof photo, and spots work the ASHA did but never claimed. On the demo data it shows 1,000 earned, 850 approved, 150 pending, and after the demo steps 2,300 / 850 / 1,450, as the rulebook says.
+**Files:** docs/STATE.md
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> 51 passed; scaffold-release reported verify.sh VERIFY_OK and 5 green runs
+**For Sunita:** She sees exactly what she earned and what she forgot to claim, like Ravi's TB course worth 1,000.
+**Next:** Phase 3 Parser and extraction (parser-voice), no-key parts first, then pause for the Gemini key.
+- 2026-11-27 19:13 IST · commit · docs: close phase 2

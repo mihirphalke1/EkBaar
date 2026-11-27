@@ -28,6 +28,8 @@ Acceptance: all rules tests green; tsc clean.
 - lib/speech / lib/safety:
 
 ## Decisions
+- Paisa screen shows two earned-but-not-claimed prompts from the seed: Ravi Wagh TB (demo action) and Meena Bhoir JSY delivery (realistic second prompt; adding her delivery event would add 300 to the month). Demo confirms only Ravi; Ravi's prompt is listed first.
+- Vitest test and hook timeout raised to 30 s (cold imports under parallel load caused flaky failures).
 - Data lives in the browser (Dexie); server is stateless. Same behaviour on Docker, Vercel, Render.
 - Wispr Flow is used as the app only: the phone bubble and the desktop app type into the Bolo and ANM remark textareas (parse after an 800 ms pause). Our mic uses only the browser Web Speech API (hi-IN, mr-IN), with a friendly message if unsupported. All paths feed the same parse(). GEMINI_API_KEY is the only optional key.
 - JSY ANC incentive paid once per pregnancy at ANC 4 (interpretation of NHM list; configurable).
