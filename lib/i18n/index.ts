@@ -23,3 +23,9 @@ export const inr = (n: number) => `₹${new Intl.NumberFormat("en-IN").format(n)
 import { shortDate } from "@/lib/rules";
 /** "4 Dec" for Hindi and English (Roman months read the same everywhere), Devanagari months for Marathi. */
 export const dateShort = (iso: string, lang: Lang) => shortDate(iso, lang === "mr" ? "mr" : "en");
+
+/** Show a stored proof label (kept in English in the rules) in the ASHA's language. Unknown labels pass through. */
+export function proofLabel(tr: (key: Key, vars?: Record<string, string | number>) => string, kind: string): string {
+  const key = `proof.l.${kind}` as Key;
+  return key in hi ? tr(key) : kind;
+}

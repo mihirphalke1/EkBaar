@@ -34,7 +34,7 @@ export function RoleSwitch() {
             aria-pressed={role === r}
             onClick={() => go(r)}
             className={cn(
-              "flex min-h-10 min-w-14 items-center justify-center rounded-lg px-3",
+              "flex min-h-12 min-w-14 items-center justify-center rounded-lg px-3",
               role === r ? "bg-card text-primary shadow-sm" : "text-muted-foreground",
             )}
           >
@@ -48,7 +48,7 @@ export function RoleSwitch() {
         aria-label={t("role.info")}
         aria-expanded={note}
         onClick={() => setNote((n) => !n)}
-        className="flex size-10 items-center justify-center rounded-full text-muted-foreground"
+        className="flex size-12 items-center justify-center rounded-full text-muted-foreground"
       >
         <Info className="size-5" aria-hidden />
       </button>

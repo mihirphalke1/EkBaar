@@ -17,7 +17,7 @@ export function LangToggle() {
           data-testid={`lang-${l}`}
           onClick={() => setLang(l)}
           className={cn(
-            "min-h-10 min-w-12 rounded-lg px-3 text-sm font-medium",
+            "min-h-12 min-w-12 rounded-lg px-3 text-sm font-medium",
             lang === l ? "bg-card text-primary shadow-sm" : "text-muted-foreground",
           )}
         >

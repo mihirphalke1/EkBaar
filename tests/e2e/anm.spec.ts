@@ -76,6 +76,7 @@ test("full golden path: speak, claim 2,300 / 850 / 1,450, ANM sees the quote and
   // The ASHA sees the ANM decision.
   await page.getByTestId("role-asha").click();
   await page.getByTestId("nav-claim").click();
+  await page.getByTestId("approved-toggle").click();
   await expect(page.locator('[data-testid="claim-line"][data-code="JSY_ANC"]').filter({ hasText: "Rekha Pawar" }).getByTestId("status-pill")).toHaveAttribute("data-state", "approved");
   await expect(page.getByTestId("stat-approved")).toHaveText("₹1,150");
 

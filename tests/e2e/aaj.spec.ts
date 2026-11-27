@@ -118,7 +118,25 @@ test("language toggle switches the Bolo title, due list shows today's newborn vi
   await expect(page.getByTestId("due-row").first()).toContainText("Meena Bhoir");
   await page.getByTestId("lang-mr").click();
   await expect(page.getByRole("heading", { name: "भेटीबद्दल बोला" })).toBeVisible();
-  await expect(page.getByTestId("flow-hint")).toContainText("Wispr Flow ने बोला");
+  await expect(page.getByTestId("flow-hint")).toContainText("Wispr Flow वापरा");
   await page.getByTestId("lang-en").click();
   await expect(page.getByRole("heading", { name: "Tell us about the visit" })).toBeVisible();
+});
+
+test("gibberish gets a kind message with a Try chip, and the hint clears when typing", async ({ page }) => {
+  await open(page);
+  await page.getByTestId("bolo-input").fill("kuch bhi random bakwas");
+  await expect(page.getByTestId("bolo-note")).toContainText("samajh nahi aaya", { timeout: 4000 });
+  await expect(page.getByTestId("try-instead")).toBeVisible();
+  await page.getByTestId("bolo-input").fill("kuch bhi random bakwas 2");
+  await expect(page.getByTestId("bolo-note")).toHaveCount(0);
+});
+
+test("Escape closes the confirm sheet and the draft card stays", async ({ page }) => {
+  await open(page);
+  await page.getByTestId("try-1").click();
+  await expect(page.getByTestId("confirm-sheet")).toBeVisible({ timeout: 6000 });
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("confirm-sheet")).toHaveCount(0);
+  await expect(page.getByTestId("pending-cards")).toBeVisible();
 });

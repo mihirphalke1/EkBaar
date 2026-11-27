@@ -42,6 +42,7 @@ export default function TodayPage() {
 
   // Drafts: Bolo text and unconfirmed cards survive reload and navigation.
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time hydration from localStorage after mount */
     try {
       const tx = localStorage.getItem(K_TEXT) ?? "";
       const cs = JSON.parse(localStorage.getItem(K_CARDS) ?? "[]") as Card[];
@@ -54,6 +55,7 @@ export default function TodayPage() {
       setShowTry(localStorage.getItem(K_TRY) !== "hidden");
     } catch { /* ignore a bad draft */ }
     setRestored(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
@@ -72,7 +74,7 @@ export default function TodayPage() {
     lastParsed.current = txt;
     setEngine(res.engine);
     if (res.kind === "events") {
-      if (!res.events.length) { if (explicit) setNote(t("bolo.nothing")); return; }
+      if (!res.events.length) { setNote(t("bolo.nothing")); return; }
       setNote(null);
       setCards(cardsFromResult(res, txt, live.current.via));
       setOpen(true);
@@ -103,7 +105,7 @@ export default function TodayPage() {
           setCards((cs) => cs.map((c) => (c.id === first.id ? { ...out.card, editing: !out.changed.length } : c)));
         } else setCards((cs) => cs.map((c) => (c.id === first.id ? { ...c, editing: true } : c)));
       }
-    } else if (explicit) {
+    } else {
       setNote(t("bolo.nothing"));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,6 +118,7 @@ export default function TodayPage() {
   const setText = useCallback((v: string, how: "mic" | "typed") => {
     setTextState(v);
     setVia(how);
+    setNote(null); // an old hint ("say something first", "not understood") must not outlive the text it was about
     localStorage.setItem(K_TEXT, v);
     if (timer.current) clearTimeout(timer.current);
     if (v.trim() && v !== lastParsed.current) {

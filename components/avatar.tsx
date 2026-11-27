@@ -1,5 +1,5 @@
 const TONES = [
-  ["#E8F3EF", "#0B5D4B"], ["#FFF3E0", "#A15C00"], ["#E8F0FA", "#1D4E89"], ["#E7F5EC", "#1E7F3C"], ["#F1F0EA", "#5A6272"],
+  ["#E8F3EF", "#0B5D4B"], ["#FFF3E0", "#8A4D00"], ["#E8F0FA", "#1D4E89"], ["#E7F5EC", "#17692F"], ["#F1F0EA", "#5A6272"],
 ];
 
 /** Initials in a coloured circle. No photos, no placeholder images. */

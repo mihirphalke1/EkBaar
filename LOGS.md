@@ -246,3 +246,20 @@ Checked: 242 unit date cases and 5 e2e date cases pass.
 For Sunita: money numbers are always the same on any day.
 Next: verify and commit.
 - 2026-11-28 00:19 IST · commit · fix: demo scenario holds on any date
+
+## 2026-11-28 00:19 IST · pm · verified scaffold-release (date fix)
+**Did:** Checked the date fix and recorded the anchor decision.
+**How it works:** When the demo data loads, the app picks one "today" (the real date, or the 15th of the month if it is early in the month) and builds all demo visits around it. So the month always contains the same visits and the same money, whenever a judge opens it.
+**Files:** docs/STATE.md
+**Checked:** npx tsc --noEmit -> clean; npx vitest run -> 350 passed (every day Nov 2026 to Feb 2027 + 2028-02-29); scaffold-release reported Playwright 24 passed and VERIFY_OK
+**For Sunita:** The demo shows her true month, every time.
+**Next:** ui-asha fixes contrast, aria, eslint and the UI P2s.
+
+## 2026-11-28 00:28 IST · ui-asha · Phase 6 fixes done
+Did: contrast, label-in-name, eslint, 48px toggles, mr labels, Escape, gibberish hint, Paisa fold, axe e2e.
+How it works: tokens darkened; proofLabel() maps stored labels; sheet keydown Escape; run() notes on no events.
+Files: styles/tokens.css, components/*, app/page.tsx, app/claim/page.tsx, lib/i18n/*, tests/e2e/a11y.spec.ts
+Checked: tsc, vitest 350, playwright 29, verify VERIFY_OK
+For Sunita: kinder hints, shorter Paisa, readable colours.
+Next: proof-zoom lint by ANM owner.
+- 2026-11-28 00:28 IST · commit · fix: ASHA UI contrast, a11y, lint and polish

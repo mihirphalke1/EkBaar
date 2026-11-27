@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Printer, Send, Volume2 } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, Printer, Send, Volume2 } from "lucide-react";
 import { useApp } from "@/components/app-provider";
 import { MoneyMeter } from "@/components/money-meter";
 import { ClaimLineRow } from "@/components/claim-line";
@@ -24,7 +24,9 @@ export default function ClaimPage() {
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
 
+  // Hydrate from localStorage after mount (not available during server render).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     try { setDismissed(JSON.parse(localStorage.getItem(K_NO) ?? "[]")); } catch { /* ignore */ }
   }, []);
 
@@ -64,11 +66,17 @@ export default function ClaimPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, summary.lineCount]);
 
+  // Approved lines are done work: folded away by default so the screen stays short.
+  const [showApproved, setShowApproved] = useState(false);
+  const approvedCount = useMemo(() => lines.filter((l) => lineState(l, proofs) === "approved").length, [lines, proofs]);
   const grouped = useMemo(() => {
     const m = new Map<string, typeof lines>();
-    for (const l of lines) m.set(l.itemCode, [...(m.get(l.itemCode) ?? []), l]);
+    for (const l of lines) {
+      if (!showApproved && lineState(l, proofs) === "approved") continue;
+      m.set(l.itemCode, [...(m.get(l.itemCode) ?? []), l]);
+    }
     return [...m.entries()];
-  }, [lines]);
+  }, [lines, proofs, showApproved]);
 
   async function send() {
     setSending(true);
@@ -137,6 +145,18 @@ export default function ClaimPage() {
       <section aria-labelledby="h-lines" className="flex flex-col gap-3">
         <h3 id="h-lines" className="text-xl font-bold">{t("pz.lines.title")} <span className="text-muted-foreground">({lines.length})</span></h3>
         {lines.length === 0 && <p className="rounded-2xl border border-dashed border-border p-5 text-lg text-muted-foreground" data-testid="claim-empty">{t("pz.lines.empty")}</p>}
+        {approvedCount > 0 && (
+          <button
+            type="button"
+            data-testid="approved-toggle"
+            aria-expanded={showApproved}
+            onClick={() => setShowApproved((v) => !v)}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-card text-base font-medium text-foreground"
+          >
+            {showApproved ? <ChevronUp className="size-5" aria-hidden /> : <ChevronDown className="size-5" aria-hidden />}
+            {showApproved ? t("pz.approved.hide") : t("pz.approved.show", { n: approvedCount })}
+          </button>
+        )}
         {grouped.map(([code, ls]) => (
           <ul key={code} className="flex flex-col gap-3" data-testid={`group-${code}`}>
             {ls.map((l) => <ClaimLineRow key={l.id} line={l} />)}

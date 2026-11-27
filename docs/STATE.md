@@ -26,6 +26,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 - lib/speech / lib/safety: `listen(lang: "hi"|"mr", onText?(text,isFinal)) -> {result: Promise<{ok:true,text}|{ok:false,reason:"unsupported"|"denied"|"no-speech"|"network"|"aborted"|"error",message}>, stop()}` (Web Speech API only, start from a tap); `message` is the friendly Wispr Flow / typing text (`FRIENDLY_MIC_MESSAGE` hi, mr). `isListenSupported()`, `speak(text, lang): Promise<boolean>` (no-op false when unsupported), `stopSpeaking()`, `isSpeakSupported()`. safety: `checkReadings(readings, {newborn?}) -> {outOfRange, referral, flags}`, `RANGES`, `REFERRAL_TEXT {hi, mr}` (the only text for Hb < 7), `RECHECK_TEXT`, `containsForbidden(text)`.
 
 ## Decisions
+- Demo date anchor (2026-11-28): the seed resolves relative dates against the real date when its day is 15 or later, otherwise against the 15th of that month, and stores it as settings.demoToday. The app's "today" is frozen at seed time, so early in a month the app may show a date up to 14 days ahead. Reset demo data re-anchors. Chosen so judges see the exact RULEBOOK story on any date.
 - Mihir has no Gemini key (2026-11-27): the keyed Gemini acceptance check is skipped. The Gemini path stays in code, untested live; the demo runs on the rule parser. Docs and deck must not claim Gemini was tested live.
 - Paisa screen shows two earned-but-not-claimed prompts from the seed: Ravi Wagh TB (demo action) and Meena Bhoir JSY delivery (realistic second prompt; adding her delivery event would add 300 to the month). Demo confirms only Ravi; Ravi's prompt is listed first.
 - Vitest test and hook timeout raised to 30 s (cold imports under parallel load caused flaky failures).
@@ -37,9 +38,9 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 (from docs/QA_REPORT.md, 2026-11-28; no P0)
 - RESOLVED 2026-11-28 (scaffold-release): demo numbers depend on today's date. See handoff "Date-independent seed" below.
 - P1: final-check "No Aadhaar fields" fails on the about.trust.3 copy (hi/en) (ui-anm-reports). Reword.
-- P1: axe color-contrast on sync badge, tab triggers, status chips; "Paisa dekhein" aria-label mismatch (ui-asha).
-- P1: eslint 22 errors (react-hooks/refs in app/page, claim page, use-voice, app-provider, money-meter, coach-card, claim-line, proof-zoom; no-explicit-any in lib/speech.ts and parser tests; rules-of-hooks in tests/e2e/fixtures.ts).
-- P2: header toggles 40 px (spec 48); /about links 27 px; English leaks in mr (proof label, try chip, about refs); "treatment" in catalog en text; Escape does not close confirm sheet; no message for gibberish input; Paisa screen long; print/about axe landmarks.
+- RESOLVED 2026-11-28 (ui-asha): axe contrast (tokens success #17692f, warning #8a4d00, tabs muted text) and label-in-name; e2e tests/e2e/a11y.spec.ts runs axe on /, /registers, /claim.
+- PARTLY RESOLVED 2026-11-28 (ui-asha: all app/ and components/ errors fixed; left: components/anm/proof-zoom.tsx set-state-in-effect (ANM owner), lib/speech.ts and test any's) was: eslint 22 errors (react-hooks/refs in app/page, claim page, use-voice, app-provider, money-meter, coach-card, claim-line, proof-zoom; no-explicit-any in lib/speech.ts and parser tests; rules-of-hooks in tests/e2e/fixtures.ts).
+- RESOLVED 2026-11-28 (ui-asha): header toggles 48 px, mr leaks (try chip, proof labels), Escape closes sheet, gibberish message with Try chip, Paisa approved lines collapsed. Remaining P2: /about links 27 px; (was) header toggles 40 px (spec 48); /about links 27 px; English leaks in mr (proof label, try chip, about refs); "treatment" in catalog en text; Escape does not close confirm sheet; no message for gibberish input; Paisa screen long; print/about axe landmarks.
 - README, deck PDF are Phase 7 (final-check fails on them as expected).
 
 ## Handoffs
@@ -111,3 +112,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 - Design: `seedAnchor(today)` in lib/dates.ts. Seed offsets resolve against the real date (or ?demoToday pin) when its day is 15 or later, otherwise against the 15th of that month; the anchor is stored in `settings.demoToday`, so the app's "today" is frozen at seed time (up to 14 days ahead of the real date early in a month; resets re-anchor). Keeps all T-14 events and Ravi's TB end inside the month.
 - scripts/gen-seed.mjs: b25 delivery T-31 (JSY_DELIVERY stays out of any 31-day month); child HBYC history at -(gap*30)-1 so a visit never lands on T-30. public/seed regenerated (40 beneficiaries, 98 events). lib/rules untouched.
 - Tests: tests/unit/seed-demo.test.ts sweeps every day of Nov 2026 to Feb 2027 plus 2028-02-29 (before scenario, unclaimed prompts, golden path 2,300/850/1,450, Meena 2 of 6). tests/e2e/demo-dates.spec.ts runs the golden path with pins 2026-12-01 and 2027-01-31, no param, and faked clocks 2026-12-01 and 2027-01-31. fixtures.ts pinning unchanged for other specs.
+
+### 2026-11-28 ui-asha, Phase 6 fixes
+- Fixed: contrast tokens, label-in-name, eslint in app/components, 48 px header toggles, Marathi completeness (proof labels via proofLabel() in lib/i18n), Escape on confirm sheet with focus return, gibberish note + Try chip, stale note cleared on typing, Paisa approved lines folded (approved-toggle). Added @axe-core/playwright (dev) and a11y.spec.ts, two aaj e2e tests. Screenshots refreshed.
+- Gaps: components/anm/proof-zoom.tsx lint (ANM owner); proof labels still stored in English in rules (UI translates).

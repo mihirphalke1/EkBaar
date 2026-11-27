@@ -14,6 +14,8 @@ function useCountUp(target: number): number {
   useEffect(() => {
     if (from.current === target) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Reduced motion: jump to the number at once (external media query, not derived state).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (reduce) { from.current = target; setV(target); return; }
     const start = performance.now();
     const a = from.current;
@@ -55,7 +57,6 @@ export function MoneyMeter() {
   return (
     <Link
       href="/claim"
-      aria-label={t("money.open")}
       data-testid="money-meter"
       className="relative block rounded-2xl border border-border bg-card p-4 shadow-sm"
     >

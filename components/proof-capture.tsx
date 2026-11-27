@@ -6,7 +6,7 @@ import { Avatar } from "@/components/avatar";
 import { showToast } from "@/components/toast";
 import { getDb, type ClaimLine } from "@/lib/db";
 import { attachProof } from "@/lib/claims";
-import { inr, type Key } from "@/lib/i18n";
+import { inr, proofLabel, type Key } from "@/lib/i18n";
 
 /** One missing-proof row: who, what is needed, and a big camera button (opens the rear camera on Android). */
 export function ProofCapture({ line, missing }: { line: ClaimLine; missing: string[] }) {
@@ -44,7 +44,7 @@ export function ProofCapture({ line, missing }: { line: ClaimLine; missing: stri
       </div>
       <p className="mt-2 flex items-center gap-2 text-base font-medium" style={{ color: "var(--eb-warning)" }}>
         <FileWarning className="size-5" aria-hidden />
-        {t("pz.proof.need", { what: missing.join(", ") })}
+        {t("pz.proof.need", { what: missing.map((m) => proofLabel(t, m)).join(", ") })}
       </p>
       <input ref={input} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} data-testid="proof-input" aria-label={t("pz.proof.photo")} onChange={onFile} />
       <button

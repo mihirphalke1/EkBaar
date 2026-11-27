@@ -7,6 +7,8 @@ import { useApp } from "@/components/app-provider";
 export function CoachCard() {
   const { t } = useApp();
   const [show, setShow] = useState(false);
+  // Reads localStorage, which only exists in the browser: must run after mount.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setShow(localStorage.getItem("ekbaar.coach") !== "done"); }, []);
   if (!show) return null;
   const steps = [

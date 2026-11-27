@@ -51,11 +51,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("ekbaar.lang");
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time hydration of language and online state after mount */
     if (stored === "hi" || stored === "mr" || stored === "en") setLangState(stored);
     const pin = new URLSearchParams(window.location.search).get("demoToday");
     ensureSeeded(db, pin).catch(() => {}).finally(() => setReady(true));
     const up = () => setOnline(navigator.onLine);
     up();
+    /* eslint-enable react-hooks/set-state-in-effect */
     window.addEventListener("online", up);
     window.addEventListener("offline", up);
     return () => {

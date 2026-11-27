@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, Clock, FileWarning, HelpCircle, Send, ImageIcon, ChevronDown } from "lucide-react";
 import { useApp } from "@/components/app-provider";
 import { Avatar } from "@/components/avatar";
-import { dateShort, inr, type Key } from "@/lib/i18n";
+import { dateShort, inr, proofLabel, type Key } from "@/lib/i18n";
 import { lineState, type LineState } from "@/lib/rules";
 import type { ClaimLine, Proof, VisitEvent } from "@/lib/db";
 
@@ -32,6 +32,8 @@ export function ProofThumb({ proof, alt }: { proof: Proof; alt: string }) {
   useEffect(() => {
     if (!proof.blob) return;
     const u = URL.createObjectURL(proof.blob);
+    // Object URLs are a browser resource created in the effect and revoked on cleanup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [proof.blob]);
@@ -67,7 +69,7 @@ export function ClaimLineRow({ line }: { line: ClaimLine }) {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <StatusPill state={state} />
         {mine.some((p) => p.blob) ? (
-          mine.filter((p) => p.blob).map((p) => <ProofThumb key={p.id} proof={p} alt={t("pz.proof.alt", { what: p.kind })} />)
+          mine.filter((p) => p.blob).map((p) => <ProofThumb key={p.id} proof={p} alt={t("pz.proof.alt", { what: proofLabel(t, p.kind) })} />)
         ) : mine.length ? (
           <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"><ImageIcon className="size-4" aria-hidden />{t("pz.proof.have")}</span>
         ) : null}

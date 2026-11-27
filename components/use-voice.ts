@@ -11,7 +11,7 @@ export function useVoice(lang: "hi" | "mr", onFinal: (text: string) => void, onI
   const [error, setError] = useState<string | null>(null);
   const handle = useRef<ListenHandle | null>(null);
   const cbs = useRef({ onFinal, onInterim });
-  cbs.current = { onFinal, onInterim };
+  useEffect(() => { cbs.current = { onFinal, onInterim }; });
 
   const stop = useCallback(() => handle.current?.stop(), []);
   const start = useCallback(() => {

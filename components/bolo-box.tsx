@@ -117,7 +117,18 @@ export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, show
             </span>
           )}
           {engine === "rules" && <span className="text-sm" style={{ color: "var(--eb-ink-muted)" }}>{t("engine.note")}</span>}
-          {note && <span role="status" className="w-full text-base font-medium" style={{ color: "var(--eb-warning)" }}>{note}</span>}
+          {note && <span role="status" data-testid="bolo-note" className="w-full text-base font-medium" style={{ color: "var(--eb-warning)" }}>{note}</span>}
+          {note === t("bolo.nothing") && (
+            <button
+              type="button"
+              data-testid="try-instead"
+              onClick={() => typeIn(samples[0])}
+              className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-primary bg-background px-3 py-2 text-left text-base font-medium text-primary"
+            >
+              <span><span className="block text-sm text-muted-foreground">{t("bolo.tryThis")}</span>{samples[0]}</span>
+              <span className="shrink-0 font-bold">{t("bolo.tryBtn")}</span>
+            </button>
+          )}
         </div>
       )}
       {showTry && (

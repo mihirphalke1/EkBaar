@@ -17,6 +17,8 @@ test("Paisa before the demo shows 1,000 / 850 / 150 and Ravi first", async ({ pa
   await expect(page.getByTestId("stat-approved")).toHaveText("₹850");
   await expect(page.getByTestId("stat-pending")).toHaveText("₹150");
   await expect(page.getByTestId("missing-count")).toHaveText("(1)");
+  // Approved lines are folded away by default; the toggle brings them back.
+  await page.getByTestId("approved-toggle").click();
   await expect(page.getByTestId("claim-line")).toHaveCount(5);
   const first = page.getByTestId("unclaimed-card").first();
   await expect(first).toContainText("Ravi Wagh");

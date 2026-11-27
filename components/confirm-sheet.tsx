@@ -25,6 +25,21 @@ interface SheetProps {
 export function ConfirmSheet({ cards, onChange, onConfirm, onDiscard, onClose }: SheetProps) {
   const { t } = useApp();
   const card = cards[0];
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { onCloseRef.current = onClose; });
+  // Escape closes the sheet; focus moves into it on open and returns to where it was on close.
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onCloseRef.current(); };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (before && document.contains(before)) before.focus({ preventScroll: true });
+      else document.querySelector<HTMLElement>('[data-testid="pending-cards"], [data-testid="bolo-input"]')?.focus({ preventScroll: true });
+    };
+  }, []);
   if (!card) return null;
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center" data-testid="confirm-sheet">
@@ -39,7 +54,7 @@ export function ConfirmSheet({ cards, onChange, onConfirm, onDiscard, onClose }:
           <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-foreground" data-testid="confirm-count">
             {t("confirm.count", { i: 1, n: cards.length })}
           </span>
-          <button type="button" onClick={onClose} aria-label={t("bolo.clear")} className="flex min-h-12 min-w-12 items-center justify-center rounded-xl text-muted-foreground">
+          <button ref={closeRef} type="button" onClick={onClose} aria-label={t("bolo.clear")} className="flex min-h-12 min-w-12 items-center justify-center rounded-xl text-muted-foreground">
             <X className="size-6" aria-hidden />
           </button>
         </div>
