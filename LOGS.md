@@ -186,3 +186,28 @@ Checked: 11 e2e green, 1,000/850/150 then 2,300/850/1,450, tsc clean, vitest 110
 For Sunita: big photo button, one green yes per prompt, summary spoken on tap.
 Next: verify.sh, commit.
 - 2026-11-27 23:53 IST · commit · feat: Paisa claim screen with proofs and unclaimed work
+
+## 2026-11-27 23:53 IST · pm · verified ui-asha (Paisa)
+**Did:** Checked the Paisa screen build before handing ANM and print work to ui-anm-reports.
+**How it works:** Paisa adds up the month from the rules, shows forgotten work (Ravi's TB) to claim in one tap, and lets Sunita photograph missing proof.
+**Files:** none (verification only)
+**Checked:** git log -> 9d3d111; npx tsc --noEmit and npx vitest run (see below); ui-asha reported 11 e2e green, 1,000/850/150 -> 2,300/850/1,450
+**For Sunita:** She sees exactly how much she earned and what to fix.
+**Next:** ui-anm-reports builds /anm, /print and /about.
+
+## 2026-11-27 23:56 IST · ui-anm-reports · Start: ANM dashboard, print views, about
+Did: Read specs and ASHA handoff; planned /anm (lazy), /print/[view], /about, role switch.
+How it works: ANM reads same Dexie data as ASHA via useApp; setLineStatus writes approve/query.
+Files: (planning only)
+Checked: n/a
+For Sunita: Vandana sees what Sunita said next to each rupee.
+Next: add i18n keys, build components, e2e.
+
+## 2026-11-27 23:59 IST · ui-anm-reports · Finish: ANM, print, about built, tests green
+Did: Built /anm, /print/[view] x5, /about, role switch, i18n keys, anm.spec e2e.
+How it works: ANM reads the same Dexie data; setLineStatus writes approve/query; print views derive rows from events and lines.
+Files: components/anm/*, components/print/*, app/anm, app/print, app/about, components/role-switch.tsx, tests/e2e/anm.spec.ts
+Checked: tsc clean, vitest 110, playwright 19 on dev.
+For Sunita: ANM sees her words and photo, queries come back as a remark on her claim line.
+Next: verify.sh, commit.
+- 2026-11-28 00:04 IST · commit · feat: ANM dashboard, print views and about page

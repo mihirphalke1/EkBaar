@@ -183,7 +183,7 @@ export default function TodayPage() {
     <div className="flex flex-col gap-4">
       <section aria-label={t("greet", { name: first })} data-testid="greeting">
         <p className="text-2xl font-bold text-foreground">{ready ? t("greet", { name: first }) : t("load")}</p>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground" suppressHydrationWarning>
           {date} · {settings ? t("greet.place", { village: settings.village, block: settings.block }) : ""} ·{" "}
           <span data-testid="beneficiary-count">{ready ? bens.length : ""}</span> {t("greet.count")}
         </p>

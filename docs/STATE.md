@@ -7,7 +7,7 @@
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
 | 3 Parser and extraction | parser-voice | DONE | 2026-11-27 | Rule parser (106 fixtures), safety, /api/extract with rule fallback, lib/extract 4 s timeout, Web Speech only. Keyed Gemini check skipped (no key). |
 | 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. C2 checked. |
-| 5 Money, ANM, reports | ui-asha, ui-anm-reports | IN PROGRESS | 2026-11-27 | |
+| 5 Money, ANM, reports | ui-asha, ui-anm-reports | DONE | 2026-11-27 | /claim, /anm, /print/*, /about built; golden path e2e green |
 | 6 Hardening and polish | qa-verifier + owners | TODO | | |
 | 7 README, deck, demo | docs-readme, deck-writer | TODO | | |
 | 8 Release | PM | TODO | | |
@@ -90,4 +90,13 @@ Acceptance: full golden path green in Playwright against npm run dev and against
 - Tests: `tests/e2e/paisa.spec.ts` (1,000/850/150 before; after demo 2,300/850/1,450, missing 1,100, spoken text matches RULEBOOK), fixture `tests/fixtures/mcp-card.png`. Screenshot docs/screenshots/paisa.png.
 - Gaps: no month switcher (current month only, label shown); Meena's JSY prompt stays visible after the demo (Abhi nahi hides it, stored in ekbaar.unclaimed.no); unclaimed list capped at 3; proof kinds are prototype assumptions; no network-off test.
 
+### 2026-11-27 ui-anm-reports, Phase 5 ANM, print views, about
+- Built: `/anm` (lazy via next/dynamic, `components/anm/{dashboard,line-row,proof-zoom}.tsx`): ASHA list (Sunita real, 3 synthetic peers display-only), month stats, filters (missing proof, late entry), groups Jaanch ke liye / not sent / query / approved, each line with spoken text and highlighted source quote, proof thumbnail with zoom, Approve (blocked when proof missing) and Sawaal with a native `<textarea>` remark (Wispr Flow hint), bulk approve (submitted lines with proof), honest banner. Uses `setLineStatus`. `/print/[view]` for anc, hbnc, hbyc, immunisation, claim (`components/print/{frame,views}.tsx`): @page per view, ruled tables, blank rows, signature boxes, disclaimer, Print / Save PDF. `/about` (CSS spotlight only, no Aceternity dependency added; screenshots copied to public/about). `components/role-switch.tsx` now switches ASHA/ANM, stored in localStorage `ekbaar.role`, with an info note that both roles read the same demo data.
+- Tests: `tests/e2e/anm.spec.ts` (full golden path to ANM approve and /print/claim, query round trip, 5 print views, about). Screenshots: docs/screenshots/anm.png, print-claim.png.
+- Gaps: print/ANM screenshots taken at 390 px; bilingual print headings are constants in components/print (not i18n); Marathi copy needs native review; immunisation list has no vaccine schedule (only the rulebook full-immunisation deadline); HBNC birth weight, discharge, sex left blank; ANM filters/peers are display only; about screenshots are static copies.
+
 ## History
+
+### 2026-11-28 ui-anm-reports, fixes found at verify
+- Seed dates are relative, so e2e now pins today via tests/e2e/fixtures.ts (`?demoToday=2026-11-27` appended to every goto). Import `test`/`expect` from "./fixtures" in new specs.
+- app/page.tsx: the Aaj date line is prerendered at build time, which caused React hydration error #418 in Docker when the build day differs from today; added suppressHydrationWarning on that paragraph.
