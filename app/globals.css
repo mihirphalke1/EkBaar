@@ -92,3 +92,21 @@
     @apply font-sans;
   }
 }
+/* Short, purposeful motion. All of it is off under prefers-reduced-motion. */
+@keyframes eb-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes eb-sheet { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes eb-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(224,122,0,.55); } 100% { box-shadow: 0 0 0 18px rgba(224,122,0,0); } }
+@keyframes eb-fly { 0% { opacity: 0; transform: translateY(40px) scale(.9); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px) scale(1.05); } }
+@keyframes eb-bar { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+@keyframes eb-flash { 0% { background: var(--eb-accent-50); } 100% { background: transparent; } }
+.eb-rise { animation: eb-rise .2s ease-out; }
+.eb-sheet { animation: eb-sheet .22s ease-out; }
+.eb-ring { animation: eb-pulse-ring 1.2s ease-out infinite; }
+.eb-fly { animation: eb-fly 2.4s ease-out forwards; }
+.eb-bar { transform-origin: bottom; animation: eb-bar .5s ease-in-out infinite alternate; }
+.eb-flash { animation: eb-flash 1.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .eb-rise, .eb-sheet, .eb-ring, .eb-bar, .eb-flash { animation: none; }
+  .eb-fly { animation-duration: .01s; }
+}
+:focus-visible { outline: 3px solid var(--eb-info); outline-offset: 2px; }

@@ -1,0 +1,149 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { Keyboard, Sparkles, X, Wand2 } from "lucide-react";
+import { useApp } from "@/components/app-provider";
+import { MicButton } from "@/components/mic-button";
+
+export interface BoloBoxProps {
+  text: string;
+  setText: (v: string, via: "mic" | "typed") => void;
+  onSubmit: () => void;
+  busy: boolean;
+  via: "mic" | "typed";
+  engine?: "rules" | "gemini";
+  note?: string | null;
+  showTry: boolean;
+  onHideTry: () => void;
+}
+
+/** The hero card. A native textarea that Wispr Flow (the app) types into, plus our own Web Speech mic. */
+export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, showTry, onHideTry }: BoloBoxProps) {
+  const { t, lang } = useApp();
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const [micError, setMicError] = useState<string | null>(null);
+  const base = useRef("");
+  const typing = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => { ref.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => () => { if (typing.current) clearInterval(typing.current); }, []);
+
+  /** Sample chips type the sentence in as if it were dictated. */
+  function typeIn(s: string) {
+    if (typing.current) clearInterval(typing.current);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { setText(s, "typed"); return; }
+    let i = 0;
+    setText("", "typed");
+    typing.current = setInterval(() => {
+      i = Math.min(s.length, i + 4);
+      setText(s.slice(0, i), "typed");
+      if (i >= s.length && typing.current) clearInterval(typing.current);
+    }, 14);
+  }
+
+  const samples = [t("try.s1"), t("try.s2"), t("try.s3")];
+
+  return (
+    <section aria-labelledby="bolo-title" className="rounded-2xl border border-border bg-card p-4 shadow-sm" data-testid="bolo-card">
+      <h2 id="bolo-title" className="text-xl font-bold text-foreground">{t("bolo.title")}</h2>
+      <textarea
+        ref={ref}
+        data-testid="bolo-input"
+        value={text}
+        rows={5}
+        autoFocus
+        inputMode="text"
+        lang={lang === "mr" ? "mr" : lang === "en" ? "en" : "hi"}
+        aria-label={t("bolo.title")}
+        placeholder={t("bolo.placeholder")}
+        onChange={(e) => setText(e.target.value, "typed")}
+        className="mt-3 block w-full resize-none rounded-xl border border-border bg-background p-3 text-xl leading-snug text-foreground placeholder:text-muted-foreground focus:border-primary"
+        style={{ fontSize: 20 }}
+      />
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <p className="flex flex-1 items-start gap-2 rounded-xl px-3 py-2 text-sm font-medium" style={{ background: "var(--eb-info-50)", color: "var(--eb-info)" }} data-testid="flow-hint">
+          <Keyboard className="mt-0.5 size-5 shrink-0" aria-hidden />
+          {t("bolo.hint")}
+        </p>
+        <MicButton
+          onError={setMicError}
+          onStart={() => { base.current = text.trim(); }}
+          onInterim={(txt) => {
+            if (!base.current && !txt) return;
+            setText((base.current ? base.current + " " : "") + txt, "mic");
+          }}
+          onFinal={(txt) => setText((base.current ? base.current + " " : "") + txt, "mic")}
+        />
+      </div>
+      {micError && (
+        <p role="alert" data-testid="mic-error" className="mt-3 flex items-start gap-2 rounded-xl p-3 text-base font-medium" style={{ background: "var(--eb-info-50)", color: "var(--eb-info)" }}>
+          <Sparkles className="mt-0.5 size-5 shrink-0" aria-hidden />
+          {micError}
+        </p>
+      )}
+      <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
+        <button
+          type="button"
+          data-testid="samjho"
+          disabled={busy}
+          onClick={() => { base.current = ""; onSubmit(); }}
+          className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-lg font-bold text-primary-foreground disabled:opacity-60"
+        >
+          <Wand2 className="size-6" aria-hidden />
+          {busy ? t("bolo.working") : t("bolo.cta")}
+        </button>
+        {text && (
+          <button
+            type="button"
+            aria-label={t("bolo.clear")}
+            data-testid="bolo-clear"
+            onClick={() => setText("", "typed")}
+            className="flex min-h-14 min-w-14 items-center justify-center rounded-xl border border-border text-foreground"
+          >
+            <X className="size-6" aria-hidden />
+          </button>
+        )}
+      </div>
+      {(text || note) && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm" data-testid="chips">
+          {text && (
+            <span className="rounded-full px-3 py-1 font-medium" style={{ background: "var(--eb-surface-2)", color: "var(--eb-ink-muted)" }} data-testid="via-chip">
+              {via === "mic" ? t("via.mic") : t("via.typed")}
+            </span>
+          )}
+          {engine && (
+            <span className="rounded-full px-3 py-1 font-medium" style={{ background: "var(--eb-primary-50)", color: "var(--eb-primary)" }} data-testid="engine-chip">
+              {engine === "gemini" ? t("engine.gemini") : t("engine.rules")}
+            </span>
+          )}
+          {engine === "rules" && <span className="text-sm" style={{ color: "var(--eb-ink-muted)" }}>{t("engine.note")}</span>}
+          {note && <span role="status" className="w-full text-base font-medium" style={{ color: "var(--eb-warning)" }}>{note}</span>}
+        </div>
+      )}
+      {showTry && (
+        <div className="mt-4 border-t border-border pt-3" data-testid="try-chips">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium text-muted-foreground">{t("try.title")}</span>
+            <button type="button" onClick={onHideTry} className="min-h-12 px-2 text-sm font-medium text-muted-foreground underline">
+              {t("try.hide")}
+            </button>
+          </div>
+          <ul className="flex flex-col gap-2">
+            {samples.map((s, i) => (
+              <li key={i}>
+                <button
+                  type="button"
+                  data-testid={`try-${i + 1}`}
+                  onClick={() => typeIn(s)}
+                  className="min-h-12 w-full rounded-xl border border-border bg-background px-3 py-2 text-left text-base leading-snug text-foreground"
+                >
+                  {s}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -143,3 +143,20 @@ Next: PM runs the keyed Gemini check.
 **Next:** ui-asha builds Phase 4.
 - 2026-11-27 23:21 IST · commit · docs: close phase 3, plan phase 4
 - 2026-11-27 23:21 IST · commit · docs: mark phase 3 done
+
+## 2026-11-27 23:22 IST · ui-asha · Phase 4 start
+Did: Read specs and APIs; plan shell, i18n, Aaj, confirm sheet, registers.
+How it works: Dexie live queries feed an app context; parse via extract(); save via rules engine.
+Files: none yet
+Checked: n/a
+For Sunita: n/a
+Next: install shadcn pieces, write i18n.
+
+## 2026-11-27 23:34 IST · ui-asha · Aaj, confirm sheet, registers built
+Did: App shell (header, sync badge, lang toggle hi/mr/en, role switch placeholder, bottom nav), Aaj screen (money meter, Bolo textarea with 800 ms debounce, Web Speech mic, try chips, confirm sheet with source quotes and highlight, read-back, voice/tap yes-no, field fix, ambiguous/unknown names, safety banners, toast with undo and +Rs chip, due list, coach card), /registers with ANC/HBNC/HBYC/Teeka/TB, i18n hi/mr/en.
+How it works: Dexie live queries feed AppProvider; text from Flow, mic or typing goes through one setText, parses with extract() after 800 ms; Haan saves a VisitEvent and rules engine derives claim lines; drafts kept in localStorage.
+Files: app/page.tsx, app/registers/page.tsx, app/claim/page.tsx (placeholder), components/*, lib/i18n/*, lib/visits.ts, lib/card-utils.ts, tests/e2e/aaj.spec.ts
+Checked: tsc clean, vitest 110 green, Playwright 8 green at 390x844 against npm run dev (a stale Docker container held port 3000 and was stopped).
+For Sunita: she speaks once, hears the numbers back, says haan, sees rupees added and the next due visit.
+Next: verify.sh, STATE handoff, commit.
+- 2026-11-27 23:34 IST · commit · feat: ASHA Aaj screen, confirm flow and registers
