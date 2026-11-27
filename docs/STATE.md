@@ -34,9 +34,13 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 - JSY ANC incentive paid once per pregnancy at ANC 4 (interpretation of NHM list; configurable).
 
 ## Open bugs
-- P1: demo numbers depend on today's date. Seed dates are relative, so near a month start (judging will likely happen in December) lines may fall into the previous month and Paisa would not show 1,000/850/150. e2e pins 2026-11-27. Fix: the app must show the demo scenario on any real date with no query param (e.g. default demo month anchored so all demo events land in the same month), keeping ?demoToday= for recording.
-- P2: eslint reports 11 errors (react-hooks/refs in app/page.tsx and use-voice.ts, no-explicit-any in lib/speech.ts). Not in verify; fix in Phase 6.
-- P2: no axe/contrast audit or network-off offline test yet; Phase 6.
+(from docs/QA_REPORT.md, 2026-11-28; no P0)
+- P1: demo numbers depend on today's date (owner scaffold-release + rules-engine). With ?demoToday=2026-12-01/12-05/2027-01-02 the golden path ends 1,300/850/450 (Ravi TB event dated T-3 falls in the previous month); with no param on 11-28..30 Paisa starts at 1,300 and on 12-31 at 1,500. Works on 11-27 and 12-15. Fix so any real date shows 1,000/850/150 then 2,300/850/1,450.
+- P1: final-check "No Aadhaar fields" fails on the about.trust.3 copy (hi/en) (ui-anm-reports). Reword.
+- P1: axe color-contrast on sync badge, tab triggers, status chips; "Paisa dekhein" aria-label mismatch (ui-asha).
+- P1: eslint 22 errors (react-hooks/refs in app/page, claim page, use-voice, app-provider, money-meter, coach-card, claim-line, proof-zoom; no-explicit-any in lib/speech.ts and parser tests; rules-of-hooks in tests/e2e/fixtures.ts).
+- P2: header toggles 40 px (spec 48); /about links 27 px; English leaks in mr (proof label, try chip, about refs); "treatment" in catalog en text; Escape does not close confirm sheet; no message for gibberish input; Paisa screen long; print/about axe landmarks.
+- README, deck PDF are Phase 7 (final-check fails on them as expected).
 
 ## Handoffs
 (each subagent appends: date, agent, what was built, files, how to test, known gaps)

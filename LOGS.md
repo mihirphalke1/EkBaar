@@ -220,3 +220,20 @@ Next: verify.sh, commit.
 **For Sunita:** Her ANM can check and approve her claim without asking her to repeat anything.
 **Next:** qa-verifier full pass for Phase 6.
 - 2026-11-28 00:05 IST · commit · docs: close phase 5, plan phase 6
+
+## 2026-11-28 00:11 IST · qa-verifier · Phase 6 QA full pass
+Did: verify.sh VERIFY_OK, final-check (README/deck expected fails, Aadhaar copy fail), date matrix, viewports, axe, i18n, offline, non-negotiable scan, eslint.
+How it works: Playwright scripts against the Docker build with pinned and mocked dates.
+Files: docs/QA_REPORT.md, docs/STATE.md (Open bugs), docs/screenshots/qa/
+Checked: 0 P0, 4 P1, 9 P2.
+For Sunita: money may show wrong on some December days; contrast and 40 px header buttons to fix.
+Next: owners fix P1, re-run verify.
+
+## 2026-11-28 00:12 IST · pm · QA triage
+**Did:** Read QA_REPORT (0 P0, 4 P1, 9 P2) and planned fixes, one owner at a time: scaffold-release (date-robust demo), then ui-asha (contrast, aria, eslint, Marathi leaks, Escape, gibberish, 48 px toggles), ui-anm-reports (About copy, links), rules-engine/parser-voice (the "treatment" string, eslint in lib/speech and tests).
+**How it works:** The biggest issue is that the demo numbers change with the calendar date. The fix makes the demo data land in the current month on any day, so judges see the same story whenever they open it.
+**Files:** docs/QA_REPORT.md, docs/STATE.md
+**Checked:** verify.sh VERIFY_OK (qa-verifier); final-check fails README/deck (Phase 7) and the Aadhaar grep (P1)
+**For Sunita:** Clearer badges, and the app always tells the same true story.
+**Next:** scaffold-release fixes the date dependence.
+- 2026-11-28 00:12 IST · commit · docs: QA report for phase 6
