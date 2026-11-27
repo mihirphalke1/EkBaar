@@ -48,3 +48,20 @@ Entry format:
 **For Sunita:** She taps the Wispr Flow bubble and speaks; the words land in the Bolo box. If the phone mic is blocked she gets a kind message pointing her to the bubble or typing.
 **Next:** MIHIR CHECK C1, then Phase 2 Rules engine.
 - 2026-11-27 17:05 IST · commit · chore: use Wispr Flow app dictation only
+
+## 2026-11-27 18:44 IST · pm · Phase 2 plan
+**Did:** Mihir checked C1 and pushed to GitHub. Planned Phase 2 Rules engine and handed it to rules-engine.
+**How it works:** All money logic lives in one set of pure functions with tests, so every rupee on screen can be traced to a written rule, never to the AI.
+**Files:** docs/STATE.md
+**Checked:** git log origin/main -> e514578 (pushed)
+**For Sunita:** Her claim amounts will match the official rule list exactly.
+**Next:** rules-engine builds lib/rules.
+
+## 2026-11-27 18:57 IST · rules-engine · Phase 2 rules engine done
+**Did:** Built catalog, claim builder, missing proof, earned-but-unclaimed, in-progress, next due visits, month summary.
+**How it works:** Events in, lines out. A line appears in the month of the event that completed the rule; stored lines are never duplicated.
+**Files:** lib/rules/*, tests/unit/rules.test.ts, tests/unit/rules-demo.test.ts
+**Checked:** vitest unit -> 49 passed; tsc --noEmit clean; demo 1,000/850/150 then 2,300/850/1,450 reproduced.
+**For Sunita:** Money and missing-proof flags are now computed in one tested place; no AI involved.
+**Next:** Seed fixes for b28, b36 (see STATE); ASHA/claim UI.
+- 2026-11-27 18:57 IST · commit · feat: rules engine and claim builder

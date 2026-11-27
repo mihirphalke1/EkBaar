@@ -4,7 +4,7 @@
 | Phase | Owner | Status | Date | Notes |
 |---|---|---|---|---|
 | 1 Foundation | scaffold-release | DONE | 2026-11-27 | Next.js shell, Dexie + seed (40 beneficiaries), PWA, Docker, /api/extract + /api/sync stubs; VERIFY_OK. Awaiting MIHIR CHECK C1. |
-| 2 Rules engine | rules-engine | TODO | | |
+| 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
 | 3 Parser and extraction | parser-voice | TODO | | Rule parser, /api/extract (Gemini + fallback), lib/speech.ts (Web Speech only), lib/safety.ts |
 | 4 ASHA experience | ui-asha | TODO | | |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | TODO | | |
@@ -13,19 +13,17 @@
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-Phase 1 Foundation (scaffold-release), started 2026-11-27.
-1. create-next-app (TS, App Router, Tailwind, output standalone), shadcn init, tokens stub.
-2. Root layout with data-app="ekbaar", next/font Mukta, light theme only.
-3. Dexie schema (lib/db.ts), seed JSON per SEED_SPEC with relative dates, seed loader + reset.
-4. PWA manifest + simple service worker.
-5. API stubs: /api/extract {engine:"rules",kind:"empty"}, /api/sync. (Wispr Flow is used as the app only, so there is no Wispr server route.)
-6. Dockerfile (node 22 alpine, standalone) + docker-compose.yml on port 3000, works with no .env; .env.example.
-7. Vitest + Playwright config with one smoke test each.
-Acceptance: bash scripts/verify.sh prints VERIFY_OK with no .env; home shows EkBaar shell and seeded beneficiary count.
+Phase 2 Rules engine (rules-engine), started 2026-11-27. (Phase 1 DONE; C1 checked and pushed.)
+1. Incentive catalog in lib/rules as typed data, every amount and rule from docs/RULEBOOK.md.
+2. Completion rules (ANC 4, HBNC 6 of 6 etc.), eligibility, once-per-pregnancy JSY rule.
+3. Claim builder: claim lines from events, missing-proof flags, earned-but-unclaimed detection.
+4. monthSummary: total / approved / pending.
+5. Unit tests for every rule, plus the demo scenario: 1,000 / 850 / 150 before, 2,300 / 850 / 1,450 after.
+Acceptance: all rules tests green; tsc clean.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
-- lib/rules:
+- lib/rules: see the 2026-11-27 rules-engine handoff below (import from `@/lib/rules`). `deriveClaimLines(events, bens, month, settings?, existing?)`, `mergeClaimLines(stored, derived)`, `monthSummary(lines, proofs, month)`, `findMissingProof(lines, proofs)`, `findUnclaimed(events, bens, today, settings?)`, `findInProgress(...)`, `nextDueVisits(events, bens, today, settings?)`, `CATALOG`, `amountFor(code, area)`.
 - lib/parser / lib/extract:
 - lib/speech / lib/safety:
 
@@ -45,5 +43,22 @@ Acceptance: bash scripts/verify.sh prints VERIFY_OK with no .env; home shows EkB
 - Run: `npm run dev`, `npm test`, `npm run e2e`, `npx tsc --noEmit`, `docker compose up --build`, `bash scripts/verify.sh` (VERIFY_OK).
 - Per Mihir: Wispr Flow is used as the app only, with no Wispr server route or key, so that curl check was removed from scripts/verify.sh (feature no longer exists).
 - Known gaps: local Node is 20.17 (Docker uses 22); PWA icon is SVG only (no PNG); /api/extract is a stub; ANM/other routes not yet built; claim line triggerEventIds in seed are empty.
+
+### 2026-11-27 rules-engine, Phase 2 Rules engine
+- Built: `lib/rules/{catalog,engine,util,index}.ts`. Pure, no I/O. Import from `@/lib/rules`.
+- Public API (all dates ISO YYYY-MM-DD, amounts integer rupees, `SettingsLike = {area?: "rural"|"urban", ancVisitsRequired?: number}`, a `Settings` row fits):
+  - `CATALOG: Record<ItemCode, CatalogItem>`, `CATALOG_LIST`, `amountFor(code, area?)`, constants `HBNC_DAYS_INSTITUTIONAL/HOME`, `HBYC_MONTHS`, `STATE_ITEMS_NOTE`, `PROOF_NOTE` (en/hi/mr).
+  - `deriveClaimLines(events: VisitEvent[], beneficiaries: Beneficiary[], month: string, settings?, existing?: ClaimLine[]): ClaimLine[]` lines earned in `month` (month of the completing event), status "ready", ids like `JSY_ANC:b01`, `HBYC_VISIT:b05:9`. Pass stored lines as `existing` to avoid duplicates.
+  - `mergeClaimLines(stored, derived): ClaimLine[]` stored wins; `lineKey(line)`.
+  - `findMissingProof(lines, proofs): {line, missing: string[]}[]`, `isMissingProof`, `lineState(line, proofs)`. A line is missing proof when it has fewer attached `Proof` rows (by claimLineId) than `proofRequired.length`.
+  - `monthSummary(lines, proofs, month): {month, lineCount, total, approved, pending, missingProofAmount, missingProofCount}`.
+  - `findInProgress(events, bens, settings?): {itemCode:"HBNC"|"JSY_ANC", beneficiaryId, done, required, remaining[]}[]` (tracker data, never money).
+  - `findUnclaimed(events, bens, today, settings?): Unclaimed[]` with `kind` TB_COMPLETION | HBNC_DAY42 | HBYC_MISSED | JSY_DELIVERY, `amount`, `dueDate`, trilingual `prompt`, and `suggestedEvent` (service, date, lateEntry true, plus visitDay/childAgeMonths). UI saves it as a VisitEvent, then calls deriveClaimLines.
+  - `nextDueVisits(events, bens, today, settings?): DueVisit[]` next HBNC day, next HBYC month (within 7 days grace), next ANC number (no date: the rulebook has no ANC schedule).
+- Usage for /claim: `lines = mergeClaimLines(db.claimLines for month, deriveClaimLines(events, bens, month, settings, stored))`, persist new lines, then `monthSummary(lines, proofs, month)`.
+- Test: `npx vitest run tests/unit/rules` (49 tests incl. demo scenario).
+- Decisions: HBYC unclaimed prompts list every missed due month (UI may cap); one PPIUCD line per beneficiary per event date; immunisation "full" matches vaccine text full/complete/poore/सब etc.; proof labels follow the seed wording.
+- SEED MISMATCHES (seed files not edited): stored lines alone give 1,000/850/150/100 as required. But seed EVENTS also earn extra current-month lines at T=2026-11-27: b28 HBNC (7 visits complete, +250) and b36 Nikshay seeding (+50), so an app that derives from all seed events would show 1,300 before the demo. Also findUnclaimed returns JSY_DELIVERY prompts for b03 (Meena), b21, b22, b24, b25, b27, b28 and 3 HBYC_MISSED for b06 (Siddhi), so Ravi's TB is not the only prompt. Suggested seed fix: give b28 one fewer HBNC visit (or move its dates older), move b36's NIKSHAY_SEEDING event to > 15 days after start or older than the month, and optionally add JSY_DELIVERY events for institutional mothers other than Meena, plus an HBYC event for b06. Demo test uses a fixture limited to the six demo people.
+- Known gaps: ANC counts are not reset per pregnancy (one JSY_ANC per beneficiary); no ANC due dates.
 
 ## History
