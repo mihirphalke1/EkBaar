@@ -169,3 +169,20 @@ Next: verify.sh, STATE handoff, commit.
 **For Sunita:** One sentence fills two visits; she sees and hears what was understood before anything is saved.
 **Next:** MIHIR CHECK C2, then Phase 5 Money, ANM and reports.
 - 2026-11-27 23:35 IST · commit · docs: close phase 4
+
+## 2026-11-27 23:49 IST · pm · Phase 5 plan
+**Did:** Mihir checked C2. Planned Phase 5: Paisa screen (ui-asha), then ANM dashboard, print views and /about (ui-anm-reports).
+**How it works:** The Paisa screen turns saved visits into claim lines using the rules, shows what still needs a proof photo, and points out work done but never claimed. The ANM sees each line with the exact words it came from and approves or returns it.
+**Files:** docs/STATE.md
+**Checked:** C2 confirmed by Mihir ("continue")
+**For Sunita:** She sees her month's money and what to fix before sending it.
+**Next:** ui-asha builds /claim.
+
+## 2026-11-27 23:52 IST · ui-asha · Phase 5 Paisa screen built and tested
+Did: /claim Paisa screen, lib/claims.ts, proof capture, unclaimed cards, hi/mr/en strings, paisa e2e.
+How it works: lines from useApp; confirm writes late-entry event via saveEvent; photo downscaled to JPEG and stored in Dexie proofs; send marks ready lines submitted and queues sync.
+Files: app/claim/page.tsx, components/{claim-line,proof-capture,unclaimed-card}.tsx, lib/claims.ts, tests/e2e/paisa.spec.ts
+Checked: 11 e2e green, 1,000/850/150 then 2,300/850/1,450, tsc clean, vitest 110.
+For Sunita: big photo button, one green yes per prompt, summary spoken on tap.
+Next: verify.sh, commit.
+- 2026-11-27 23:53 IST · commit · feat: Paisa claim screen with proofs and unclaimed work

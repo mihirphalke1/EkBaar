@@ -87,7 +87,7 @@ export default function TodayPage() {
         setNote(msg);
         void speak(msg, speechLang(live.current.lang));
       } else {
-        router.push("/claim");
+        router.push("/claim?speak=1");
       }
     } else if (res.kind === "confirm" && current.length) {
       // "haan" / "nahi" typed or dictated into the Bolo box answers the card on screen.

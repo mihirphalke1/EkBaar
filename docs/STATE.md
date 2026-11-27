@@ -6,20 +6,18 @@
 | 1 Foundation | scaffold-release | DONE | 2026-11-27 | Next.js shell, Dexie + seed (40 beneficiaries), PWA, Docker, /api/extract + /api/sync stubs; VERIFY_OK. Awaiting MIHIR CHECK C1. |
 | 2 Rules engine | rules-engine | DONE | 2026-11-27 | 49 tests green, tsc clean |
 | 3 Parser and extraction | parser-voice | DONE | 2026-11-27 | Rule parser (106 fixtures), safety, /api/extract with rule fallback, lib/extract 4 s timeout, Web Speech only. Keyed Gemini check skipped (no key). |
-| 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. Awaiting MIHIR CHECK C2. |
-| 5 Money, ANM, reports | ui-asha, ui-anm-reports | TODO | | |
+| 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. C2 checked. |
+| 5 Money, ANM, reports | ui-asha, ui-anm-reports | IN PROGRESS | 2026-11-27 | |
 | 6 Hardening and polish | qa-verifier + owners | TODO | | |
 | 7 README, deck, demo | docs-readme, deck-writer | TODO | | |
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-Phase 4 ASHA experience (ui-asha), started 2026-11-27.
-1. Design tokens and Mukta font per UI_SPEC; light theme; app shell (header, bottom nav, sync badge, language toggle, role switch placeholder).
-2. Aaj screen: money meter, Bolo card (native textarea, parse on input after about 800 ms, hint "Wispr Flow se boliye: bubble dabaiye aur boliye"), mic (Web Speech) with waveform and friendly fallback, Try chips.
-3. Confirm sheet: source-quote highlight, read-back, voice/tap yes-no, corrections, ambiguous/unknown names, safety banners (range re-check, Hb < 7 referral), toast + undo + "+₹" chip.
-4. Aaj ke kaam list, Register tabs with HBNC/HBYC steppers, first-run coach card.
-5. i18n hi/mr complete for these screens.
-Acceptance: golden path up to the HBNC tracker passes in Playwright at 390x844; UI_SPEC checklist for these screens passes; screenshots saved. Then MIHIR CHECK C2.
+Phase 5 Money, ANM and reports, started 2026-11-27. (Phase 4 DONE, C2 checked.)
+1. ui-asha: Paisa /claim screen: earned-but-not-claimed (Ravi first), missing proof with camera capture, claim lines, send to ANM, voice summary per RULEBOOK.
+2. ui-anm-reports: ANM dashboard (/anm) with source quotes and approve/return with remark textarea (Wispr Flow types into it).
+3. ui-anm-reports: print views per REPORTS_SPEC (/print/[view]) with the prototype disclaimer; /about page; role switch.
+Acceptance: full golden path green in Playwright against npm run dev and against Docker via verify.sh (totals 2,300 / 850 / 1,450); print views render.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
@@ -85,5 +83,11 @@ Acceptance: golden path up to the HBNC tracker passes in Playwright at 390x844; 
 - Note: a stale Docker container can hold port 3000 and make Playwright (reuseExistingServer) test the old build; run `docker compose down` before `npm run dev` tests.
 - UI_SPEC checklist (Phase 4 items): PASS Bolo accepts Flow text, parse on pause and button, never auto-saves; PASS mic ring + interim text + friendly unsupported/denied message (unsupported tested; denied path shares the code); PASS source quote under every value, tap highlights it; PASS read-back numbers first, replay, text visible; PASS voice and tap yes/no, fix changes only the named field; PASS ambiguous and unknown names; PASS out-of-range and referral banners (referral is only REFERRAL_TEXT); PASS toast with next due + Undo, +Rs chip, count-up; PASS HBNC/HBYC steppers update live; PASS drafts survive reload; PASS input chip and silent no-key fallback; PASS language toggle on these screens; PASS 48 px targets by construction, no layout shift seen (not audited with axe); NOT YET earned-but-unclaimed card, proof photo, print views (Phase 5); OFFLINE: parsing/saving use only local code and badge shows pending count, not tested with network off.
 - Known gaps: /print/<view> and /anm links 404 until Phase 5; ANC next-visit has no date (rulebook has no schedule); no Aceternity component used (CSS pulse ring on mic); eslint react-hooks/refs warnings in page.tsx and use-voice.ts (refs updated during render, behaviour fine); unknown-name Add creates a minimal local record (no hamlet).
+
+### 2026-11-27 ui-asha, Phase 5 Paisa screen (/claim)
+- Built: `app/claim/page.tsx` (month totals, speak summary, earned-but-not-claimed cards with Haan/Abhi nahi, missing-proof list with camera capture, claim lines with status pill, proof thumbnail and "Kahan se aaya" quote, "ANM ko bhejein", print link kept as /print/claim), `components/{claim-line,proof-capture,unclaimed-card}.tsx`, `lib/claims.ts`, `saveEvent()` split out of `lib/visits.ts`, `pz.*` keys in hi/mr/en. "Claim banao" intent now opens /claim?speak=1 and reads the summary.
+- For the ANM side (`@/lib/claims`, tables via `getDb()`): lines for display = same as useApp().lines (stored + derived; derived lines only exist in memory until written). `setLineStatus(db, line, "approved"|"query", remark?)` writes status and `anmRemark` (stores a derived line on first write, queues a "review" sync item). Proofs: `db.proofs.where("claimLineId").equals(line.id)`; each has `blob` (JPEG, max 1280 px) and `kind`; seeded proofs have small blobs too. Missing proof: `lineState(line, proofs)` / `findMissingProof` from `@/lib/rules`. Source quotes: `db.events` rows matching `line.triggerEventIds` (`sourceQuotes`, `rawText`, `lateEntry`). `sendToAnm` sets ready lines to "submitted" (ANM should list submitted lines first). Status in UI: ready=Taiyaar, submitted=Bheja, approved, query=Sawaal.
+- Tests: `tests/e2e/paisa.spec.ts` (1,000/850/150 before; after demo 2,300/850/1,450, missing 1,100, spoken text matches RULEBOOK), fixture `tests/fixtures/mcp-card.png`. Screenshot docs/screenshots/paisa.png.
+- Gaps: no month switcher (current month only, label shown); Meena's JSY prompt stays visible after the demo (Abhi nahi hides it, stored in ekbaar.unclaimed.no); unclaimed list capped at 3; proof kinds are prototype assumptions; no network-off test.
 
 ## History

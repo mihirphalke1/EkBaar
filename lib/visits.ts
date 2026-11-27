@@ -88,6 +88,11 @@ export async function saveCard(db: EkBaarDB, card: Card, settings: Settings | un
     lateEntry: d.flags.includes("LATE_ENTRY"),
     createdAt: Date.now(),
   };
+  return saveEvent(db, event, settings);
+}
+
+/** Stores an event, derives the claim lines it earns and queues it for sync. Shared by Aaj and the Paisa screen. */
+export async function saveEvent(db: EkBaarDB, event: VisitEvent, settings: Settings | undefined): Promise<SaveOutcome> {
   const [bens, events, stored] = await Promise.all([db.beneficiaries.toArray(), db.events.toArray(), db.claimLines.toArray()]);
   const month = monthOf(event.date);
   const storedLines = stored.filter((l) => l.month === month);
