@@ -7,6 +7,8 @@ import { BoloBox } from "@/components/bolo-box";
 import { MoneyMeter, EARNED_EVENT } from "@/components/money-meter";
 import { ConfirmSheet } from "@/components/confirm-sheet";
 import { DueList } from "@/components/due-list";
+import { InstallCard } from "@/components/install-card";
+import { BackgroundBeams } from "@/components/ui/background-beams";
 import { CoachCard } from "@/components/coach-card";
 import { showToast } from "@/components/toast";
 import { extract } from "@/lib/extract";
@@ -185,7 +187,12 @@ export default function TodayPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <section aria-label={t("greet", { name: first })} data-testid="greeting">
+      {/* Header band: Aceternity beams behind the greeting and money card only, never behind the Bolo box or cards. */}
+      <div className="relative -mx-4 -mt-4 flex flex-col gap-4 px-4 pb-1 pt-4" data-testid="aaj-band">
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ maskImage: "linear-gradient(to bottom, #000 60%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 60%, transparent)" }}>
+        <BackgroundBeams />
+      </div>
+      <section className="relative" aria-label={t("greet", { name: first })} data-testid="greeting">
         <p className="text-2xl font-bold text-foreground">{ready ? t("greet", { name: first }) : t("load")}</p>
         <p className="text-sm text-muted-foreground" suppressHydrationWarning>
           {date} · {settings ? t("greet.place", { village: settings.village, block: settings.block }) : ""} ·{" "}
@@ -193,7 +200,8 @@ export default function TodayPage() {
         </p>
       </section>
 
-      <MoneyMeter />
+      <div className="relative"><MoneyMeter /></div>
+      </div>
 
       <BoloBox
         text={text}
@@ -203,11 +211,13 @@ export default function TodayPage() {
         via={via}
         engine={engine}
         note={note}
+        pending={cards.length}
         showTry={showTry && cards.length === 0}
         onHideTry={() => { setShowTry(false); localStorage.setItem(K_TRY, "hidden"); }}
       />
 
       <CoachCard />
+      <InstallCard />
 
       {cards.length > 0 && !open && (
         <button

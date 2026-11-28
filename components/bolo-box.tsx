@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Keyboard, Sparkles, X, Wand2 } from "lucide-react";
+import { Check, Keyboard, Loader2, Mic, Sparkles, X, Wand2 } from "lucide-react";
 import { useApp } from "@/components/app-provider";
 import { MicButton } from "@/components/mic-button";
 
@@ -14,13 +14,16 @@ export interface BoloBoxProps {
   note?: string | null;
   showTry: boolean;
   onHideTry: () => void;
+  /** Unconfirmed cards waiting (state line says "card ready"). */
+  pending?: number;
 }
 
 /** The hero card. A native textarea that Wispr Flow (the app) types into, plus our own Web Speech mic. */
-export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, showTry, onHideTry }: BoloBoxProps) {
+export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, showTry, onHideTry, pending = 0 }: BoloBoxProps) {
   const { t, lang } = useApp();
   const ref = useRef<HTMLTextAreaElement>(null);
   const [micError, setMicError] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
   const base = useRef("");
   const typing = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -46,6 +49,17 @@ export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, show
   return (
     <section aria-labelledby="bolo-title" className="rounded-2xl border border-border bg-card p-4 shadow-sm" data-testid="bolo-card">
       <h2 id="bolo-title" className="text-xl font-bold text-foreground">{t("bolo.title")}</h2>
+      <ol className="mt-2 flex flex-nowrap items-center gap-1 whitespace-nowrap text-sm font-bold" aria-label={t("bolo.steps").split("|").join(", ")} data-testid="bolo-steps">
+        {[0, 1, 2].map((_, i) => (
+          <li key={i} className="flex items-center gap-1">
+            {i > 0 && <span aria-hidden className="text-muted-foreground">&rarr;</span>}
+            <span className="flex items-center gap-1 rounded-full py-1 pl-1 pr-2.5" style={{ background: "var(--eb-primary-50)", color: "var(--eb-primary)" }}>
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">{i + 1}</span>
+              {t("bolo.steps").split("|")[i]}
+            </span>
+          </li>
+        ))}
+      </ol>
       <textarea
         ref={ref}
         data-testid="bolo-input"
@@ -66,6 +80,7 @@ export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, show
           {t("bolo.hint")}
         </p>
         <MicButton
+          onListening={setListening}
           onError={setMicError}
           onStart={() => { base.current = text.trim(); }}
           onInterim={(txt) => {
@@ -75,6 +90,16 @@ export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, show
           onFinal={(txt) => setText((base.current ? base.current + " " : "") + txt, "mic")}
         />
       </div>
+      <p
+        role="status"
+        data-testid="bolo-state"
+        data-state={listening ? "listening" : busy ? "thinking" : pending > 0 ? "ready" : "idle"}
+        className="mt-3 flex min-h-8 items-center gap-2 text-base font-bold"
+        style={{ color: listening ? "var(--eb-warning)" : busy ? "var(--eb-info)" : pending > 0 ? "var(--eb-success)" : "var(--eb-ink-muted)" }}
+      >
+        {listening ? <Mic className="size-5" aria-hidden /> : busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : pending > 0 ? <Check className="size-5" aria-hidden /> : <Keyboard className="size-5" aria-hidden />}
+        {listening ? t("state.listening") : busy ? t("state.thinking") : pending > 0 ? t("state.ready") : t("state.idle")}
+      </p>
       {micError && (
         <p role="alert" data-testid="mic-error" className="mt-3 flex items-start gap-2 rounded-xl p-3 text-base font-medium" style={{ background: "var(--eb-info-50)", color: "var(--eb-info)" }}>
           <Sparkles className="mt-0.5 size-5 shrink-0" aria-hidden />
@@ -87,7 +112,7 @@ export function BoloBox({ text, setText, onSubmit, busy, via, engine, note, show
           data-testid="samjho"
           disabled={busy}
           onClick={() => { base.current = ""; onSubmit(); }}
-          className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-lg font-bold text-primary-foreground disabled:opacity-60"
+          className="eb-press flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-lg font-bold text-primary-foreground disabled:opacity-60"
         >
           <Wand2 className="size-6" aria-hidden />
           {busy ? t("bolo.working") : t("bolo.cta")}

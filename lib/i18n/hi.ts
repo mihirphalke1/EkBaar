@@ -297,6 +297,19 @@ export const hi = {
   "about.refs.5": "Wispr Flow Android: wisprflow.ai/android",
   "about.open": "EkBaar kholein",
   "about.back": "Wapas",
+  "install.title": "App phone par daaliye",
+  "install.body": "Home screen se seedha khulega, bina network ke bhi.",
+  "install.btn": "Daaliye",
+  "install.later": "Baad mein",
+  "install.ios": "Share dabaiye, phir Add to Home Screen.",
+  "bolo.steps": "Boliye|Suniye|Haan boliye",
+  "state.idle": "Mic dabaiye ya likhiye",
+  "state.listening": "Sun raha hai...",
+  "state.thinking": "Samajh raha hai...",
+  "state.ready": "Card taiyaar",
+  "state.cards": "{n} card ab bhi baaki",
+  "due.loading": "Aaj ki list aa rahi hai...",
+  "page.loading": "Khul raha hai...",
 } as const;
 
 export type Key = keyof typeof hi;

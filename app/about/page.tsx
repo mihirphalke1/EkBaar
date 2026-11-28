@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useApp } from "@/components/app-provider";
+import { BackgroundBeams } from "@/components/ui/background-beams";
 import { LangToggle } from "@/components/lang-toggle";
 import type { Key } from "@/lib/i18n";
 
@@ -23,8 +24,10 @@ export default function AboutPage() {
   const { t } = useApp();
   return (
     <div data-testid="about-page" className="relative min-h-dvh overflow-hidden bg-background">
-      {/* The one subtle background effect: a soft spotlight, pure CSS, no animation library. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[420px]" style={{ background: "radial-gradient(60% 100% at 50% 0%, var(--eb-primary-50) 0%, transparent 70%)" }} />
+      {/* Aceternity Background Beams, restyled to our tokens, hero only. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[460px]" style={{ maskImage: "linear-gradient(to bottom, #000 55%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent)" }}>
+        <BackgroundBeams />
+      </div>
       <div className="relative mx-auto max-w-[720px] px-4 pb-16 pt-4">
         <header className="flex items-center justify-between gap-2">
           <Link href="/" className="flex min-h-12 items-center text-2xl font-bold text-primary">EkBaar <span lang="hi" className="ml-2 text-sm font-medium text-muted-foreground">एकबार</span></Link>

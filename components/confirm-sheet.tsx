@@ -45,7 +45,7 @@ export function ConfirmSheet({ cards, onChange, onConfirm, onDiscard, onClose }:
   if (!card) return null;
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center" data-testid="confirm-sheet">
-      <button type="button" aria-label={t("confirm.cancel")} onClick={onClose} className="absolute inset-0" style={{ background: "rgba(28,34,48,.45)" }} />
+      <button type="button" aria-label={t("confirm.cancel")} onClick={onClose} className="eb-fade absolute inset-0" style={{ background: "rgba(28,34,48,.45)" }} />
       <div
         role="dialog"
         aria-modal="true"
@@ -113,7 +113,8 @@ function ConfirmCard({ card, onChange, onConfirm, onDiscard }: {
     say(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, card.benId, lang]);
-  useEffect(() => () => cancelSpeech(speechId.current), []);
+  // Reset `spoken` on unmount too, so a development double-mount reads the card again instead of staying silent.
+  useEffect(() => () => { cancelSpeech(speechId.current); spoken.current = ""; }, []);
 
   function bareFix(text2: string) {
     return extract(text2, bens, { today });

@@ -14,6 +14,10 @@ const mukta = Mukta({
 export const metadata: Metadata = {
   title: "EkBaar",
   description: "एक बार बोलिए, सब दर्ज हो जाएगा।",
+  applicationName: "EkBaar",
+  icons: { icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon.svg", type: "image/svg+xml" }], apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }] },
+  appleWebApp: { capable: true, title: "EkBaar", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = { themeColor: "#0B5D4B", width: "device-width", initialScale: 1 };

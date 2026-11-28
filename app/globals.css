@@ -110,3 +110,20 @@
   .eb-fly { animation-duration: .01s; }
 }
 :focus-visible { outline: 3px solid var(--eb-info); outline-offset: 2px; }
+
+/* Background beams: a short bright dash travels along each faint line. Static when motion is reduced. */
+@keyframes eb-beam { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
+.eb-beam { stroke-dasharray: 12 188; animation: eb-beam 10s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .eb-beam { animation: none; stroke-dasharray: none; stroke-opacity: 0; } }
+
+/* Gentle press feedback on every tappable control. */
+.eb-press { transition: transform .12s ease-out, filter .12s ease-out; }
+.eb-press:active { transform: scale(.97); filter: brightness(.95); }
+@media (prefers-reduced-motion: reduce) { .eb-press { transition: none; } .eb-press:active { transform: none; } }
+@keyframes eb-fade { from { opacity: 0; } to { opacity: 1; } }
+.eb-fade { animation: eb-fade .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .eb-fade { animation: none; } }
+/* Press feedback for every button and nav link, no per-component classes needed. */
+button:not(:disabled), a[data-testid^="nav-"] { transition: transform .12s ease-out; }
+button:not(:disabled):active, a[data-testid^="nav-"]:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) { button:not(:disabled):active, a[data-testid^="nav-"]:active { transform: none; } }

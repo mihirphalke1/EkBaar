@@ -6,10 +6,11 @@ import { useVoice } from "@/components/use-voice";
 import { speechLang } from "@/lib/i18n";
 
 /** Round saffron mic (64 px). Pulsing ring and a small waveform while listening. Web Speech API only. */
-export function MicButton({ onInterim, onFinal, onError, onStart }: { onInterim: (text: string) => void; onFinal: (text: string) => void; onError: (msg: string | null) => void; onStart?: () => void }) {
+export function MicButton({ onInterim, onFinal, onError, onStart, onListening }: { onInterim: (text: string) => void; onFinal: (text: string) => void; onError: (msg: string | null) => void; onStart?: () => void; onListening?: (on: boolean) => void }) {
   const { lang, t } = useApp();
   const { listening, error, start, stop } = useVoice(speechLang(lang), onFinal, onInterim);
   useEffect(() => { onError(error); }, [error]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onListening?.(listening); }, [listening]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="flex flex-col items-center gap-1">
       <button
@@ -18,10 +19,10 @@ export function MicButton({ onInterim, onFinal, onError, onStart }: { onInterim:
         aria-pressed={listening}
         aria-label={listening ? t("mic.stop") : t("mic.start")}
         onClick={listening ? stop : () => { onStart?.(); start(); }}
-        className={`flex size-16 items-center justify-center rounded-full text-white shadow-md ${listening ? "eb-ring" : ""}`}
+        className={`eb-press flex size-[72px] items-center justify-center rounded-full text-white shadow-md ${listening ? "eb-ring" : ""}`}
         style={{ background: "var(--eb-accent)" }}
       >
-        {listening ? <Square className="size-7" fill="currentColor" aria-hidden /> : <Mic className="size-8" strokeWidth={2} aria-hidden />}
+        {listening ? <Square className="size-7" fill="currentColor" aria-hidden /> : <Mic className="size-9" strokeWidth={2} aria-hidden />}
       </button>
       <span className="flex h-5 items-center gap-1 text-sm font-medium" style={{ color: "var(--eb-warning)" }} aria-live="polite">
         {listening ? (
