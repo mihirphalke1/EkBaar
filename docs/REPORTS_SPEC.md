@@ -1,6 +1,14 @@
 # Printable reports (app/print/[view])
 
-Every page header: "EkBaar prototype. Not an official government format." (small, grey, top right) and, top left, the bilingual title. Under the title: Village Jambhulpada, Sub-centre Jambhulpada SC, Taluka Wada, District Palghar, ASHA Sunita Patil, Month. Use a ruled table look: 1 px dark borders, light header fill (`#F1F0EA`), 11 to 12 pt body, Devanagari-friendly font, `@page { size: A4 landscape; margin: 12mm }` for registers and claim, portrait for HBYC card. A "Print / Save PDF" button (hidden in print). Empty rows at the end to look like a register page.
+Black ink on white only: no app colours, no shadows, no icons, no emblem, logo, letterhead, seal or stamp graphics. It must look like a properly filled format, not an issued document. There is no prototype disclaimer line on the printouts. Values that carry "(demo)" keep it (MCP-DEMO card numbers, "Jambhulpada SC (demo)").
+
+Page layout:
+- Centred bilingual title block (Marathi, then English), then a ruled header grid of filled fields: Village, Sub-centre, PHC; Block-Taluka, District, Month; ASHA, ASHA Facilitator, ANM.
+- Ruled table, S.No column, `table-layout: fixed`, word-wrap, header row repeated on every page, rows never split, subtotal and grand-total rows where money is shown, amount in words.
+- Signature boxes (Signature of ASHA, Verified by ASHA Facilitator, Verified by ANM, Approved by Medical Officer, PHC) each with Name and Date lines; never split across pages.
+- "Page X of Y" in the page footer (CSS page margin box; browsers without it just omit the number).
+- A toolbar toggle "Khada / Aada" (Portrait / Landscape), hidden in print, stored in the URL (`?o=portrait|landscape`). The `@page` size follows it. Default landscape for anc and claim, portrait for hbnc, hbyc and immunisation. Margins 11 mm; font 9.5 pt portrait, 10.5 pt landscape (the 15-column ANC register is smaller in portrait). The screen preview is as wide as the chosen paper, centred. Each HBNC newborn block and each HBYC card starts a new page and repeats the title and header grid. Empty rows at the end of registers.
+- A "Print / Save PDF" button (hidden in print).
 
 Basis: NHSRC ASHA Induction Module (Village Health Register and ASHA Diary), HBNC Recording Format (Annexure-1, HBNC/HBYC handbook), HBYC card fields. Field names below follow those documents.
 

@@ -87,7 +87,7 @@ The fixed monthly amount (revised to Rs 3,500, [R5](https://eparlib.sansad.in/bi
 - A very low Hb shows only a fixed referral message. No diagnosis, no treatment advice.
 - No Aadhaar, bank or phone numbers. All demo people are synthetic.
 - Data stays in the browser on the device. The server keeps nothing. A real rollout needs a data agreement and terms that follow India's DPDP Rules ([R14](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014)).
-- Every printout says: "EkBaar prototype. Not an official government format."
+- Printouts follow the layout and field names of the public NHM / NHSRC formats (ANC register, HBNC recording format, HBYC card, immunisation list, monthly claim), on A4 portrait or landscape. No logos or emblems; demo values stay marked "(demo)".
 
 ## Under the hood
 

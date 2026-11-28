@@ -1,6 +1,6 @@
 "use client";
 import { useApp } from "@/components/app-provider";
-import { BlankRows, PrintFrame, SignatureBox, fmt, type PrintTitle } from "@/components/print/frame";
+import { BlankRows, Cols, PaperHeader, PrintFrame, Signatures, fmt, fmtShort, useOrientation, type PrintTitle } from "@/components/print/frame";
 import type { Beneficiary, ClaimLine, VisitEvent } from "@/lib/db";
 import { inr } from "@/lib/i18n";
 import { CATALOG, HBNC_DAYS_HOME, HBNC_DAYS_INSTITUTIONAL, HBYC_MONTHS, STATE_ITEMS_NOTE, addDays, addMonths, ageInMonths, isMissingProof, type ItemCode } from "@/lib/rules";
@@ -38,13 +38,20 @@ function latest<T>(evs: VisitEvent[], pick: (e: VisitEvent) => T | undefined): T
   return undefined;
 }
 
-export function AncView() {
+const ANC_WIDTHS: Record<"portrait" | "landscape", number[]> = {
+  portrait: [5, 10.5, 8, 8.5, 8, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 5, 4.5, 5, 6.5],
+  landscape: [4, 11, 9, 8, 8.5, 6.5, 6.5, 6.5, 6.5, 6.5, 6.5, 5.5, 4.5, 5.5, 5],
+};
+
+function AncTable() {
+  const orient = useOrientation();
   const { bens, events } = useApp();
   const women = bens.filter((b) => b.category === "pregnant" || events.some((e) => e.beneficiaryId === b.id && e.service === "ANC"));
   const head = ["S.No", "Name of woman", "Husband's name", "Hamlet", "MCP card no. (demo)", "LMP", "EDD", "ANC 1", "ANC 2", "ANC 3", "ANC 4", "BP (last)", "Hb (last)", "Weight (last)", "Remarks"];
   return (
-    <PrintFrame title={TITLES.anc} landscape>
-      <table data-testid="print-table">
+    <>
+      <table className="wide" data-testid="print-table">
+        <Cols widths={ANC_WIDTHS[orient]} />
         <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
         <tbody>
           {women.map((b, i) => {
@@ -56,14 +63,14 @@ export function AncView() {
             const wt = latest(evs, (e) => e.readings.weightKg);
             return (
               <tr key={b.id} data-testid="print-row">
-                <td>{i + 1}</td>
+                <td className="c">{i + 1}</td>
                 <td>{b.name}<br /><span lang="mr">{b.nameDevanagari}</span></td>
                 <td>{b.husbandOrParent}</td>
                 <td>{b.hamlet}</td>
                 <td>{b.mcpCardNo ?? ""}</td>
-                <td>{fmt(b.lmp)}</td>
-                <td>{fmt(b.edd)}</td>
-                {slots.map((d, k) => <td key={k}>{fmt(d)}</td>)}
+                <td>{fmtShort(b.lmp)}</td>
+                <td>{fmtShort(b.edd)}</td>
+                {slots.map((d, k) => <td key={k}>{fmtShort(d)}</td>)}
                 <td>{sys && dia ? `${sys}/${dia}` : ""}</td>
                 <td>{hb ?? ""}</td>
                 <td>{wt ? `${wt} kg` : ""}</td>
@@ -71,28 +78,33 @@ export function AncView() {
               </tr>
             );
           })}
-          <BlankRows cols={head.length} count={12 - women.length} />
+          <BlankRows cols={head.length} count={10 - women.length} />
         </tbody>
       </table>
-    </PrintFrame>
+      <div className="keep"><p className="note"><b>Total women in register / एकूण: {women.length}</b></p><Signatures /></div>
+    </>
   );
 }
 
+export function AncView() {
+  return <PrintFrame title={TITLES.anc} defaultOrientation="landscape"><AncTable /></PrintFrame>;
+}
+
 export function HbncView() {
-  const { bens, events, settings } = useApp();
+  const { bens, events } = useApp();
   const babies = bens.filter((b) => b.category === "mother_newborn" && b.deliveryDate).sort((a, b) => (b.deliveryDate ?? "").localeCompare(a.deliveryDate ?? ""));
   return (
-    <PrintFrame title={TITLES.hbnc}>
+    <PrintFrame title={TITLES.hbnc} defaultOrientation="portrait" repeatHeader>
       {babies.map((b) => {
         const days: readonly number[] = b.deliveryPlace === "home" ? HBNC_DAYS_HOME : HBNC_DAYS_INSTITUTIONAL;
         const evs = eventsOf(events, b.id, "HBNC");
         const doneFor = (day: number, idx: number) => evs.find((e) => (e.visitDay ?? days[(e.visitNumber ?? 0) - 1]) === day) ?? (evs[idx] && !evs[idx].visitDay && !evs[idx].visitNumber ? evs[idx] : undefined);
         return (
           <section key={b.id} className="block" data-testid="hbnc-block">
+            <PaperHeader title={TITLES.hbnc} />
             <table className="mb-2">
+              <Cols widths={[18, 32, 18, 32]} />
               <tbody>
-                <tr><th>Village</th><td>{settings?.village}</td><th>Sub-Health Centre</th><td>{settings?.subCentre}</td></tr>
-                <tr><th>Block</th><td>{settings?.block}</td><th>ASHA&apos;s name</th><td>{settings?.ashaName}</td></tr>
                 <tr><th>Mother&apos;s name</th><td>{b.name} <span lang="mr">({b.nameDevanagari})</span></td><th>Father&apos;s name</th><td>{b.husbandOrParent}</td></tr>
                 <tr><th>Date of delivery</th><td>{fmt(b.deliveryDate)}</td><th>Place of delivery</th><td>{b.deliveryPlace === "home" ? "Home" : "Institution (Public / Private: tick)"}</td></tr>
                 <tr><th>Date of discharge</th><td>&nbsp;</td><th>Birth weight</th><td>&nbsp;</td></tr>
@@ -100,13 +112,14 @@ export function HbncView() {
               </tbody>
             </table>
             <table>
+              <Cols widths={[8, 12, 16, 16, 12, 36]} />
               <thead><tr><th>Visit</th><th>Planned day</th><th>Planned date</th><th>Done on</th><th>Weight</th><th>Notes (from source quote)</th></tr></thead>
               <tbody>
                 {days.map((d, i) => {
                   const e = doneFor(d, i);
                   return (
                     <tr key={d} data-testid="print-row">
-                      <td>{i + 1}</td>
+                      <td className="c">{i + 1}</td>
                       <td>Day {d}</td>
                       <td>{fmt(addDays(b.deliveryDate!, d))}</td>
                       <td>{fmt(e?.date)}</td>
@@ -117,11 +130,7 @@ export function HbncView() {
                 })}
               </tbody>
             </table>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              <SignatureBox label="Name and Signature of ASHA with Date of completion" />
-              <SignatureBox label="Name and Signature of ASHA Facilitator or ANM with Date of verification" />
-              <SignatureBox label="Amount of incentive paid to ASHA and date of payment" />
-            </div>
+            <Signatures labels={["Name and Signature of ASHA with Date of completion", "Name and Signature of ASHA Facilitator or ANM with Date of verification", "Amount of incentive paid to ASHA and date of payment"]} />
           </section>
         );
       })}
@@ -131,23 +140,24 @@ export function HbncView() {
 }
 
 export function HbycView() {
-  const { bens, events, settings, today } = useApp();
+  const { bens, events, today } = useApp();
   const kids = bens.filter((b) => b.category === "child" && b.childDob).sort((a, b) => (b.childDob ?? "").localeCompare(a.childDob ?? ""));
   return (
-    <PrintFrame title={TITLES.hbyc}>
+    <PrintFrame title={TITLES.hbyc} defaultOrientation="portrait" repeatHeader>
       {kids.map((b) => {
         const evs = eventsOf(events, b.id, "HBYC");
         return (
           <section key={b.id} className="block" data-testid="hbyc-block">
+            <PaperHeader title={TITLES.hbyc} />
             <table className="mb-2">
+              <Cols widths={[18, 32, 18, 32]} />
               <tbody>
-                <tr><th>Village / Slum</th><td>{settings?.village}</td><th>Block</th><td>{settings?.block}</td></tr>
-                <tr><th>District</th><td>{settings?.district}</td><th>Sub-Health Centre</th><td>{settings?.subCentre}</td></tr>
                 <tr><th>Name of child</th><td>{b.name} <span lang="mr">({b.nameDevanagari})</span></td><th>Date of birth</th><td>{fmt(b.childDob)} ({ageInMonths(b.childDob!, today)} months)</td></tr>
                 <tr><th>Mother&apos;s name</th><td>{b.husbandOrParent}</td><th>Father&apos;s name</th><td>&nbsp;</td></tr>
               </tbody>
             </table>
             <table>
+              <Cols widths={[22, 26, 26, 26]} />
               <thead><tr><th>Visit (months)</th><th>Planned date</th><th>Done on</th><th>Weight</th></tr></thead>
               <tbody>
                 {HBYC_MONTHS.map((m) => {
@@ -163,7 +173,8 @@ export function HbycView() {
                 })}
               </tbody>
             </table>
-            <div className="mt-3 sig">Date of submission of HBYC card to ASHA Facilitator or ANM:</div>
+            <p className="note">Date of submission of HBYC card to ASHA Facilitator or ANM: ____ / ____ / ________</p>
+            <Signatures labels={["Signature of ASHA", "Verified by ASHA Facilitator", "Verified by ANM"]} />
           </section>
         );
       })}
@@ -179,8 +190,9 @@ export function ImmunisationView() {
     .sort((a, b) => (a.childDob ?? "").localeCompare(b.childDob ?? ""));
   const head = ["S.No", "Child", "Mother", "Hamlet", "DOB", "Due vaccine", "Due date", "Given on", "Remarks"];
   return (
-    <PrintFrame title={TITLES.immunisation}>
+    <PrintFrame title={TITLES.immunisation} defaultOrientation="portrait">
       <table data-testid="print-table">
+        <Cols widths={[5, 13, 13, 10, 11, 20, 10, 9, 9]} />
         <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
         <tbody>
           {kids.map((b, i) => {
@@ -190,7 +202,7 @@ export function ImmunisationView() {
             const dueMonths = first ? 12 : 24;
             return (
               <tr key={b.id} data-testid="print-row">
-                <td>{i + 1}</td>
+                <td className="c">{i + 1}</td>
                 <td>{b.childName ?? b.name}</td>
                 <td>{b.category === "child" ? b.husbandOrParent : b.name}</td>
                 <td>{b.hamlet}</td>
@@ -202,9 +214,10 @@ export function ImmunisationView() {
               </tr>
             );
           })}
-          <BlankRows cols={head.length} count={12 - kids.length} />
+          <BlankRows cols={head.length} count={10 - kids.length} />
         </tbody>
       </table>
+      <div className="keep"><p className="note"><b>Total children on list / एकूण: {kids.length}</b></p><Signatures /></div>
     </PrintFrame>
   );
 }
@@ -234,9 +247,10 @@ export function ClaimView() {
   const missing = lines.filter((l) => isMissingProof(l, proofs)).length;
   const head = ["S.No", "Activity (NHM wording)", "Beneficiary", "Date of service", "Evidence (proof type)", "Amount (₹)", "ANM status"];
   return (
-    <PrintFrame title={TITLES.claim} landscape>
-      <p className="mb-2 text-[10.5pt]">Claim month / दावा महिना: {summary.month} &nbsp;|&nbsp; ASHA bank details: as on record (not stored in EkBaar)</p>
+    <PrintFrame title={TITLES.claim} defaultOrientation="landscape">
+      <p className="note" style={{ marginBottom: "2mm" }}>Claim month / दावा महिना: {summary.month} &nbsp;|&nbsp; ASHA bank details: as on record (not stored in EkBaar)</p>
       <table data-testid="print-table">
+        <Cols widths={[5, 25, 15, 11, 22, 10, 12]} />
         <thead><tr>{head.map((h) => <th key={h} className={h.startsWith("Amount") ? "num" : ""}>{h}</th>)}</tr></thead>
         <tbody>
           {sorted.map((l, i) => {
@@ -246,7 +260,7 @@ export function ClaimView() {
             const miss = isMissingProof(l, proofs);
             return (
               <tr key={l.id} data-testid="print-row">
-                <td>{i + 1}</td>
+                <td className="c">{i + 1}</td>
                 <td>{CATALOG[l.itemCode as ItemCode].label.en}</td>
                 <td>{b?.name ?? l.beneficiaryId}</td>
                 <td>{fmt(last?.date)}</td>
@@ -256,7 +270,7 @@ export function ClaimView() {
               </tr>
             );
           })}
-          <BlankRows cols={head.length} count={8 - sorted.length} />
+          <BlankRows cols={head.length} count={0} />
         </tbody>
         <tfoot>
           {order.map((c) => (
@@ -273,14 +287,9 @@ export function ClaimView() {
           </tr>
         </tfoot>
       </table>
-      <p className="mt-2" data-testid="print-words">In words: {rupeesInWords(summary.total)}. Lines with proof missing: <b data-testid="print-missing">{missing}</b>.</p>
-      <p className="mt-1 text-[10pt]">{STATE_ITEMS_NOTE.en}. {STATE_ITEMS_NOTE.mr}.</p>
-      <div className="mt-3 grid grid-cols-4 gap-2">
-        <SignatureBox label="ASHA / आशा" />
-        <SignatureBox label="ASHA Facilitator (Gat Pravartak) / गट प्रवर्तक" />
-        <SignatureBox label="ANM / आरोग्य उपकेंद्र" />
-        <SignatureBox label="PHC Medical Officer (verification) / प्राथमिक आरोग्य केंद्र" />
-      </div>
+      <p className="note" data-testid="print-words">In words: {rupeesInWords(summary.total)}. Lines with proof missing: <b data-testid="print-missing">{missing}</b>.</p>
+      <p className="note">{STATE_ITEMS_NOTE.en}. {STATE_ITEMS_NOTE.mr}.</p>
+      <Signatures />
     </PrintFrame>
   );
 }
