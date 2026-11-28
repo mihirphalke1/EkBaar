@@ -2,7 +2,9 @@
 
 ASHA workers speak a home visit once. EkBaar fills every register and builds her monthly claim.
 
-<p align="center"><img src="docs/screenshots/aaj.png" alt="EkBaar Aaj screen on a phone" width="320"></p>
+<p align="center"><img src="docs/screenshots/readme/hero.png" alt="Three EkBaar screens: the Aaj screen with the Bolo box, the confirm card for Rekha Pawar, and the Paisa screen" width="860"></p>
+
+<p align="center"><b>Speak</b> &nbsp;→&nbsp; <b>Check</b> &nbsp;→&nbsp; <b>Done everywhere</b> &nbsp;→&nbsp; <b>Get paid</b> &nbsp;→&nbsp; <b>ANM verifies</b></p>
 
 ## The problem, in simple words
 
@@ -16,16 +18,62 @@ EkBaar helps with the paperwork. It does not release funds that are late, and it
 
 ## What EkBaar does
 
-| 1. Speak | 2. Check | 3. Done everywhere | 4. Get paid |
-|---|---|---|---|
-| <img src="docs/screenshots/aaj.png" alt="Aaj screen with the Bolo box" width="170"> | <img src="docs/screenshots/confirm-sheet.png" alt="Confirm card" width="170"> | <img src="docs/screenshots/registers.png" alt="Registers screen" width="170"> | <img src="docs/screenshots/paisa.png" alt="Paisa claim screen" width="170"> |
+### 1. She speaks the visit once
 
-1. **Speak.** She taps the box and speaks through Wispr Flow's voice bubble (or the mic button), in Hindi, Marathi or Hinglish.
-2. **Check.** EkBaar reads each visit back. She says or taps Haan or Nahi. Nothing is saved before that.
-3. **Done everywhere.** One sentence fills the ANC register, the newborn visit tracker and the due list.
-4. **Get paid.** The monthly claim lists each line with its proof. It flags missing proof and money she earned but did not claim yet. Her ANM then checks every line on a dashboard.
+<img src="docs/screenshots/readme/speak.png" align="right" width="230" alt="Aaj screen: money this month, the Bolo box and the mic">
 
-More screens: [newborn tracker](docs/screenshots/hbnc.png), [ANM dashboard](docs/screenshots/anm.png), [printable claim](docs/screenshots/print-claim.png).
+After a home visit, Sunita taps the Bolo box and speaks, the way she sends a voice note:
+
+> *"Aaj Rekha Pawar ka chautha ANC hua, BP 110 by 70, Hb 9.8. Meena ke bachche ka saatve din ka visit kiya."*
+
+- She can speak through the **Wispr Flow** bubble, tap EkBaar's own mic, or just type.
+- Hindi, Marathi or Hinglish, even mixed in one sentence.
+- The box understands it after a short pause. Her money for the month is right on top.
+
+<br clear="right">
+
+### 2. EkBaar reads it back, she says "haan"
+
+<img src="docs/screenshots/readme/confirm.png" align="left" width="230" alt="Confirm card for Rekha Pawar: ANC 4, BP 110/70, Hb 9.8, with the words each value came from">
+
+- One card per visit: who, which visit, and every reading.
+- **Each number shows the exact words it came from**, so she can trust it at a glance.
+- The card is read aloud in her language. She says or taps **Haan** to save, or **Nahi** and speaks only the fix ("nahi, Hb 8.9").
+- Nothing is saved before she says yes.
+
+<br clear="left">
+
+### 3. Every register fills itself
+
+<img src="docs/screenshots/readme/registers.png" align="right" width="230" alt="Register screen: Meena Bhoir newborn tracker at 2 of 6 visits, Kavita Dhodi 6 of 6">
+
+- That one sentence updates the ANC register, the newborn visit tracker and the due list.
+- The newborn tracker shows "6 mein se 2 hue" and the next visit date.
+- When all six visits are done, the row says the claim is ready.
+
+<br clear="right">
+
+### 4. Her claim builds itself, and finds money she missed
+
+<img src="docs/screenshots/readme/paisa.png" align="left" width="230" alt="Paisa screen: this month's total, approved and pending, and the earned but not claimed card for Ravi Wagh">
+
+- Every line is worked out by plain code from the NHM incentive list, never by AI.
+- **"Aapka bana hai, claim nahi hua"**: it finds money she earned but never claimed, like Ravi Wagh's finished TB course (₹1,000).
+- Missing proof is flagged before she sends the claim. She takes one photo per line.
+
+<br clear="left">
+
+### 5. Her ANM verifies with the source words
+
+<p align="center"><img src="docs/screenshots/readme/anm.png" alt="ANM dashboard: month totals and each claim line with the words it came from, proof photo, Approve and Sawaal" width="820"></p>
+
+Vandana, the ANM, sees every line with what Sunita actually said, the date and the proof photo. She approves in one click, or asks a question with a remark she can dictate with Wispr Flow on her laptop.
+
+### 6. Print in the formats they already use
+
+<p align="center"><img src="docs/screenshots/readme/print-claim.png" alt="Printed ASHA monthly incentive claim in A4 landscape, with header grid, subtotals, grand total and signature boxes" width="820"></p>
+
+Registers and the monthly claim print on A4, portrait or landscape, in the layout of the public NHM and NHSRC formats, with totals, amount in words and signature boxes.
 
 ## Try it in one minute
 
@@ -128,4 +176,5 @@ See [docs/DEPLOY.md](docs/DEPLOY.md) for Docker, Vercel and Render. Render's fre
 
 ## Team
 
-Mihir Mahesh Phalke, K. J. Somaiya College of Engineering, Mumbai.
+- Mihir Mahesh Phalke, K. J. Somaiya College of Engineering, Mumbai
+- Aakanksha Singh
