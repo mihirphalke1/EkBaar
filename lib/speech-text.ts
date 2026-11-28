@@ -136,15 +136,45 @@ const WORD = {
   en: { bp: "BP", by: "over", hb: "Hb", wt: "weight", kg: "kilos", ask: "Is this right?" },
 } as const;
 
-function serviceWords(card: Card, lang: SpokenLang): string {
+const ORD = {
+  hi: { m: "पहला दूसरा तीसरा चौथा पाँचवाँ छठा सातवाँ आठवाँ नौवाँ दसवाँ".split(" "), o: "पहले दूसरे तीसरे चौथे पाँचवें छठे सातवें आठवें नौवें दसवें".split(" "), m2: "वाँ", o2: "वें" },
+  mr: { m: "पहिला दुसरा तिसरा चौथा पाचवा सहावा सातवा आठवा नववा दहावा".split(" "), o: "पहिल्या दुसऱ्या तिसऱ्या चौथ्या पाचव्या सहाव्या सातव्या आठव्या नवव्या दहाव्या".split(" "), m2: "वा", o2: "व्या" },
+} as const;
+
+/** Natural ordinal: चौथा / सातवें (hi), चौथा / सातव्या (mr). Beyond ten: number word plus the ordinal ending. */
+export function ordinalWords(n: number, lang: "hi" | "mr", oblique = false): string {
+  const o = ORD[lang];
+  const list = oblique ? o.o : o.m;
+  return list[n - 1] ?? `${numberWords(n, lang)}${oblique ? o.o2 : o.m2}`;
+}
+
+/** Who and what: name first, then the service with its visit number. */
+function whoWhat(card: Card, who: string, lang: SpokenLang): string {
   const d = card.draft;
   const m = SVC[lang] as Record<string, string>;
   const n = (x: number) => numberWords(x, lang);
+  const named = who ? `${who}, ` : "";
+  if (lang === "en") {
+    const what = d.service === "ANC" ? (d.visitNumber ? m.ANC.replace("{n}", n(d.visitNumber)) : m.ANC0)
+      : d.service === "HBNC" ? (d.visitDay ? m.HBNC.replace("{n}", n(d.visitDay)) : m.HBNC0)
+      : d.service === "HBYC" ? (d.childAgeMonths ? m.HBYC.replace("{n}", n(d.childAgeMonths)) : m.HBYC0)
+      : m[d.service] ?? m.UNKNOWN;
+    return `${named}${what}`;
+  }
+  const hi = lang === "hi";
+  const baby = who.startsWith("बाळ");
   switch (d.service) {
-    case "ANC": return d.visitNumber ? m.ANC.replace("{n}", n(d.visitNumber)) : m.ANC0;
-    case "HBNC": return d.visitDay ? m.HBNC.replace("{n}", n(d.visitDay)) : m.HBNC0;
-    case "HBYC": return d.childAgeMonths ? m.HBYC.replace("{n}", n(d.childAgeMonths)) : m.HBYC0;
-    default: return m[d.service] ?? m.UNKNOWN;
+    case "ANC": return `${named}${d.visitNumber ? ordinalWords(d.visitNumber, lang) + " " : ""}${hi ? "एएनसी" : "एएनसी"}`;
+    case "HBNC": {
+      const day = d.visitDay ? ordinalWords(d.visitDay, lang, true) + " " : "";
+      if (hi) return `${who ? who + (baby ? ", " : " के बच्चे का ") : ""}${day}दिन का विज़िट`;
+      return `${who ? who + (baby ? ", " : " यांच्या बाळाची ") : ""}${day}दिवसाची भेट`;
+    }
+    case "HBYC": {
+      const mo = d.childAgeMonths ? numberWords(d.childAgeMonths, lang) + " " : "";
+      return `${named}${mo}${hi ? "महीने का विज़िट" : "महिन्यांची भेट"}`;
+    }
+    default: return `${named}${m[d.service] ?? m.UNKNOWN}`;
   }
 }
 
@@ -154,20 +184,23 @@ const RECHECK = {
   en: "This value does not look right. Please check again and say it.",
 } as const;
 
-/** What the voice says for a confirm card: numbers first, then who and what, then the question. */
+/** What the voice says for a confirm card: who, what and visit, then the readings, then the question. */
 export function spokenReadBack(card: Card, ben: Beneficiary | undefined, lang: SpokenLang): string {
   const w = WORD[lang];
   const r = card.draft.readings;
+  const stop = lang === "hi" ? "। " : ". ";
   const parts: string[] = [];
   if (r.bpSys !== undefined && r.bpDia !== undefined) parts.push(`${w.bp} ${numberWords(r.bpSys, lang)} ${w.by} ${numberWords(r.bpDia, lang)}`);
   if (r.hb !== undefined) parts.push(`${w.hb} ${decimalWords(r.hb, lang)}`);
   if (r.weightKg !== undefined) parts.push(`${w.wt} ${decimalWords(r.weightKg, lang)} ${w.kg}`);
-  const lead = parts.length ? parts.join(lang === "en" ? ", " : ", ") + ". " : "";
+  const who = lang === "en" ? (ben?.name ?? card.draft.beneficiary.spoken ?? "")
+    : ben ? spokenName(ben.name, ben.nameDevanagari) : spokenName(card.draft.beneficiary.spoken || "");
+  const head = `${whoWhat(card, who, lang)}${stop}`;
+  const lead = parts.length ? parts.join(", ") + stop : "";
   const s = checkReadings(r, { newborn: card.draft.service === "HBNC" });
-  if (s.outOfRange.length) return `${lead}${RECHECK[lang]}`;
-  const who = ben ? spokenName(ben.name, ben.nameDevanagari) : spokenName(card.draft.beneficiary.spoken || "");
-  const tail = s.referral ? ` ${REFERRAL_SPOKEN[lang]}` : "";
-  return `${lead}${who ? who + ", " : ""}${serviceWords(card, lang)}.${tail} ${w.ask}`;
+  if (s.outOfRange.length) return `${head}${lead}${RECHECK[lang]}`;
+  const tail = s.referral ? `${REFERRAL_SPOKEN[lang]} ` : "";
+  return `${head}${lead}${tail}${w.ask}`;
 }
 
 // ---- other spoken lines -----------------------------------------------------------

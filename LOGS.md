@@ -366,3 +366,4 @@ Checked: tsc, eslint, vitest 370, verify.sh VERIFY_OK.
 For Sunita: the phone needs a Hindi or Marathi voice installed.
 Next: none.
 - 2026-11-28 09:32 IST · commit · fix: read-back in Hindi and Marathi voices
+- 2026-11-28 09:33 IST · commit · fix: read-back says the name first

@@ -15,12 +15,12 @@ describe("spoken text is Devanagari", () => {
   const c = card({}, { bpSys: 110, bpDia: 70, hb: 9.8 });
   it("golden hi", () => {
     const s = spokenReadBack(c, ben, "hi");
-    expect(s).toBe("बीपी एक सौ दस बाय सत्तर, एचबी नौ दशमलव आठ. रेखा पवार, एएनसी जाँच नंबर चार. सही है?");
+    expect(s).toBe("रेखा पवार, चौथा एएनसी। बीपी एक सौ दस बाय सत्तर, एचबी नौ दशमलव आठ। सही है?");
     expect(s).not.toMatch(/[A-Za-z0-9]/);
   });
   it("golden mr", () => {
     const s = spokenReadBack(c, ben, "mr");
-    expect(s).toBe("बीपी एकशे दहा बाय सत्तर, एचबी नऊ पूर्णांक आठ. रेखा पवार, एएनसी तपासणी क्रमांक चार. बरोबर आहे का?");
+    expect(s).toBe("रेखा पवार, चौथा एएनसी. बीपी एकशे दहा बाय सत्तर, एचबी नऊ पूर्णांक आठ. बरोबर आहे का?");
     expect(s).not.toMatch(/[A-Za-z0-9]/);
   });
   it("every service type is Latin-free in hi and mr", () => {
@@ -52,12 +52,19 @@ describe("spoken text is Devanagari", () => {
     }
     expect(REFERRAL_TEXT.hi).toContain("refer");
   });
+  it("HBNC speaks the mother then the ordinal day", () => {
+    const meena = { id: "b03", name: "Meena Bhoir", nameDevanagari: "मीना भोईर" } as Beneficiary;
+    const c2 = card({ service: "HBNC", visitDay: 7, visitNumber: undefined }, {});
+    expect(spokenReadBack(c2, meena, "hi")).toBe("मीना भोईर के बच्चे का सातवें दिन का विज़िट। सही है?");
+    expect(spokenReadBack(c2, meena, "mr")).toBe("मीना भोईर यांच्या बाळाची सातव्या दिवसाची भेट. बरोबर आहे का?");
+  });
   it("out of range asks to re-check, no card question", () => {
     const s = spokenReadBack(card({}, { hb: 25 }), ben, "hi");
     expect(s).toContain("दोबारा चेक");
     expect(s).not.toContain("सही है?");
   });
   it("English mode is English", () => {
+    expect(spokenReadBack(card({}, { bpSys: 110, bpDia: 70, hb: 9.8 }), ben, "en")).toContain("Rekha Pawar") ;
     expect(spokenReadBack(card({}, { bpSys: 110, bpDia: 70, hb: 9.8 }), ben, "en")).toContain("BP one hundred ten over seventy, Hb nine point eight.");
   });
 });
