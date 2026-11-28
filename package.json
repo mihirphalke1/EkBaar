@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deck": "node scripts/export-deck.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

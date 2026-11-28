@@ -30,7 +30,7 @@ More screens: [newborn tracker](docs/screenshots/hbnc.png), [ANM dashboard](docs
 ## Try it in one minute
 
 ```
-git clone <repo-url>
+git clone https://github.com/mihirphalke1/EkBaar.git
 cd EkBaar
 docker compose up
 ```

@@ -331,3 +331,20 @@ Checked: all relative links and images exist; banned-word grep empty; final-chec
 For Sunita: nothing changes in the app.
 Next: deck-writer; Mihir fills the repo URL.
 - 2026-11-28 09:13 IST · commit · docs: README and deploy guide
+
+## 2026-11-28 09:14 IST · pm · verified docs-readme
+**Did:** Checked the README and deploy docs and filled the clone URL from the git remote.
+**How it works:** A judge can copy two commands from the README, clone and docker compose up, and see the app on port 3000 with no keys.
+**Files:** README.md, docs/STATE.md
+**Checked:** grep README for transcribe|WISPR_API_KEY|Claude|Anthropic -> 0; docs-readme link check -> all resolve
+**For Sunita:** No direct user impact; judges understand her story quickly.
+**Next:** deck-writer builds the 5-slide deck and PDF.
+
+## 2026-11-28 09:19 IST · deck-writer · Phase 7 pitch deck built and exported
+Did: Built the 5-slide deck and PDF export, added npm run deck.
+How it works: deck/index.html is plain HTML/CSS; scripts/export-deck.mjs prints it with Playwright chromium at 1600x900, one slide per page.
+Files: deck/index.html, deck/confirm-sheet.png, deck/EkBaar_Deck.pdf, scripts/export-deck.mjs, package.json
+Checked: pdfinfo shows 5 pages, 0.3 MB; pdftotext shows slide text and R1 to R14; no overflow in rendered slides.
+For Sunita: nothing to do.
+Next: final-check, commit.
+- 2026-11-28 09:23 IST · commit · docs: pitch deck and PDF

@@ -126,4 +126,9 @@ Fixed items listed under Open bugs. Tests: tsc, eslint (scoped), vitest 350 gree
 ## Handoff 2026-11-28 (docs-readme): README and deploy guide
 - README.md written to README_SPEC (numbers only from REFERENCES, each linked). docs/DEPLOY.md matched to Dockerfile/compose/next.config. .env.example: GEMINI_API_KEY and GEMINI_MODEL only, optional.
 - Links and images checked. final-check: all pass except the three deck lines (deck-writer next).
-- README has `<repo-url>` placeholder in the clone command: Mihir to fill in. Team line lists only Mihir.
+- README clone URL filled with https://github.com/mihirphalke1/EkBaar.git (from the git remote). Team line lists only Mihir.
+
+### 2026-11-28 deck-writer, Phase 7 pitch deck
+- Built deck/index.html (5 slides, 1600x900, real text; slide 3 uses deck/confirm-sheet.png) and scripts/export-deck.mjs; `npm run deck` writes deck/EkBaar_Deck.pdf (5 pages, about 0.3 MB).
+- Numbers only from PRODUCT_BRIEF and REFERENCES (R1 to R14 listed on slide 5). Wispr Flow is described as the Flow app only; exactly one line on a possible Wispr Flow API integration (slide 4, future work). Slide 4 states the Gemini path is untested live.
+- Note: poppler (pdftotext, pdfinfo) was installed with brew to run the checks.

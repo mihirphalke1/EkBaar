@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EkBaar pitch deck</title>
+<style>
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:Mukta,"Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif;color:#1C2230;font-size:18px;line-height:1.3}
+section{width:1600px;height:900px;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;padding:22px 48px 0}
+section:last-child{page-break-after:auto;break-after:auto}
+.band{position:absolute;left:0;right:0;bottom:0;height:36px;background:#0B5D4B;color:#fff;font-size:16px;display:flex;align-items:center;padding:0 48px}
+.band span{position:absolute;left:48px}.band b{margin:0 auto}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:44px;text-transform:uppercase;text-align:center;font-weight:700;line-height:1.1}
+.pill{margin:12px auto 14px;width:max-content;max-width:1500px;border:1.5px solid #C9D2D8;border-radius:40px;padding:8px 26px;font-size:21px;text-align:center;background:#fff}
+.pill b{color:#0B5D4B}
+.panel{border:1.5px solid #C9D2D8;border-radius:24px;padding:16px 22px 22px;position:relative}
+.peach{background:#FDEBDD}.mint{background:#E3F1EC}.blue{background:#E8F0FA}.cream{background:#FFF4E0}.white{background:#fff}
+h2{font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ic{width:28px;height:28px;flex:none}
+.src{position:absolute;right:20px;bottom:6px;font-size:11px;color:#6B7280}
+ul{padding-left:22px}li{margin-bottom:5px}
+.row{display:flex;gap:20px}
+.top{font-size:15px;color:#4B5563;text-align:center;margin-bottom:6px}
+.num{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:22px}
+.num i{flex:none;width:30px;height:30px;border-radius:50%;background:#0B5D4B;color:#fff;font-style:normal;font-weight:700;text-align:center;line-height:30px}
+.tiles{display:flex;gap:16px;margin-bottom:16px}
+.tile{flex:1;background:#fff;border:1.5px solid #D5DCE2;border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px}
+.tile em{font-style:normal;font-size:56px;font-weight:700;line-height:1;white-space:nowrap}
+.tile span{font-size:16px;line-height:1.25}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:19px;background:#fff;border:1.5px solid #C9D2D8;border-radius:16px;overflow:hidden}
+th{background:#0B5D4B;color:#fff;text-align:left;padding:10px 12px;font-size:19px}
+td{padding:10px 12px;border-top:1px solid #DDE3E8;vertical-align:top}
+td:first-child{font-weight:700}
+.flow{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+.box{background:#fff;border:1.5px solid #0B5D4B;border-radius:12px;padding:3px 12px;font-size:16px;text-align:center}
+.arr{text-align:center;color:#0B5D4B;font-weight:700;line-height:1;font-size:15px}
+.srcs{display:flex;gap:8px}.srcs .box{flex:1;font-size:15px;border-color:#9AA7B0}
+.tl{border-left:3px solid #0B5D4B;margin-left:12px;padding-left:20px}
+.tl div{margin-bottom:16px;position:relative}.tl div:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:#E8892B;border:2px solid #fff}
+.ref{font-size:13px;line-height:1.3;margin-bottom:6px}.ref b{color:#0B5D4B}
+.small{font-size:15px;color:#374151}
+</style></head><body>
+<section>
+<div class="top">Track: Healthcare access · Team: Mihir's team · Mihir Mahesh Phalke, K. J. Somaiya College of Engineering, Mumbai</div>
+<h1>EkBaar: Say it once</h1>
+<div class="pill"><b>ASHA workers write one visit into five registers to get paid.</b> EkBaar lets her say it once, and fills the registers and her claim for her.</div>
+<div class="row">
+<div class="panel peach" style="flex:1;height:590px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>The problem</h2>
+<ul style="font-size:25px;line-height:1.35">
+<li>"The entry of a single name has to be done in five registers." (ASHA, Maharashtra)</li>
+<li>An ASHA keeps more than ten registers.</li>
+<li>Rs 150 to 200 a month on photocopies for proof, about 5% of her pay.</li>
+<li>In Maharashtra, recording, claiming and verification are still manual.</li>
+<li><b>Result:</b> earned money missed, claims cut for missing proof, evenings spent copying.</li></ul>
+<div class="src">Sources: R3</div></div>
+<div style="flex:1.25;display:flex;flex-direction:column;gap:14px">
+<div class="panel mint" style="height:410px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>The solution: EkBaar</h2>
+<div class="num"><i>1</i><div>She speaks the visit in Hindi, Marathi or Hinglish through Wispr Flow</div></div>
+<div class="num"><i>2</i><div>EkBaar splits it into visits and matches names to her list</div></div>
+<div class="num"><i>3</i><div>It reads the visit back; she says "haan"</div></div>
+<div class="num"><i>4</i><div>Every register updates, and the claim line is added at the NHM rate</div></div>
+<div class="num"><i>5</i><div>Month end: claim with missing proof and earned-but-unclaimed money flagged; ANM verifies</div></div>
+<div class="src">Sources: R4, R10</div></div>
+<div class="panel white" style="height:166px"><h2 style="font-size:21px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>What makes it different</h2>
+<div class=X;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:20px"><span>Digitises the money, not just the register</span><span>Every value shows the words it came from</span><span>AI never decides money; code does</span><span>Works offline and with no keys</span></div></div>
+</div></div><div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>1</b></div></section>
+<section>
+<h1 style="margin-top:14px">Who it is for</h1>
+<div class="pill"><b>10.40 lakh ASHAs</b> are paid per task, and every task needs paperwork.</div>
+<div class="tiles">
+<div class="tile" style="flex:1.35"><em style="color:#0B5D4B">10.40 lakh</em><span>ASHAs in India (R1)</span></div>
+<div class="tile"><em style="color:#E8892B">70,267</em><span>ASHAs in Maharashtra, our first state (R2)</span></div>
+<div class="tile"><em style="color:#2B62B0">₹250</em><span>for six newborn home visits, paid only if all six are recorded (R4)</span></div>
+<div class="tile"><em style="color:#0B5D4B">5</em><span>registers one name goes into (R3)</span></div></div>
+<div class="row">
+<div class="panel blue" style="flex:1;height:500px;font-size:22px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg>Who uses it</h2>
+<ul style="font-size:22px"><li><b>ASHA:</b> speaks, confirms, claims</li><li><b>ANM / ASHA facilitator (gat pravartak):</b> verifies</li><li><b>Block accounts:</b> receives clean claims</li></ul><div class="src">Sources: R9</div></div>
+<div class="panel peach" style="flex:1;height:500px;font-size:22px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Why now</h2>
+<ul style="font-size:22px"><li>Wispr Flow brought Hindi and Hinglish dictation to Android phones in 2026 (R10).</li><li>Maharashtra still processes claims by hand (R3).</li><li>ASHA unions in Maharashtra protested pending payments in 2026 (R8).</li></ul><div class="src">Sources: R3, R8, R10</div></div>
+<div class="panel mint" style="flex:1.2;height:500px;font-size:22px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-6.5 8-12a8 8 0 0 0-16 0c0 5.5 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg>Market</h2>
+<ul style="font-size:22px"><li>Serviceable first market: Maharashtra's 70,267 ASHAs and their ANMs.</li><li>Then other states with the same NHM incentive list (R4).</li><li>Free for ASHAs; the state health mission or a CSR partner pays per active ASHA (pricing to be tested in pilot).</li><li>Also reusable for Anganwadi workers and TB treatment supporters (new rulebook, same engine).</li></ul><div class="src">Sources: R2, R4</div></div>
+</div><div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>2</b></div></section>
+<section>
+<h1 style="margin-top:14px;font-size:40px">How it works and why it is safe</h1>
+<div class="pill" style="margin:8px auto 12px"><b>Speech in, checked record out.</b> The AI only listens; plain code decides money and safety.</div>
+<div class="row">
+<div class="panel blue" style="flex:1.5;height:500px;padding-top:12px"><h2 style="margin-bottom:6px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6l3-8 3 16 3-8h3"/></svg>From voice to claim</h2>
+<div class="flow">
+<div class="srcs"><div class="box">Wispr Flow app bubble</div><div class="box">In-app mic (phone speech recognition)</div><div class="box">Keyboard</div></div>
+<div class="arr">&#8595;</div><div class="box">Bolo box</div><div class="arr">&#8595;</div>
+<div class="box">Understand: Gemini if key, offline rule parser always</div><div class="arr">&#8595;</div>
+<div class="box">Read-back and "haan"</div><div class="arr">&#8595;</div>
+<div class="box">Registers: ANC, HBNC, HBYC, immunisation, TB</div><div class="arr">&#8595;</div>
+<div class="box">Claim (NHM rulebook)</div><div class="arr">&#8595;</div>
+<div class="box">ANM verifies</div><div class="arr">&#8595;</div>
+<div class="box">Print formats</div></div>
+<div class="src">Sources: R4, R10, R11, R12</div></div>
+<div class="panel white" style="flex:1;height:500px;display:flex;gap:18px;align-items:center;padding:14px 18px">
+<img src="confirm-sheet.png" style="height:468px;border:1.5px solid #C9D2D8;border-radius:18px">
+<div style="font-size:18px"><b>The confirm card.</b><br><br>One card per event, with numbers read aloud first. She says or taps "haan" or "nahi". Every value shows the words she spoke.</div></div>
+</div>
+<div class="panel cream" style="margin-top:14px;height:178px;padding-top:10px"><h2 style="font-size:22px;margin-bottom:4px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Trust rules</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px 22px;font-size:16.5px;line-height:1.25"><span>Source quote for every value</span><span>Nothing saved without confirmation</span><span>Range checks (Hb 3 to 20, BP 60 to 250)</span><span>Very low Hb shows only a fixed referral line, no medical advice</span><span>No Aadhaar, synthetic data, data stays on the device</span><span>Designed for DPDP Rules 2025 duties that start in 2027</span></div>
+<div class="small" style="font-size:13.5px;margin-top:5px">Built with Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Runs with docker compose up, no keys needed.</div>
+<div class="src">Sources: R14</div></div>
+<div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>3</b></div></section>
+<section>
+<h1 style="margin-top:14px">What we depend on</h1>
+<div class="pill"><b>Every outside service has a fallback.</b> If all of them fail, EkBaar still works offline by typing.</div>
+<table><tr><th style="width:190px">Dependency</th><th style="width:250px">Used for</th><th style="width:330px">Cost today</th><th style="width:340px">Risk</th><th>If it fails or gets costly</th></tr>
+<tr><td>Wispr Flow app</td><td>Dictation into the Bolo and remark boxes</td><td>Free tier with weekly word limit; Pro about $12 to $15 a month, lower India pricing</td><td>Needs internet; Marathi support not confirmed (R10)</td><td>In-app mic or typing; same parser</td></tr>
+<tr><td>Google Gemini</td><td>Understanding free-form speech</td><td>Free tier with daily limits; paid Flash-Lite is low cost</td><td>Quotas, model renames, free-tier data use (R11)</td><td>Offline rule parser runs automatically; model name is a setting</td></tr>
+<tr><td>Browser speech (Web Speech API)</td><td>In-app mic and read-back voice</td><td>Free</td><td>Needs HTTPS; voices and on-device packs vary by phone (R12)</td><td>Wispr Flow or typing; read-back text always on screen</td></tr>
+<tr><td>Hosting (Vercel / Render free)</td><td>Live demo link</td><td>Free</td><td>Render sleeps after 15 minutes idle (R13)</td><td>Data lives on the phone; run locally with Docker</td></tr>
+<tr><td>NHM incentive rules</td><td>Claim amounts</td><td>Free (public PDF)</td><td>Rates and state top-ups change (R4)</td><td>Rules are one data file; update without code changes</td></tr></table>
+<div class="row" style="margin-top:18px"><div class="panel cream" style="flex:1.4;height:150px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg>Real deployment</h2><div style="font-size:19px">Wispr Flow enterprise or Privacy Mode, a paid Gemini tier with no training on data, state-hosted server for sync.</div></div>
+<div class="panel mint" style="flex:1;height:150px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-4 2z"/></svg>Future work</h2><div style="font-size:19px">A Wispr Flow API integration is possible, so our own mic could use Flow too.</div></div></div>
+<div class="small" style="margin-top:14px;font-size:16px">The Gemini path is built into the code but has not been tested live; the demo runs on the offline rule parser.</div>
+<div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>4</b></div></section>
+<section>
+<h1 style="margin-top:14px">Launch plan and references</h1>
+<div class="row" style="margin-top:14px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div class="panel mint" style="height:560px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-4 2z"/></svg>Launch plan</h2>
+<div class="tl" style="font-size:22px">
+<div><b>1. Weeks 1 to 4:</b> one PHC in Wada taluka, Palghar; about 20 ASHAs with their ANM and gat pravartak. Training at the monthly PHC meeting.</div>
+<div><b>2. Measure</b> against last quarter's paper claims: entries per visit, proof gaps caught before submission, unclaimed rupees surfaced, ANM minutes per claim, accuracy per language.</div>
+<div><b>3. Months 2 to 4:</b> whole block; agree with the taluka health officer that EkBaar claims and photo proof are accepted.</div>
+<div><b>4. Then</b> NHM Maharashtra; rulebooks for other states; same engine for Anganwadi workers.</div></div></div>
+<div class="panel cream" style="height:150px;padding-top:12px"><b>Main risk:</b> if supervisors still demand paper, ASHAs do double work. So we start only where the block accepts EkBaar claims, and EkBaar prints the existing formats.</div></div>
+<div class="panel white" style="flex:1.25;height:724px;padding-top:14px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM6.5 17H20v4H6.5"/></svg>References</h2><div class="ref"><b>R1</b> More than 10.40 lakh ASHAs in India. Government factsheet reported by IANS, 20 Sep 2026. https://www.newkerala.com/news/a/over-1040-lakh-ashas-1058-lakh-anganwadi-workers-427.htm</div><div class="ref"><b>R2</b> 70,267 ASHAs in Maharashtra. NHSRC ASHA state table. https://nhsrcindia.org/asha-map-table</div><div class="ref"><b>R3</b> Furtado, Mehndiratta et al., Community health worker payment processes: a qualitative assessment of experience in two Indian states. Health Policy and Planning 2025, 40(4):483-495, doi:10.1093/heapol/czaf010. https://chwcentral.org/wp-content/uploads/Community-health-worker-payment-processes-a-qualitative-assessment-of-experience-in-two-Indian-states.pdf</div><div class="ref"><b>R4</b> NHM, ASHA Incentives, July 2025. https://nhm.gov.in/New-update-2024-25/ASHA/ASHA-Incentives-July-2025.pdf</div><div class="ref"><b>R5</b> Lok Sabha unstarred question 2280, 1 Aug 2025 (fixed monthly incentive Rs 3,500). https://eparlib.sansad.in/bitstream/123456789/2994026/2/AU2280_hwKryr_hindi.pdf</div><div class="ref"><b>R6</b> NHSRC Induction Training Module for ASHA. https://nhsrcindia.org/sites/default/files/2021-02/Induction-Training-Module-for-ASHA-English_0.pdf</div><div class="ref"><b>R7</b> NHM HBNC and HBYC handbook for ASHA Facilitators. https://nhm.gov.in/New-Update-2022-24/CH-Programmes/HBNC-&amp;-HBYC-Resource-%20Material/HBYC-Handbook-for-Asha-Facilator-Book.pdf</div><div class="ref"><b>R8</b> Navbharat Live, Nashik, Mar 2026: Maharashtra ASHA unions, pending honorarium. https://navbharatlive.com/maharashtra/nashik/nashik-asha-workers-memorandum-pending-honorarium-demands-1601335.html</div><div class="ref"><b>R9</b> NHM Maharashtra, ASHA scheme page (gat pravartak structure). https://nhm.maharashtra.gov.in/en/scheme/accredited-social-health-activist-asha/</div><div class="ref"><b>R10</b> Wispr Flow Android page (floating bubble, needs internet). https://wisprflow.ai/android</div><div class="ref"><b>R11</b> Google AI for Developers, Gemini structured output with JSON schema. https://ai.google.dev/api/generate-content</div><div class="ref"><b>R12</b> MDN, Web Speech API. https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API</div><div class="ref"><b>R13</b> Render docs and pricing, free web services spin down after 15 minutes idle. https://render.com/docs/free</div><div class="ref"><b>R14</b> PIB, DPDP Rules 2025 notified Nov 2025. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014</div></div>
+</div><div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>5</b></div></section>
+</body></html>
