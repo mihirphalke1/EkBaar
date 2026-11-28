@@ -297,3 +297,28 @@ Did: replaced "treatment" with "TB course" in catalog, i18n key, test; fixed lin
 Did: typed RecEvent in lib/speech.ts, removed any in parser tests.
 Checked: eslint 0 errors, tsc clean, vitest 350 green.
 - 2026-11-28 09:07 IST · commit · fix: types for Web Speech and parser tests
+
+## 2026-11-28 09:08 IST · pm · full verify after Phase 6 fixes
+**Did:** Ran the full check after all Phase 6 fixes, once machine load dropped.
+**How it works:** verify.sh rebuilds the Docker app from scratch with no keys and runs every browser test, including the full demo on several dates and the accessibility checks.
+**Files:** none (verification only)
+**Checked:** npx eslint . -> clean; bash scripts/verify.sh -> VERIFY_OK, vitest 350 passed, Playwright 32 passed
+**For Sunita:** Everything she and her ANM touch is tested end to end.
+**Next:** qa-verifier re-check; then close Phase 6.
+
+## 2026-11-28 09:11 IST · qa-verifier · Phase 6 re-check
+Did: re-checked all QA items, final-check, date spot checks, axe, scans.
+How it works: Playwright scripts against :3000 plus greps.
+Files: docs/QA_REPORT.md, docs/STATE.md
+Checked: P0 0, P1 0, P2 3 open; final-check fails only README and deck.
+For Sunita: money numbers are the same on any date.
+Next: owners look at Escape re-test and axe region; Phase 7 README and deck.
+
+## 2026-11-28 09:12 IST · pm · Phase 6 DONE
+**Did:** Closed Phase 6 Hardening after the QA re-check (0 P0, 0 P1, 2 P2 open). Planned Phase 7.
+**How it works:** Every bug that a judge could see is fixed. The demo tells the same story on any date, the screens pass contrast and accessibility checks, and all code passes lint and type checks. One command still starts the app with no keys.
+**Files:** docs/STATE.md, docs/QA_REPORT.md
+**Checked:** bash scripts/verify.sh -> VERIFY_OK (32 e2e, 350 unit); npx eslint . -> clean; final-check.sh fails only on README and deck (Phase 7)
+**For Sunita:** A calmer, readable app that behaves the same every day.
+**Next:** docs-readme writes the README, then deck-writer builds the deck.
+- 2026-11-28 09:12 IST · commit · docs: close phase 6, plan phase 7

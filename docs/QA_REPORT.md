@@ -59,3 +59,32 @@ None found. Hb < 7 shows only REFERRAL_TEXT; all non-negotiables checked above h
 7. Paisa screen is long on a phone (two unclaimed cards above proofs); consider collapsing after the first (ui-asha).
 8. Axe on print/about: no main landmark, scrollable region on /print/claim not focusable (ui-anm-reports).
 9. Offline test logs ERR_INTERNET_DISCONNECTED console errors for the sync call (expected, could be silenced).
+
+## Re-check 2026-11-28
+Server: Docker build on :3000 from the PM's VERIFY_OK run (32 e2e, 350 unit; eslint clean per PM). Checks re-run by hand with Playwright (scratch scripts, nothing added to the repo).
+
+| Item | Status | Evidence |
+|---|---|---|
+| P1-1 date dependence | FIXED | ?demoToday=2026-12-01, 2027-01-02 and no param: Paisa 1,000/850/150 before, golden path 1,300 after visits, 2,300/850/1,450 after Ravi and proof. demo-dates.spec.ts covers 5 cases. |
+| P1-2 "No Aadhaar fields" | FIXED | final-check line PASS; grep of app, components, lib, public/seed finds no Aadhaar, 12-digit or 10-digit numbers. |
+| P1-3 axe | FIXED | axe (wcag2a, wcag2aa, best-practice) at 390 px: /, /registers, /claim, /about 0 violations. /anm: region (moderate) only. /print/claim: region (moderate), empty-table-header (minor). No serious or critical. |
+| P1-4 eslint | FIXED | PM ran npx eslint . clean. |
+| P2-1 header toggles 48 px | FIXED | Scan of all links, buttons, inputs, tabs at 390 px on 5 routes: none under 44 px (only the hidden 1x1 file input on /claim). |
+| P2-2 /about links | FIXED | same scan, 0 small targets on /about. |
+| P2-3 English in Marathi | MOSTLY FIXED | Marathi / , /claim, /registers, /anm show Marathi (try chip, proof labels, quote now Marathi). Left: /print/* is bilingual by design (NHM wording, "Print / Save PDF", Month: November 2026), /about reference titles (proper names), Latin names. |
+| P2-4 "treatment" | FIXED | grep of app, components, lib: only the FORBIDDEN_WORDS list in lib/safety.ts. No rendered hit in hi/mr/en on 8 routes. |
+| P2-5 Escape closes sheet | FIXED | Playwright: sheet visible, Escape pressed, sheet hidden. |
+| P2-6 gibberish message | FIXED | "kuch bhi random bakwas" shows "Visit samajh nahi aaya. Naam aur sev..." |
+| P2-7 Paisa long | FIXED per ui-asha (approved lines collapsed); not re-measured. |
+| P2-8 print/about landmarks | MOSTLY FIXED | /about axe clean; /print/claim and /anm still flag "region" (moderate, best-practice only) and an empty table header on /print/claim. |
+| P2-9 offline console errors | NOT RE-TESTED, cosmetic. |
+
+Non-negotiable scan: forbidden words (anaemia, diagnosis, treatment, Aadhaar, Claude, Gemini, LLM) in rendered UI for hi, mr, en on 8 routes: none. Print disclaimer present on all print views in all languages. Hb < 7 referral-only covered by the unit and e2e suite (green). No Claude/AI tool mention in code or copy (grep clean). data-app="ekbaar" and port 3000 confirmed. Console errors online on 6 routes: none. final-check.sh: PASS on verify, git history, single author, .env, compose, code size, Aadhaar, secrets; FAIL only on README and the 3 deck PDF lines (Phase 7).
+
+### Final counts
+- P0: 0
+- P1: 0
+- P2 open: 2
+  - P2-A axe "region" moderate on /anm and /print/claim, empty table header on /print/claim (ui-anm-reports; components/anm, app/print/claim).
+  - P2-B /print/* shows English labels in Marathi mode (bilingual by design; confirm intent) and "AI key set nahi hai" appears in the Aaj offline-parser notice; consider wording "online helper" (ui-asha, lib/i18n).
+- No new regressions found.

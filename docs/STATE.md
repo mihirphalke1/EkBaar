@@ -8,16 +8,16 @@
 | 3 Parser and extraction | parser-voice | DONE | 2026-11-27 | Rule parser (106 fixtures), safety, /api/extract with rule fallback, lib/extract 4 s timeout, Web Speech only. Keyed Gemini check skipped (no key). |
 | 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. C2 checked. |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | DONE | 2026-11-28 | Paisa (unclaimed, proof camera, send to ANM, voice summary), ANM dashboard with quotes and remarks, print views with disclaimer, /about; full golden path 19/19 e2e on dev and Docker. |
-| 6 Hardening and polish | qa-verifier + owners | IN PROGRESS | 2026-11-28 | |
-| 7 README, deck, demo | docs-readme, deck-writer | TODO | | |
+| 6 Hardening and polish | qa-verifier + owners | DONE | 2026-11-28 | QA re-check: 0 P0, 0 P1, 2 P2 open. Date-robust demo, contrast/a11y (axe clean on ASHA + about), eslint clean; VERIFY_OK 32 e2e, 350 unit. |
+| 7 README, deck, demo | docs-readme, deck-writer | IN PROGRESS | 2026-11-28 | |
 | 8 Release | PM | TODO | | |
 
 ## Current phase
-Phase 6 Hardening and polish, started 2026-11-28. (Phase 5 DONE.)
-1. qa-verifier: full pass (verify.sh, final-check.sh, Playwright, no-key fresh start, mobile viewport, UX vs UI_SPEC, offline, i18n, a11y), writes docs/QA_REPORT.md.
-2. Owners fix all P0/P1, including the date-dependence P1 in Open bugs and the eslint errors.
-3. Check: empty and error states, Reset demo data, ?demoToday=, lazy ANM, no heavy libs on ASHA screens.
-Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
+Phase 7 README, deck, demo script, started 2026-11-28. (Phase 6 DONE; 2 P2 left open.)
+1. docs-readme: README per README_SPEC with screenshots (docs/screenshots), DEPLOY.md checked against the real Dockerfile/compose, .env.example accurate (GEMINI_API_KEY only, optional). Never claim Gemini was tested live; no Wispr Flow API except nothing at all in README.
+2. deck-writer: 5-slide deck per DECK_SPEC, exported to deck/EkBaar_Deck.pdf (5 pages, text extractable), one future-work line about a Wispr Flow API integration.
+3. PM: finalise DEMO_SCRIPT.md with exact on-screen steps and timings.
+Acceptance: pdftotext shows all deck text and references; README links resolve. Then MIHIR CHECK C3.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
@@ -26,6 +26,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 - lib/speech / lib/safety: `listen(lang: "hi"|"mr", onText?(text,isFinal)) -> {result: Promise<{ok:true,text}|{ok:false,reason:"unsupported"|"denied"|"no-speech"|"network"|"aborted"|"error",message}>, stop()}` (Web Speech API only, start from a tap); `message` is the friendly Wispr Flow / typing text (`FRIENDLY_MIC_MESSAGE` hi, mr). `isListenSupported()`, `speak(text, lang): Promise<boolean>` (no-op false when unsupported), `stopSpeaking()`, `isSpeakSupported()`. safety: `checkReadings(readings, {newborn?}) -> {outOfRange, referral, flags}`, `RANGES`, `REFERRAL_TEXT {hi, mr}` (the only text for Hb < 7), `RECHECK_TEXT`, `containsForbidden(text)`.
 
 ## Decisions
+- Print views (/print/*) keep English and Hindi labels in Marathi mode, like the official register formats they copy. Not a bug.
 - Demo date anchor (2026-11-28): the seed resolves relative dates against the real date when its day is 15 or later, otherwise against the 15th of that month, and stores it as settings.demoToday. The app's "today" is frozen at seed time, so early in a month the app may show a date up to 14 days ahead. Reset demo data re-anchors. Chosen so judges see the exact RULEBOOK story on any date.
 - Mihir has no Gemini key (2026-11-27): the keyed Gemini acceptance check is skipped. The Gemini path stays in code, untested live; the demo runs on the rule parser. Docs and deck must not claim Gemini was tested live.
 - Paisa screen shows two earned-but-not-claimed prompts from the seed: Ravi Wagh TB (demo action) and Meena Bhoir JSY delivery (realistic second prompt; adding her delivery event would add 300 to the month). Demo confirms only Ravi; Ravi's prompt is listed first.
@@ -41,6 +42,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 - RESOLVED 2026-11-28 (ui-asha): axe contrast (tokens success #17692f, warning #8a4d00, tabs muted text) and label-in-name; e2e tests/e2e/a11y.spec.ts runs axe on /, /registers, /claim.
 - PARTLY RESOLVED 2026-11-28 (ui-asha: all app/ and components/ errors fixed; left: components/anm/proof-zoom.tsx set-state-in-effect (ANM owner), lib/speech.ts and test any's) was: eslint 22 errors (react-hooks/refs in app/page, claim page, use-voice, app-provider, money-meter, coach-card, claim-line, proof-zoom; no-explicit-any in lib/speech.ts and parser tests; rules-of-hooks in tests/e2e/fixtures.ts).
 - RESOLVED 2026-11-28 (ui-asha): header toggles 48 px, mr leaks (try chip, proof labels), Escape closes sheet, gibberish message with Try chip, Paisa approved lines collapsed. Remaining P2: /about links 27 px; (was) header toggles 40 px (spec 48); /about links 27 px; English leaks in mr (proof label, try chip, about refs); "treatment" in catalog en text; Escape does not close confirm sheet; no message for gibberish input; Paisa screen long; print/about axe landmarks.
+- Re-check 2026-11-28 (qa-verifier): all P1 RESOLVED (date robustness verified for 12-01, 2027-01-02, no param; axe clean on /, /registers, /claim, /about; eslint clean). Escape fixed. Open P2: (ui-anm-reports) axe "region" moderate on /anm and /print/claim, empty table header on /print/claim; (ui-asha) "AI key set nahi hai" notice wording and /print/* English in mr (confirm intent). No P0/P1.
 - README, deck PDF are Phase 7 (final-check fails on them as expected).
 
 ## Handoffs
