@@ -25,13 +25,18 @@ export interface ListenHandle {
   stop(): void;
 }
 
+interface RecEvent {
+  error?: string;
+  results: ArrayLike<{ isFinal: boolean; 0?: { transcript?: string } }>;
+}
+
 interface RecognitionLike {
   lang: string;
   interimResults: boolean;
   continuous: boolean;
   maxAlternatives?: number;
-  onresult: ((e: any) => void) | null;
-  onerror: ((e: any) => void) | null;
+  onresult: ((e: RecEvent) => void) | null;
+  onerror: ((e: RecEvent) => void) | null;
   onend: (() => void) | null;
   start(): void;
   stop(): void;
@@ -73,7 +78,7 @@ export function listen(lang: SpeechLang, onText?: (text: string, isFinal: boolea
   let lastText = "";
   let failed: ListenFailure | null = null;
   const result = new Promise<ListenResult>((resolve) => {
-    rec.onresult = (e: any) => {
+    rec.onresult = (e: RecEvent) => {
       let text = "";
       let isFinal = false;
       for (let i = 0; i < e.results.length; i++) {
@@ -84,7 +89,7 @@ export function listen(lang: SpeechLang, onText?: (text: string, isFinal: boolea
       if (isFinal) finalText = lastText;
       onText?.(lastText, isFinal);
     };
-    rec.onerror = (e: any) => {
+    rec.onerror = (e: RecEvent) => {
       const code = String(e?.error ?? "");
       failed = code === "not-allowed" || code === "service-not-allowed" ? "denied"
         : code === "no-speech" ? "no-speech"
@@ -116,7 +121,7 @@ function synth(): SpeechSynthesis | null {
 }
 
 export function isSpeakSupported(): boolean {
-  return synth() !== null && typeof (globalThis as any).SpeechSynthesisUtterance === "function";
+  return synth() !== null && typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance === "function";
 }
 
 function loadVoices(s: SpeechSynthesis, waitMs = 1500): Promise<SpeechSynthesisVoice[]> {
@@ -145,7 +150,7 @@ export function pickVoice(voices: SpeechSynthesisVoice[], lang: SpeechLang): Spe
 /** Read text aloud. Safe no-op when speech synthesis is missing. Resolves true if it started speaking. */
 export async function speak(text: string, lang: SpeechLang): Promise<boolean> {
   const s = synth();
-  if (!s || !text.trim() || typeof (globalThis as any).SpeechSynthesisUtterance !== "function") return false;
+  if (!s || !text.trim() || typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance !== "function") return false;
   try {
     const voices = await loadVoices(s);
     const u = new SpeechSynthesisUtterance(text);

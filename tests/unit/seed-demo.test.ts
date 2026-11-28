@@ -18,7 +18,7 @@ function load(real: string) {
   });
   const events = seedFile<VisitEvent[]>("events").map((e, i) => ({ ...e, date: resolveOffset(e.date, TODAY), createdAt: 1000 + i }));
   const claim = seedFile<{ lines: Array<ClaimLine & { proofs: string[] }> }>("claim_status");
-  const stored: ClaimLine[] = claim.lines.map(({ proofs: _p, ...l }) => ({ ...l, month: MONTH, updatedAt: 0 }));
+  const stored: ClaimLine[] = claim.lines.map(({ proofs: _p, ...l }) => ({ ...l, month: MONTH, updatedAt: 0 })); // eslint-disable-line @typescript-eslint/no-unused-vars
   const proofs: Proof[] = claim.lines.flatMap((l) => l.proofs.map((k, i) => ({ id: `${l.id}-p${i}`, claimLineId: l.id, kind: k, takenAt: 0 })));
   return { bens, events, stored, proofs, TODAY, MONTH };
 }

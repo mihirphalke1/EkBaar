@@ -6,7 +6,7 @@ afterEach(() => { vi.unstubAllGlobals(); });
 class FakeRec {
   static last: FakeRec;
   lang = ""; interimResults = false; continuous = true;
-  onresult: any = null; onerror: any = null; onend: any = null;
+  onresult: (e: unknown) => void = () => {}; onerror: (e: unknown) => void = () => {}; onend: () => void = () => {};
   constructor() { FakeRec.last = this; }
   start() {}
   stop() { this.onend?.(); }

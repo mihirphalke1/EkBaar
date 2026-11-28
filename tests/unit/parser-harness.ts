@@ -14,7 +14,7 @@ export interface Fixture {
   lang: string;
   core?: boolean;
   note?: string;
-  expect: any;
+  expect: Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
 export const FIXTURES: Fixture[] = JSON.parse(
@@ -44,11 +44,12 @@ export function checkFixture(fx: Fixture, got: ParseResult = parse(fx.input, BEN
   if (exp.kind === "intent" && got.kind === "intent") check("intent", got.intent === exp.intent, got.intent);
   if (exp.kind === "confirm" && got.kind === "confirm") {
     check("value", got.value === exp.value, got.value);
-    if (exp.correction) for (const [k, v] of Object.entries(exp.correction)) check(`correction.${k}`, (got.correction as any)?.[k] === v, got.correction);
+    if (exp.correction) for (const [k, v] of Object.entries(exp.correction)) check(`correction.${k}`, (got.correction as Record<string, unknown> | undefined)?.[k] === v, got.correction);
   }
   if (exp.kind === "events" && got.kind === "events") {
     check("eventCount", got.events.length === exp.events.length, got.events.length);
-    exp.events.forEach((e: any, i: number) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    exp.events.forEach((e: Record<string, any>, i: number) => {
       const g = got.events[i];
       if (!g) { for (let n = 0; n < Object.keys(e).length; n++) check(`event${i}`, false, null); return; }
       for (const msg of checkQuotes(fx.input, g)) check(`event${i}.quote`, false, msg);
@@ -60,7 +61,7 @@ export function checkFixture(fx: Fixture, got: ParseResult = parse(fx.input, BEN
       for (const k of ["visitNumber", "visitDay", "childAgeMonths", "vaccine"] as const) {
         if (e[k] !== undefined) check(`event${i}.${k}`, g[k] === e[k], g[k]);
       }
-      if (e.readings) for (const [k, v] of Object.entries(e.readings)) check(`event${i}.${k}`, (g.readings as any)[k] === v, g.readings);
+      if (e.readings) for (const [k, v] of Object.entries(e.readings)) check(`event${i}.${k}`, (g.readings as Record<string, unknown>)[k] === v, g.readings);
       if (e.date) check(`event${i}.date`, g.date === resolveOffset(e.date, TODAY), g.date);
       if (e.flags) for (const f of e.flags) check(`event${i}.flag.${f}`, g.flags.includes(f), g.flags);
       if (e.quotes) for (const [k, v] of Object.entries(e.quotes)) check(`event${i}.quote.${k}`, g.sourceQuotes[k] === v, g.sourceQuotes);

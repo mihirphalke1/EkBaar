@@ -292,3 +292,8 @@ Next: Phase 7.
 ## 2026-11-28 09:06 IST · rules-engine · Plain TB wording in catalog
 Did: replaced "treatment" with "TB course" in catalog, i18n key, test; fixed lint warning.
 - 2026-11-28 09:06 IST · commit · fix: plain TB wording in catalog
+
+## 2026-11-28 09:07 IST · parser-voice · Lint types for Web Speech and parser tests
+Did: typed RecEvent in lib/speech.ts, removed any in parser tests.
+Checked: eslint 0 errors, tsc clean, vitest 350 green.
+- 2026-11-28 09:07 IST · commit · fix: types for Web Speech and parser tests
