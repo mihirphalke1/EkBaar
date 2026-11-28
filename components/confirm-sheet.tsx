@@ -6,7 +6,7 @@ import { Avatar } from "@/components/avatar";
 import { useVoice } from "@/components/use-voice";
 import { extract } from "@/lib/extract";
 import { getDb, type Beneficiary } from "@/lib/db";
-import { stopSpeaking } from "@/lib/speech";
+import { cancelSpeech } from "@/lib/speech";
 import { speakOrNote } from "@/components/use-speak";
 import { spokenReadBack } from "@/lib/speech-text";
 import { REFERRAL_TEXT, RECHECK_TEXT } from "@/lib/safety";
@@ -102,13 +102,18 @@ function ConfirmCard({ card, onChange, onConfirm, onDiscard }: {
   const canConfirm = !!card.benId && !noService && safety.outOfRange.length === 0 && !card.editing;
 
   // Read the card aloud once when it appears (numbers first). Replay with the speaker button.
+  // Queued, so "Save ho gaya" for the last card finishes before this card starts. Cleanup stops only
+  // this card's own speech, never newer speech.
   const spoken = useRef("");
+  const speechId = useRef<number | null>(null);
+  const say = (queue: boolean) => void speakOrNote((vl) => spokenReadBack(card, ben, vl), lang, { queue, onId: (id) => { speechId.current = id; } });
   useEffect(() => {
     if (!card.benId || spoken.current === text) return;
     spoken.current = text;
-    void speakOrNote(text, lang);
-    return () => stopSpeaking();
+    say(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, card.benId, lang]);
+  useEffect(() => () => cancelSpeech(speechId.current), []);
 
   function bareFix(text2: string) {
     return extract(text2, bens, { today });
@@ -294,7 +299,7 @@ function ConfirmCard({ card, onChange, onConfirm, onDiscard }: {
             <button
               type="button"
               data-testid="replay"
-              onClick={() => void speakOrNote(text, lang)}
+              onClick={() => say(false)}
               className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-2 text-base font-medium"
             >
               <Volume2 className="size-5" aria-hidden />

@@ -44,13 +44,13 @@ export function numberWords(n: number, lang: SpokenLang): string {
   return parts.join(" ");
 }
 
-/** 9.8 -> "नौ दशमलव आठ" (hi), "नऊ पूर्णांक आठ" (mr), "nine point eight" (en). */
+/** 9.8 -> "नौ पॉइंट आठ" (hi), "नऊ पॉइंट आठ" (mr), "nine point eight" (en). ASHAs say "point", not the textbook दशमलव. */
 export function decimalWords(v: number, lang: SpokenLang): string {
   const [i, f] = String(v).split(".");
   const whole = numberWords(Number(i), lang);
   if (!f) return whole;
   const digits = [...f].map((d) => numberWords(Number(d), lang)).join(" ");
-  return `${whole} ${lang === "hi" ? "दशमलव" : lang === "mr" ? "पूर्णांक" : "point"} ${digits}`;
+  return `${whole} ${lang === "en" ? "point" : "पॉइंट"} ${digits}`;
 }
 
 // ---- names ------------------------------------------------------------------------
@@ -138,12 +138,13 @@ const WORD = {
 
 const ORD = {
   hi: { m: "पहला दूसरा तीसरा चौथा पाँचवाँ छठा सातवाँ आठवाँ नौवाँ दसवाँ".split(" "), o: "पहले दूसरे तीसरे चौथे पाँचवें छठे सातवें आठवें नौवें दसवें".split(" "), m2: "वाँ", o2: "वें" },
+  mrF: { m: "पहिली दुसरी तिसरी चौथी पाचवी सहावी सातवी आठवी नववी दहावी".split(" "), o: [] as string[], m2: "वी", o2: "व्या" },
   mr: { m: "पहिला दुसरा तिसरा चौथा पाचवा सहावा सातवा आठवा नववा दहावा".split(" "), o: "पहिल्या दुसऱ्या तिसऱ्या चौथ्या पाचव्या सहाव्या सातव्या आठव्या नवव्या दहाव्या".split(" "), m2: "वा", o2: "व्या" },
 } as const;
 
 /** Natural ordinal: चौथा / सातवें (hi), चौथा / सातव्या (mr). Beyond ten: number word plus the ordinal ending. */
-export function ordinalWords(n: number, lang: "hi" | "mr", oblique = false): string {
-  const o = ORD[lang];
+export function ordinalWords(n: number, lang: "hi" | "mr", oblique = false, feminine = false): string {
+  const o = feminine && lang === "mr" && !oblique ? ORD.mrF : ORD[lang];
   const list = oblique ? o.o : o.m;
   return list[n - 1] ?? `${numberWords(n, lang)}${oblique ? o.o2 : o.m2}`;
 }
@@ -164,7 +165,12 @@ function whoWhat(card: Card, who: string, lang: SpokenLang): string {
   const hi = lang === "hi";
   const baby = who.startsWith("बाळ");
   switch (d.service) {
-    case "ANC": return `${named}${d.visitNumber ? ordinalWords(d.visitNumber, lang) + " " : ""}${hi ? "एएनसी" : "एएनसी"}`;
+    case "ANC": {
+      // "रेखा पवार का चौथा एएनसी" / "रेखा पवार यांची चौथी एएनसी तपासणी": how she would say it.
+      const nth = d.visitNumber ? ordinalWords(d.visitNumber, lang, false, !hi) + " " : "";
+      if (!who) return `${nth}${hi ? "एएनसी" : "एएनसी तपासणी"}`;
+      return hi ? `${who} का ${nth}एएनसी` : `${who} यांची ${nth}एएनसी तपासणी`;
+    }
     case "HBNC": {
       const day = d.visitDay ? ordinalWords(d.visitDay, lang, true) + " " : "";
       if (hi) return `${who ? who + (baby ? ", " : " के बच्चे का ") : ""}${day}दिन का विज़िट`;

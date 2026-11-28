@@ -84,11 +84,11 @@ export default function TodayPage() {
       if (res.intent === "DUE_TODAY") {
         setNote(t("answer.due"));
         document.getElementById("due-list")?.scrollIntoView({ behavior: "smooth" });
-        void speakOrNote(spokenDue(live.current.lang), live.current.lang);
+        void speakOrNote((vl) => spokenDue(vl), live.current.lang);
       } else if (res.intent === "MONTH_TOTAL") {
         const msg = t("answer.month", { amt: inr(summaryRef.current) });
         setNote(msg);
-        void speakOrNote(spokenMonthTotal(summaryRef.current, live.current.lang), live.current.lang);
+        void speakOrNote((vl) => spokenMonthTotal(summaryRef.current, vl), live.current.lang);
       } else {
         router.push("/claim?speak=1");
       }
@@ -168,7 +168,7 @@ export default function TodayPage() {
         showToast({ title: t("saved.undone"), ms: 2500 });
       },
     });
-    void speakOrNote(spokenSaved(out.added, lang), lang);
+    void speakOrNote((vl) => spokenSaved(out.added, vl), lang);
   }
 
   function prefill(s: string) {

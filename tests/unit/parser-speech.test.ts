@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FRIENDLY_MIC_MESSAGE, isListenSupported, listen, pickVoice, speak } from "@/lib/speech";
+import { cancelSpeech, FRIENDLY_MIC_MESSAGE, isListenSupported, listen, pickVoice, speak, splitForSpeech, stopSpeaking } from "@/lib/speech";
 
 afterEach(() => { vi.unstubAllGlobals(); });
 
@@ -53,7 +53,7 @@ describe("speak()", () => {
     expect(await speak("नमस्ते", "hi")).toEqual({ ok: false, reason: "no-voice" });
     expect(synth.speak).not.toHaveBeenCalled();
   });
-  it("speaks with the Hindi voice at rate 0.9", async () => {
+  it("speaks with the Hindi voice at natural rate 1", async () => {
     const hi = { lang: "hi-IN", name: "Google हिन्दी" };
     const synth = { getVoices: () => [{ lang: "en-US", name: "Samantha" }, hi], speak: vi.fn(), cancel: vi.fn(), addEventListener() {}, removeEventListener() {} };
     vi.stubGlobal("speechSynthesis", synth);
@@ -62,7 +62,89 @@ describe("speak()", () => {
     const u = synth.speak.mock.calls[0][0];
     expect(u.voice).toBe(hi);
     expect(u.lang).toBe("hi-IN");
-    expect(u.rate).toBe(0.9);
+    expect(u.rate).toBe(1);
+  });
+});
+
+describe("speak() one voice at a time", () => {
+  type U = { text: string; onend?: () => void; voice?: unknown; lang?: string; rate?: number };
+  function fakeSynth(voices: { lang: string; name: string }[], lateVoices = false) {
+    const spoken: U[] = [];
+    let ready = !lateVoices;
+    const synth = {
+      speaking: false, pending: false,
+      getVoices: () => (ready ? voices : []),
+      speak: vi.fn((u: U) => { spoken.push(u); }),
+      cancel: vi.fn(), resume: vi.fn(),
+      addEventListener() {}, removeEventListener() {},
+    };
+    vi.stubGlobal("speechSynthesis", synth);
+    vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+    return { synth, spoken, makeReady: () => { ready = true; } };
+  }
+  const hi = { lang: "hi-IN", name: "Google हिन्दी" };
+
+  it("a newer call replaces an older one that was still waiting for voices", async () => {
+    vi.useFakeTimers();
+    const f = fakeSynth([hi], true);
+    const a = speak("पहली बात।", "hi");
+    const b = speak("दूसरी बात।", "hi");
+    f.makeReady();
+    await vi.advanceTimersByTimeAsync(300);
+    expect(await a).toEqual({ ok: false, reason: "cancelled" });
+    expect((await b).ok).toBe(true);
+    expect(f.spoken.map((u) => u.text)).toEqual(["दूसरी बात।"]);
+    vi.useRealTimers();
+  });
+  it("stopSpeaking() stops a call that has not started yet", async () => {
+    vi.useFakeTimers();
+    const f = fakeSynth([hi], true);
+    const a = speak("नमस्ते।", "hi");
+    stopSpeaking();
+    f.makeReady();
+    await vi.advanceTimersByTimeAsync(300);
+    expect((await a).ok).toBe(false);
+    expect(f.spoken).toHaveLength(0);
+    vi.useRealTimers();
+  });
+  it("queued speech waits for the current sentence to end", async () => {
+    const f = fakeSynth([hi]);
+    await speak("सेव हो गया।", "hi");
+    const q = speak("मीना का विज़िट। सही है?", "hi", { queue: true });
+    await Promise.resolve();
+    expect(f.spoken.map((u) => u.text)).toEqual(["सेव हो गया।"]);
+    f.spoken[0].onend?.();
+    await q;
+    expect(f.spoken.map((u) => u.text)).toEqual(["सेव हो गया।", "मीना का विज़िट।"]);
+    f.spoken[1].onend?.();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(f.spoken.map((u) => u.text)).toEqual(["सेव हो गया।", "मीना का विज़िट।", "सही है?"]);
+  });
+  it("cancelSpeech(id) stops only its own speech", async () => {
+    const f = fakeSynth([hi]);
+    let first = 0;
+    await speak("कार्ड।", "hi", { onId: (id) => { first = id; } });
+    await speak("नई बात।", "hi");
+    f.synth.cancel.mockClear();
+    cancelSpeech(first);
+    expect(f.synth.cancel).not.toHaveBeenCalled();
+  });
+  it("Marathi request with only a Hindi voice builds Hindi words", async () => {
+    const f = fakeSynth([hi]);
+    await speak((vl) => (vl === "mr" ? "सेव्ह झाले." : "सेव हो गया।"), "mr");
+    expect(f.spoken[0].text).toBe("सेव हो गया।");
+  });
+});
+
+describe("splitForSpeech()", () => {
+  it("splits on sentence marks and keeps them", () => {
+    expect(splitForSpeech("रेखा पवार का चौथा एएनसी। बीपी एक सौ दस बाय सत्तर। सही है?")).toEqual(["रेखा पवार का चौथा एएनसी।", "बीपी एक सौ दस बाय सत्तर।", "सही है?"]);
+  });
+  it("cuts very long sentences at commas", () => {
+    const long = Array.from({ length: 20 }, (_, i) => `हिस्सा ${i}`).join(", ") + "।";
+    const parts = splitForSpeech(long);
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.every((p) => p.length <= 150)).toBe(true);
   });
 });
 

@@ -15,12 +15,12 @@ describe("spoken text is Devanagari", () => {
   const c = card({}, { bpSys: 110, bpDia: 70, hb: 9.8 });
   it("golden hi", () => {
     const s = spokenReadBack(c, ben, "hi");
-    expect(s).toBe("रेखा पवार, चौथा एएनसी। बीपी एक सौ दस बाय सत्तर, एचबी नौ दशमलव आठ। सही है?");
+    expect(s).toBe("रेखा पवार का चौथा एएनसी। बीपी एक सौ दस बाय सत्तर, एचबी नौ पॉइंट आठ। सही है?");
     expect(s).not.toMatch(/[A-Za-z0-9]/);
   });
   it("golden mr", () => {
     const s = spokenReadBack(c, ben, "mr");
-    expect(s).toBe("रेखा पवार, चौथा एएनसी. बीपी एकशे दहा बाय सत्तर, एचबी नऊ पूर्णांक आठ. बरोबर आहे का?");
+    expect(s).toBe("रेखा पवार यांची चौथी एएनसी तपासणी. बीपी एकशे दहा बाय सत्तर, एचबी नऊ पॉइंट आठ. बरोबर आहे का?");
     expect(s).not.toMatch(/[A-Za-z0-9]/);
   });
   it("every service type is Latin-free in hi and mr", () => {
@@ -38,7 +38,7 @@ describe("spoken text is Devanagari", () => {
   });
   it("weight, unknown name falls back to rule transliteration", () => {
     const s = spokenReadBack(card({ service: "HBNC", visitDay: 3, beneficiary: { spoken: "Sunita" } }, { weightKg: 2.5 }), undefined, "hi");
-    expect(s).toContain("वज़न दो दशमलव पाँच किलो");
+    expect(s).toContain("वज़न दो पॉइंट पाँच किलो");
     expect(s).toContain("सुनीता");
     expect(s).not.toMatch(/[A-Za-z0-9]/);
   });
@@ -75,7 +75,7 @@ describe("numbers", () => {
     expect(numberWords(1450, "hi")).toBe("एक हज़ार चार सौ पचास");
     expect(numberWords(850, "hi")).toBe("आठ सौ पचास");
     expect(numberWords(0, "hi")).toBe("शून्य");
-    expect(decimalWords(9.8, "hi")).toBe("नौ दशमलव आठ");
+    expect(decimalWords(9.8, "hi")).toBe("नौ पॉइंट आठ");
   });
   it("mr", () => {
     expect(numberWords(2300, "mr")).toBe("दोन हजार तीनशे");

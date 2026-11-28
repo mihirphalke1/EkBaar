@@ -54,7 +54,7 @@ export default function ClaimPage() {
     pending: inr(summary.pending).replace("₹", ""),
     n: summary.missingProofCount,
   });
-  const say = () => void speakOrNote(spokenSummary(summary, lang), lang);
+  const say = () => void speakOrNote((vl) => spokenSummary(summary, vl), lang);
 
   // "Is mahine ka claim banao" from the Bolo box lands here with ?speak=1 and reads the summary once data is ready.
   useEffect(() => {

@@ -125,7 +125,7 @@ export function isSpeakSupported(): boolean {
 }
 
 export type VoiceLang = SpeechLang | "en";
-export type SpeakResult = { ok: true; voice: string } | { ok: false; reason: "unsupported" | "empty" | "no-voice" | "error" };
+export type SpeakResult = { ok: true; voice: string } | { ok: false; reason: "unsupported" | "empty" | "no-voice" | "cancelled" | "error" };
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 
@@ -183,30 +183,144 @@ export function pickVoice(voices: SpeechSynthesisVoice[], lang: VoiceLang): Spee
   return null;
 }
 
+/** Language of the voice actually picked (a Marathi request may get a Hindi voice). */
+export function voiceLangOf(v: SpeechSynthesisVoice): VoiceLang {
+  const l = norm(v);
+  return l.startsWith("mr") ? "mr" : l.startsWith("hi") ? "hi" : "en";
+}
+
 /**
- * Read text aloud. Never speaks with a voice of the wrong language: with no Hindi/Marathi voice it
- * returns {ok:false, reason:"no-voice"} so the UI can show a short note. Safe no-op when unsupported.
+ * Split into short sentences. Chrome stops long utterances after about 15 seconds, and short pieces
+ * give natural pauses. Very long sentences are cut again at commas.
  */
-export async function speak(text: string, lang: VoiceLang): Promise<SpeakResult> {
-  const s = synth();
-  if (!s || typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance !== "function") return { ok: false, reason: "unsupported" };
-  if (!text.trim()) return { ok: false, reason: "empty" };
-  try {
-    const voices = await loadVoices(s);
-    const voice = pickVoice(voices, lang);
-    if (!voice) return { ok: false, reason: "no-voice" };
-    const u = new SpeechSynthesisUtterance(text);
+export function splitForSpeech(text: string): string[] {
+  const out: string[] = [];
+  for (const sentence of text.match(/[^।.?!]+[।.?!]*/g) ?? []) {
+    const s = sentence.trim();
+    if (!s) continue;
+    if (s.length <= 140) { out.push(s); continue; }
+    let buf = "";
+    for (const part of s.split(/(?<=,)\s*/)) {
+      if (buf && (buf + " " + part).length > 140) { out.push(buf.trim()); buf = part; }
+      else buf = buf ? `${buf} ${part}` : part;
+    }
+    if (buf.trim()) out.push(buf.trim());
+  }
+  return out;
+}
+
+/** Text, or a builder that gets the language of the chosen voice so the words always match the voice. */
+export type SpeakText = string | ((voiceLang: VoiceLang) => string);
+export interface SpeakOptions {
+  /** Wait for what is playing now instead of cutting it off (used for the next confirm card). */
+  queue?: boolean;
+  /** Called with this speech's id as soon as it is known, so the caller can cancel only its own speech. */
+  onId?: (id: number) => void;
+}
+
+// One voice at a time. Every new (non-queued) speak and every stop bumps `gen`, so a call that was
+// still waiting for the voice list can never start talking over newer speech.
+let gen = 0;
+let nextId = 1;
+let current: { id: number; gen: number } | null = null;
+const idGen = new Map<number, number>();
+const cancelledIds = new Set<number>();
+const live = new Set<SpeechSynthesisUtterance>(); // Chrome drops onend if the utterance is garbage collected
+let chain: Promise<void> = Promise.resolve();
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+function sayChunk(s: SpeechSynthesis, chunk: string, voice: SpeechSynthesisVoice, myGen: number, id: number): Promise<void> {
+  return new Promise((resolve) => {
+    if (myGen !== gen || cancelledIds.has(id)) return resolve();
+    const u = new SpeechSynthesisUtterance(chunk);
     u.voice = voice;
     u.lang = voice.lang;
-    u.rate = 0.9;
-    s.cancel();
+    u.rate = 1;
+    u.pitch = 1;
+    live.add(u);
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      live.delete(u);
+      clearTimeout(guard);
+      resolve();
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    // Some Android builds never fire onend; never let the queue hang.
+    const guard = setTimeout(finish, 2000 + chunk.length * 110);
+    try { s.resume?.(); } catch { /* ignore */ }
     s.speak(u);
+  });
+}
+
+/**
+ * Read text aloud, one voice at a time. A new call replaces what is playing (unless `queue`), and a
+ * stale call never starts late. Never speaks with a voice of the wrong language: with no Hindi or
+ * Marathi voice it returns {ok:false, reason:"no-voice"} so the UI can show a short note.
+ */
+export async function speak(text: SpeakText, lang: VoiceLang, opts: SpeakOptions = {}): Promise<SpeakResult> {
+  const s = synth();
+  if (!s || typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance !== "function") return { ok: false, reason: "unsupported" };
+  if (typeof text === "string" && !text.trim()) return { ok: false, reason: "empty" };
+  const id = nextId++;
+  opts.onId?.(id);
+  const myGen = opts.queue ? gen : ++gen;
+  idGen.set(id, myGen);
+  let cutOff = false;
+  if (!opts.queue) {
+    cutOff = !!(s.speaking || s.pending);
+    try { s.cancel(); } catch { /* ignore */ }
+    chain = Promise.resolve();
+  }
+  try {
+    const voices = await loadVoices(s);
+    if (myGen !== gen || cancelledIds.has(id)) return { ok: false, reason: "cancelled" };
+    const voice = pickVoice(voices, lang);
+    if (!voice) return { ok: false, reason: "no-voice" };
+    const said = typeof text === "function" ? text(voiceLangOf(voice)) : text;
+    const chunks = splitForSpeech(said);
+    if (!chunks.length) return { ok: false, reason: "empty" };
+    let started!: () => void;
+    const startedP = new Promise<void>((r) => { started = r; });
+    const run = async () => {
+      if (myGen !== gen || cancelledIds.has(id)) { started(); return; }
+      current = { id, gen: myGen };
+      if (cutOff) await wait(80); // Chrome can swallow a speak() that comes right after cancel()
+      for (let i = 0; i < chunks.length; i++) {
+        const p = sayChunk(s, chunks[i], voice, myGen, id);
+        if (i === 0) started();
+        await p;
+      }
+      started();
+      if (current?.id === id) current = null;
+      idGen.delete(id);
+      cancelledIds.delete(id);
+    };
+    chain = chain.then(run, run);
+    await startedP;
     return { ok: true, voice: voice.name };
   } catch {
     return { ok: false, reason: "error" };
   }
 }
 
+/** Stop one speech by id (from onId), and only if nothing newer replaced it. */
+export function cancelSpeech(id: number | null | undefined): void {
+  if (!id) return;
+  const g = idGen.get(id);
+  if (g === undefined || g !== gen) return;
+  cancelledIds.add(id);
+  if (current?.id === id) {
+    gen++;
+    try { synth()?.cancel(); } catch { /* ignore */ }
+    chain = Promise.resolve();
+  }
+}
+
 export function stopSpeaking(): void {
+  gen++;
+  chain = Promise.resolve();
   try { synth()?.cancel(); } catch { /* ignore */ }
 }
