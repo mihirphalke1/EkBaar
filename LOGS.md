@@ -384,3 +384,20 @@ Checked: 5 pages, 1.4 MB, R1 to R14 extract, one "Wispr Flow API" mention, banne
 For Sunita: nothing needed.
 Next: none.
 - 2026-11-28 09:39 IST · commit · docs: redesigned pitch deck
+
+## 2026-11-28 09:39 IST · pm · reviewed redesigned deck
+**Did:** Reviewed all 5 redesigned slides as images after Mihir said the first deck was too plain.
+**How it works:** The deck now has a clear visual system: big headlines, real app screens in phone frames, a picture of the five registers becoming one voice note, a step-by-step pipeline, a styled dependency table and a launch timeline. All words are still real text in the PDF for the judges' reader.
+**Files:** none (review only)
+**Checked:** pdfinfo -> 5 pages; pdftotext -> one "Wispr Flow API" mention, no Claude/Anthropic/treatment; deck-writer reported final-check ALL CHECKS PASSED
+**For Sunita:** Judges see her real screens, not a template.
+**Next:** Mihir reviews the deck (C3).
+
+## 2026-11-28 10:15 IST · pm · Phase 7 DONE, Phase 8 plan
+**Did:** Mihir approved the redesigned deck and README (C3). Closed Phase 7 and started Phase 8 Release with a final QA pass.
+**How it works:** Before release, an independent tester re-runs every check on the exact build we ship: one-command Docker start with no keys, the full demo, the voice read-back, the deck PDF and the submission checks.
+**Files:** docs/STATE.md
+**Checked:** C3 confirmed by Mihir ("Looks good, continue")
+**For Sunita:** No direct user impact; makes sure what judges open is what we tested.
+**Next:** qa-verifier final pass.
+- 2026-11-28 10:15 IST · commit · docs: close phase 7, plan release
