@@ -35,7 +35,7 @@ await tid("chip-hb").click();
 await page.waitForTimeout(400);
 await noOverlay();
 await page.screenshot({ path: out("confirm.png") });
-await page.screenshot({ path: out("confirm-card.png"), clip: { x: 0, y: 152, width: 390, height: 425 } });
+await page.screenshot({ path: out("confirm-card.png"), clip: { x: 0, y: 152, width: 390, height: 435 } });
 
 await tid("confirm-yes").click();
 await tid("card-name").filter({ hasText: "Meena Bhoir" }).waitFor();
@@ -59,8 +59,11 @@ await noOverlay();
 await page.screenshot({ path: out("paisa2.png") });
 await page.addStyleTag({ content: "nav{visibility:hidden!important}" });
 await page.evaluate(() => window.scrollTo(0, 0));
-{ const bb = await tid("unclaimed-card").first().boundingBox();
-  await page.screenshot({ path: out("unclaimed.png"), clip: { x: bb.x, y: bb.y, width: bb.width, height: bb.height - 72 } }); }
+{ await page.setViewportSize({ width: 390, height: 1100 }); await page.waitForTimeout(400);
+  await tid("unclaimed-no").first().evaluate((e) => { e.style.visibility = "hidden"; });
+  const bb = await tid("unclaimed-card").first().boundingBox();
+  await page.screenshot({ path: out("unclaimed.png"), clip: { x: bb.x, y: bb.y, width: bb.width, height: 252 } });
+  await page.setViewportSize({ width: 390, height: 844 }); }
 await page.addStyleTag({ content: "nav{visibility:visible!important}" });
 await tid("money-meter").first().screenshot({ path: out("meter.png") }).catch(() => {});
 
