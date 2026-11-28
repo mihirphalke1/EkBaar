@@ -401,3 +401,28 @@ Next: none.
 **For Sunita:** No direct user impact; makes sure what judges open is what we tested.
 **Next:** qa-verifier final pass.
 - 2026-11-28 10:15 IST · commit · docs: close phase 7, plan release
+
+## 2026-11-28 10:19 IST · qa-verifier · Release check 2026-11-28
+Did: verify.sh VERIFY_OK, final-check ALL CHECKS PASSED, golden path at 390x844, read-back voice stubs, README/deck/git checks.
+How it works: scratch Playwright scripts against docker on :3000; stubbed speechSynthesis with hi-IN and en-US voices.
+Files: docs/QA_REPORT.md, docs/STATE.md, docs/screenshots/qa/release-*.png
+Checked: no P0/P1; P2-C spoken Hb<7 includes values, P2-D deck price unsourced.
+For Sunita: read-back is Hindi voice only, kind note when no voice.
+Next: PM decides on P2-C/D, then submit.
+
+## 2026-11-28 10:20 IST · pm · release QA triage
+**Did:** Read the release QA (VERIFY_OK, ALL CHECKS PASSED, 0 P0, 0 P1). Sent the unsourced Wispr Flow price on deck slide 4 back to deck-writer. Kept the Hb < 7 spoken read-back as designed and recorded why.
+**How it works:** For a very low Hb, the app reads the number back so the ASHA can confirm she said it right, then says only the fixed referral line; it never explains or advises.
+**Files:** docs/STATE.md, docs/QA_REPORT.md
+**Checked:** qa-verifier release check -> VERIFY_OK, final-check ALL CHECKS PASSED, golden path and labels match DEMO_SCRIPT
+**For Sunita:** She can still catch a wrongly heard number before it is saved.
+**Next:** deck price fix, then release commit.
+
+## 2026-11-28 10:20 IST · deck-writer · Removed unsourced Wispr price
+Did: Slide 4 Wispr cost cell now "Free tier with a weekly word limit; paid Pro plan".
+How it works: text-only change in deck/index.html and docs/DECK_SPEC.md; PDF re-exported, 5 pages, no dollar sign.
+Files: deck/index.html, docs/DECK_SPEC.md, deck/EkBaar_Deck.pdf, deck/preview/slide-4.png
+Checked: slide 4 layout fine; grep for $ in PDF text returns 0.
+For Sunita: deck cites only sourced numbers.
+Next: none.
+- 2026-11-28 10:21 IST · commit · docs: deck cites only sourced numbers

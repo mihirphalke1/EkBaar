@@ -88,3 +88,27 @@ Non-negotiable scan: forbidden words (anaemia, diagnosis, treatment, Aadhaar, Cl
   - P2-A axe "region" moderate on /anm and /print/claim, empty table header on /print/claim (ui-anm-reports; components/anm, app/print/claim).
   - P2-B /print/* shows English labels in Marathi mode (bilingual by design; confirm intent) and "AI key set nahi hai" appears in the Aaj offline-parser notice; consider wording "online helper" (ui-asha, lib/i18n).
 - No new regressions found.
+
+## Release check 2026-11-28
+Server: fresh `docker compose down`, then verify.sh (rebuilds and starts compose on :3000, no .env). Hand scripts (Playwright, scratch, not in repo) in a clean context at 390x844, real clock (no demoToday). Screenshots: docs/screenshots/qa/release-*.png.
+
+| Check | Status | Evidence |
+|---|---|---|
+| verify.sh | PASS | VERIFY_OK, 32 e2e passed in 19.8 s, no slow startup |
+| final-check.sh | PASS | ALL CHECKS PASSED. Ready to submit. |
+| Golden path per DEMO_SCRIPT | PASS | Reset (1,000), sentence, 2 cards (Rekha Pawar, Meena Bhoir), 1,300 after saves, ANC 4 row filled, HBNC "6 mein se 2 hue", Ravi Haan ho gaya, proof on Rekha, 2,300 / 850 / 1,450, ANM quote contains "Hb 9.8", approve 1,150, /print/claim disclaimer and grand 2,300. No console errors. |
+| Exact on-screen labels | PASS (1 note) | All found: Samjho, Haan sahi hai, Nahi badlo, Phir se sunein, nav, unclaimed card text, Haan ho gaya, Abhi nahi, ANM ko bhejein, Demo data wapas karein, Haan naya karein, Aazmaiye, Claim print karein. "Mera is mahine ka kitna bana?" is a typed or spoken question, not a label (works: answers "Is mahine ka total..."). |
+| Read-back hi + en voices | PASS | Spoken text Devanagari ("रेखा पवार, चौथा एएनसी। बीपी एक सौ दस बाय सत्तर, एचबी नौ दशमलव आठ। सही है?"), voice hi-IN. Replay works. |
+| Read-back only en-US | PASS | Nothing spoken; toast "Is phone mein Hindi awaaz nahi hai..." shown. |
+| Hb 6.5 read-back | PASS (note) | Banner shows only the fixed referral text. Spoken line is the card read-back (name, ANC, BP, "एचबी छह दशमलव पाँच") plus REFERRAL_SPOKEN. No advice words. See P2-C. |
+| README links and claims | PASS | All relative links and images exist; run command `docker compose up`; no Wispr Flow API / WISPR_API_KEY / transcribe / Claude mentions; numbers (10.40 lakh, 70,267, Rs 250/100/300, Rs 150-200, Rs 3,500, ranges) match PRODUCT_BRIEF and REFERENCES. |
+| Deck PDF | PASS (note) | 5 pages, 1,086 words extractable, R1 to R14 present, exactly one "Wispr Flow API" line (slide 4). Numbers match REFERENCES. "$12 to $15 a month" comes from DECK_SPEC, not REFERENCES (P2-D). |
+| git authorship | PASS | 29 commits, one author Mihir Phalke, no trailers. |
+
+### New findings
+- P0: none. P1: none.
+- P2-C (spoken Hb < 7): the read-back voice reads the entered Hb number and BP before the referral line, not the referral line alone. The screen shows only the fixed text. Strictest reading of non-negotiable 5 is "only fixed referral text"; confirm intent. Repro: type "Aaj Rekha Pawar ka chautha ANC hua, BP 110 by 70, Hb 6.5" with a hi-IN voice. File: lib/speech-text.ts (line ~202).
+- P2-D (deck): slide 4 Wispr Flow price "$12 to $15 a month, lower India pricing" has no R-number source. Remove or source. File: deck/index.html, then npm run deck.
+- P2-E: verify.sh's e2e run rewrites tracked docs/screenshots/hbnc.png (working tree shows it modified). Not a bug, but do not commit unless wanted.
+- Carried: P2-A (axe region on /anm, /print/claim), P2-B (/print/* bilingual in Marathi).
+- DEMO_SCRIPT mismatches: none blocking. Step "tap Rekha's line to show Hb 9.8": the quote shown is the whole sentence containing Hb 9.8 (acceptable). Note that the demo needs the "Reset" first; without it, the first-run coach card shows ("coach-ok").

@@ -47,7 +47,7 @@ Small text: "Built with Next.js, Dexie (on-device storage), Wispr Flow app, Goog
 Headline pill: "**Every outside service has a fallback.** If all of them fail, EkBaar still works offline by typing."
 Table (real HTML table):
 | Dependency | Used for | Cost today | Risk | If it fails or gets costly |
-| Wispr Flow app | Dictation into the Bolo and remark boxes | Free tier with weekly word limit; Pro about $12 to $15 a month, lower India pricing | Needs internet; Marathi support not confirmed | In-app mic or typing; same parser |
+| Wispr Flow app | Dictation into the Bolo and remark boxes | Free tier with a weekly word limit; paid Pro plan | Needs internet; Marathi support not confirmed | In-app mic or typing; same parser |
 | Google Gemini | Understanding free-form speech | Free tier with daily limits; paid Flash-Lite is low cost | Quotas, model renames, free-tier data use | Offline rule parser runs automatically; model name is a setting |
 | Browser speech (Web Speech API) | In-app mic and read-back voice | Free | Needs HTTPS; voices and on-device packs vary by phone (R12) | Wispr Flow or typing; read-back text always on screen |
 | Hosting (Vercel / Render free) | Live demo link | Free | Render sleeps after 15 minutes idle (R13) | Data lives on the phone; run locally with Docker |
