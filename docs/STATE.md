@@ -122,3 +122,8 @@ Acceptance: pdftotext shows all deck text and references; README links resolve. 
 
 ### 2026-11-28 ui-anm-reports, Phase 6 fixes
 Fixed items listed under Open bugs. Tests: tsc, eslint (scoped), vitest 350 green. Playwright against the container: a11y(/anm,/about,/print/claim) and all anm.spec pass; on this slow machine the full run timed out on unrelated ASHA tests (demo-dates, aaj, paisa, /claim axe), environmental, rerun on a faster machine. verify.sh reached step 6 (docker build OK).
+
+## Handoff 2026-11-28 (docs-readme): README and deploy guide
+- README.md written to README_SPEC (numbers only from REFERENCES, each linked). docs/DEPLOY.md matched to Dockerfile/compose/next.config. .env.example: GEMINI_API_KEY and GEMINI_MODEL only, optional.
+- Links and images checked. final-check: all pass except the three deck lines (deck-writer next).
+- README has `<repo-url>` placeholder in the clone command: Mihir to fill in. Team line lists only Mihir.

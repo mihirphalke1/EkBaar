@@ -322,3 +322,12 @@ Next: owners look at Escape re-test and axe region; Phase 7 README and deck.
 **For Sunita:** A calmer, readable app that behaves the same every day.
 **Next:** docs-readme writes the README, then deck-writer builds the deck.
 - 2026-11-28 09:12 IST · commit · docs: close phase 6, plan phase 7
+
+## 2026-11-28 09:13 IST · docs-readme · README and deploy guide
+Did: wrote README.md, refined docs/DEPLOY.md, trimmed .env.example comments.
+How it works: README follows README_SPEC; Wispr Flow described as app-only dictation; Gemini optional and untested live.
+Files: README.md, docs/DEPLOY.md, .env.example, docs/STATE.md
+Checked: all relative links and images exist; banned-word grep empty; final-check passes except deck lines.
+For Sunita: nothing changes in the app.
+Next: deck-writer; Mihir fills the repo URL.
+- 2026-11-28 09:13 IST · commit · docs: README and deploy guide
