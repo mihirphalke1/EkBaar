@@ -125,7 +125,7 @@ export function isSpeakSupported(): boolean {
 }
 
 export type VoiceLang = SpeechLang | "en";
-export type SpeakResult = { ok: true; voice: string } | { ok: false; reason: "unsupported" | "empty" | "no-voice" | "cancelled" | "error" };
+export type SpeakResult = { ok: true; voice: string; fallback?: boolean } | { ok: false; reason: "unsupported" | "empty" | "no-voice" | "cancelled" | "error" };
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
 
@@ -209,7 +209,7 @@ export function splitForSpeech(text: string): string[] {
   return out;
 }
 
-/** Text, or a builder that gets the language of the chosen voice so the words always match the voice. */
+/** Text, or a builder that gets the language to speak in (her chosen language). */
 export type SpeakText = string | ((voiceLang: VoiceLang) => string);
 export interface SpeakOptions {
   /** Wait for what is playing now instead of cutting it off (used for the next confirm card). */
@@ -279,7 +279,12 @@ export async function speak(text: SpeakText, lang: VoiceLang, opts: SpeakOptions
     if (myGen !== gen || cancelledIds.has(id)) return { ok: false, reason: "cancelled" };
     const voice = pickVoice(voices, lang);
     if (!voice) return { ok: false, reason: "no-voice" };
-    const said = typeof text === "function" ? text(voiceLangOf(voice)) : text;
+    // Words always follow her chosen language. A Marathi screen with only a Hindi voice still hears
+    // Marathi words (both are Devanagari, so the Hindi voice reads them well enough); the caller shows
+    // a one-time note to download a Marathi voice.
+    const vl = voiceLangOf(voice);
+    const fallback = lang === "mr" && vl !== "mr";
+    const said = typeof text === "function" ? text(lang) : text;
     const chunks = splitForSpeech(said);
     if (!chunks.length) return { ok: false, reason: "empty" };
     let started!: () => void;
@@ -300,7 +305,7 @@ export async function speak(text: SpeakText, lang: VoiceLang, opts: SpeakOptions
     };
     chain = chain.then(run, run);
     await startedP;
-    return { ok: true, voice: voice.name };
+    return { ok: true, voice: voice.name, fallback };
   } catch {
     return { ok: false, reason: "error" };
   }

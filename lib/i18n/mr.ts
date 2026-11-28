@@ -39,6 +39,7 @@ export const mr: Record<Key, string> = {
   "mic.stop": "थांबा",
   "mic.listening": "ऐकत आहे...",
   "voice.none": "या फोनमध्ये मराठी/हिंदी आवाज नाही. Settings > Google Text-to-speech मध्ये मराठी/हिंदी आवाज डाउनलोड करा.",
+  "voice.noMarathi": "या फोनमध्ये मराठी आवाज नाही, म्हणून हिंदी आवाज वाचत आहे. Settings > Google Text-to-speech मध्ये मराठी आवाज डाउनलोड करा.",
   "mic.denied": "या फोनवर माइक चालत नाही. Wispr Flow बबलने बोला किंवा कीबोर्डने लिहा.",
   "via.mic": "फोन माइक",
   "via.typed": "Wispr Flow / टाइप",

@@ -129,10 +129,18 @@ describe("speak() one voice at a time", () => {
     cancelSpeech(first);
     expect(f.synth.cancel).not.toHaveBeenCalled();
   });
-  it("Marathi request with only a Hindi voice builds Hindi words", async () => {
+  it("Marathi with only a Hindi voice still speaks Marathi words and flags the fallback", async () => {
     const f = fakeSynth([hi]);
-    await speak((vl) => (vl === "mr" ? "सेव्ह झाले." : "सेव हो गया।"), "mr");
-    expect(f.spoken[0].text).toBe("सेव हो गया।");
+    const r = await speak((l) => (l === "mr" ? "सेव्ह झाले." : "सेव हो गया।"), "mr");
+    expect(f.spoken[0].text).toBe("सेव्ह झाले.");
+    expect(r).toMatchObject({ ok: true, fallback: true });
+  });
+  it("Marathi with a Marathi voice uses it, no fallback", async () => {
+    const mr = { lang: "mr-IN", name: "Google मराठी" };
+    const f = fakeSynth([hi, mr]);
+    const r = await speak((l) => (l === "mr" ? "सेव्ह झाले." : "सेव हो गया।"), "mr");
+    expect(f.spoken[0].voice).toBe(mr);
+    expect(r).toMatchObject({ ok: true, fallback: false });
   });
 });
 
