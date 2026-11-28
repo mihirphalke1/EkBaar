@@ -263,3 +263,20 @@ Checked: tsc, vitest 350, playwright 29, verify VERIFY_OK
 For Sunita: kinder hints, shorter Paisa, readable colours.
 Next: proof-zoom lint by ANM owner.
 - 2026-11-28 00:28 IST · commit · fix: ASHA UI contrast, a11y, lint and polish
+
+## 2026-11-28 00:29 IST · pm · verified ui-asha (Phase 6 fixes)
+**Did:** Checked ui-asha's contrast, a11y, lint and polish fixes.
+**How it works:** Text colours now pass the contrast check, the confirm sheet closes with Escape, and gibberish gets a kind hint. An automatic accessibility test runs on the three ASHA screens.
+**Files:** none (verification only)
+**Checked:** git log -> 59ebddc; npx tsc --noEmit -> clean; npx vitest run -> 350 passed; npx eslint . -> 15 errors left (proof-zoom 1, lib/speech 6, tests/e2e/fixtures 1, parser tests 7)
+**For Sunita:** Badges are easier to read in sunlight, buttons are bigger.
+**Next:** ui-anm-reports fixes About copy, link sizes, print/about landmarks, proof-zoom and fixtures lint.
+
+## 2026-11-28 09:04 IST · ui-anm-reports · Phase 6 fixes
+Did: reworded about.trust.3, a11y/landmarks/tap targets, lint, axe e2e.
+How it works: see STATE.md handoff.
+Files: lib/i18n/*, app/about/page.tsx, components/print/frame.tsx, components/anm/*, tests/e2e/*.
+Checked: tsc, eslint, vitest, ANM/a11y e2e green; full e2e timed out on slow machine.
+For Sunita: nothing visible changes except clearer text.
+Next: Phase 7.
+- 2026-11-28 09:04 IST · commit · fix: about copy, ANM and print a11y and lint

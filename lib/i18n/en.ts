@@ -288,7 +288,7 @@ export const en: Record<Key, string> = {
   "about.trust.h": "Rules we keep",
   "about.trust.1": "AI never decides money or eligibility. Amounts come only from the NHM list rules.",
   "about.trust.2": "Every filled value shows the words it came from. A value with no matching words is dropped.",
-  "about.trust.3": "All data stays on this phone. The demo has no real names, Aadhaar, bank or phone numbers.",
+  "about.trust.3": "All data stays on this phone. The demo has no real names, ID, bank or phone numbers.",
   "about.trust.4": "This is a prototype. It is not an official government format.",
   "about.refs.h": "References",
   "about.refs.1": "Furtado, Mehndiratta et al., Health Policy and Planning 2025, 40(4):483-495 (study in Maharashtra and Assam)",

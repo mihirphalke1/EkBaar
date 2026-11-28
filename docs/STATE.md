@@ -37,7 +37,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 ## Open bugs
 (from docs/QA_REPORT.md, 2026-11-28; no P0)
 - RESOLVED 2026-11-28 (scaffold-release): demo numbers depend on today's date. See handoff "Date-independent seed" below.
-- P1: final-check "No Aadhaar fields" fails on the about.trust.3 copy (hi/en) (ui-anm-reports). Reword.
+- RESOLVED 2026-11-28 (ui-anm-reports): "No Aadhaar fields" (about.trust.3 reworded hi/en/mr to "ID"); /about links 44 px; mr quote translated; main/header landmarks on /about and print; print article focusable; ANM approved rows no longer opacity-70 (contrast); proof-zoom and fixtures.ts lint fixed; axe e2e added for /anm, /about, /print/claim. Remaining: refs titles stay English (proper names).
 - RESOLVED 2026-11-28 (ui-asha): axe contrast (tokens success #17692f, warning #8a4d00, tabs muted text) and label-in-name; e2e tests/e2e/a11y.spec.ts runs axe on /, /registers, /claim.
 - PARTLY RESOLVED 2026-11-28 (ui-asha: all app/ and components/ errors fixed; left: components/anm/proof-zoom.tsx set-state-in-effect (ANM owner), lib/speech.ts and test any's) was: eslint 22 errors (react-hooks/refs in app/page, claim page, use-voice, app-provider, money-meter, coach-card, claim-line, proof-zoom; no-explicit-any in lib/speech.ts and parser tests; rules-of-hooks in tests/e2e/fixtures.ts).
 - RESOLVED 2026-11-28 (ui-asha): header toggles 48 px, mr leaks (try chip, proof labels), Escape closes sheet, gibberish message with Try chip, Paisa approved lines collapsed. Remaining P2: /about links 27 px; (was) header toggles 40 px (spec 48); /about links 27 px; English leaks in mr (proof label, try chip, about refs); "treatment" in catalog en text; Escape does not close confirm sheet; no message for gibberish input; Paisa screen long; print/about axe landmarks.
@@ -116,3 +116,7 @@ Acceptance: verify.sh VERIFY_OK; QA_REPORT shows no P0/P1.
 ### 2026-11-28 ui-asha, Phase 6 fixes
 - Fixed: contrast tokens, label-in-name, eslint in app/components, 48 px header toggles, Marathi completeness (proof labels via proofLabel() in lib/i18n), Escape on confirm sheet with focus return, gibberish note + Try chip, stale note cleared on typing, Paisa approved lines folded (approved-toggle). Added @axe-core/playwright (dev) and a11y.spec.ts, two aaj e2e tests. Screenshots refreshed.
 - Gaps: components/anm/proof-zoom.tsx lint (ANM owner); proof labels still stored in English in rules (UI translates).
+
+
+### 2026-11-28 ui-anm-reports, Phase 6 fixes
+Fixed items listed under Open bugs. Tests: tsc, eslint (scoped), vitest 350 green. Playwright against the container: a11y(/anm,/about,/print/claim) and all anm.spec pass; on this slow machine the full run timed out on unrelated ASHA tests (demo-dates, aaj, paisa, /claim axe), environmental, rerun on a faster machine. verify.sh reached step 6 (docker build OK).

@@ -39,7 +39,7 @@ export function PrintFrame({ title, landscape, children }: { title: PrintTitle; 
           {t("print.button")}
         </button>
       </div>
-      <article className="paper pp mx-auto overflow-x-auto bg-white p-5 shadow-md" style={{ width: landscape ? "297mm" : "210mm", maxWidth: "100%" }}>
+      <main><article tabIndex={0} aria-label={title.en} className="paper pp mx-auto overflow-x-auto bg-white p-5 shadow-md" style={{ width: landscape ? "297mm" : "210mm", maxWidth: "100%" }}>
         <header className="mb-3 flex items-start justify-between gap-4">
           <div>
             <h1 lang="mr" data-testid="print-title-mr" className="text-[17pt] font-bold leading-tight">{title.mr}</h1>
@@ -52,7 +52,7 @@ export function PrintFrame({ title, landscape, children }: { title: PrintTitle; 
         </p>
         {children}
         <footer className="mt-4 text-[9pt] text-[#5a6272]">{DISCLAIMER} Synthetic demo data.</footer>
-      </article>
+      </article></main>
     </div>
   );
 }

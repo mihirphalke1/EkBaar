@@ -89,7 +89,7 @@ export default function AnmDashboard() {
               </div>
             </div>
             {PEERS.map((p) => (
-              <div key={p.name} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3 opacity-70">
+              <div key={p.name} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
                 <Avatar name={p.name} size={40} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{p.name}</p>

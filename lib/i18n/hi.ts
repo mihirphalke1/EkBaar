@@ -286,7 +286,7 @@ export const hi = {
   "about.trust.h": "Bharosa ke niyam",
   "about.trust.1": "AI paisa ya patrata tay nahi karta. Rashi sirf NHM ki list ke niyam se aati hai.",
   "about.trust.2": "Har bhari hui baat ke saath bole gaye shabd dikhte hain. Bina shabd ki baat hata di jati hai.",
-  "about.trust.3": "Sab data is phone mein rehta hai. Demo mein koi asli naam, Aadhaar, bank ya phone number nahi hai.",
+  "about.trust.3": "Sab data is phone mein rehta hai. Demo mein koi asli naam, ID, bank ya phone number nahi hai.",
   "about.trust.4": "Yeh prototype hai. Yeh sarkari format nahi hai.",
   "about.refs.h": "Sandarbh",
   "about.refs.1": "Furtado, Mehndiratta et al., Health Policy and Planning 2025, 40(4):483-495 (Maharashtra aur Assam ka adhyayan)",

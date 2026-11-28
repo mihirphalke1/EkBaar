@@ -26,10 +26,11 @@ export default function AboutPage() {
       {/* The one subtle background effect: a soft spotlight, pure CSS, no animation library. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[420px]" style={{ background: "radial-gradient(60% 100% at 50% 0%, var(--eb-primary-50) 0%, transparent 70%)" }} />
       <div className="relative mx-auto max-w-[720px] px-4 pb-16 pt-4">
-        <div className="flex items-center justify-between gap-2">
+        <header className="flex items-center justify-between gap-2">
           <Link href="/" className="flex min-h-12 items-center text-2xl font-bold text-primary">EkBaar <span lang="hi" className="ml-2 text-sm font-medium text-muted-foreground">एकबार</span></Link>
           <LangToggle />
-        </div>
+        </header>
+        <main>
 
         <h1 className="mt-8 text-3xl font-bold leading-tight">{t("about.title")}</h1>
         <p className="mt-3 text-xl">{t("about.lead")}</p>
@@ -77,13 +78,14 @@ export default function AboutPage() {
           <h2 id="ab-refs" className="text-xl font-bold">{t("about.refs.h")}</h2>
           <ul className="mt-2 space-y-2 text-base">
             {REFS.map((r) => (
-              <li key={r.key}><a href={r.href} target="_blank" rel="noreferrer" className="text-primary underline">{t(r.key)}</a></li>
+              <li key={r.key}><a href={r.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center py-2 text-primary underline">{t(r.key)}</a></li>
             ))}
           </ul>
         </section>
 
         <Link href="/" className="mt-10 flex min-h-14 items-center justify-center rounded-2xl text-lg font-semibold text-white" style={{ background: "var(--eb-primary)" }}>{t("about.open")}</Link>
-        <p className="mt-4 text-center text-sm text-muted-foreground">{t("footer")}</p>
+        </main>
+        <footer className="mt-4 text-center text-sm text-muted-foreground">{t("footer")}</footer>
       </div>
     </div>
   );

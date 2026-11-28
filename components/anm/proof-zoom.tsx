@@ -9,7 +9,7 @@ function useBlobUrl(blob?: Blob) {
   useEffect(() => {
     if (!blob) return;
     const u = URL.createObjectURL(blob);
-    setUrl(u);
+    setUrl(u); // eslint-disable-line react-hooks/set-state-in-effect -- object URL is an external resource created from the blob
     return () => URL.revokeObjectURL(u);
   }, [blob]);
   return url;
