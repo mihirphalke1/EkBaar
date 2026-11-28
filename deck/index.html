@@ -88,6 +88,10 @@ h1.t{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:62px;letter-sp
 .link{flex:1;height:84px;display:flex;align-items:center;color:var(--saf);min-width:0}
 .link svg{width:100%;height:20px}
 .s3 .lcol{position:absolute;left:64px;top:470px;width:830px}
+.pipe.n8 .node{width:150px}.pipe.n8 .node .c{width:64px;height:64px;border-radius:20px;font-size:32px;margin-bottom:8px}
+.pipe.n8 .link{height:64px;min-width:18px}.pipe.n8 .node b{font-size:18px}.pipe.n8 .node small{font-size:13.5px}
+.num{position:absolute;top:-8px;right:30px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--saf);border:2px solid var(--saf);font:800 13px/20px Mukta,sans-serif;text-align:center;font-style:normal}
+.e2e{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.35;margin-bottom:16px}
 .s3 h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--saf);font-weight:800;margin-bottom:8px}
 .inputs{display:flex;gap:10px;margin-bottom:18px}
 .inp{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-size:16px;font-weight:700;line-height:1.2;display:flex;gap:9px;align-items:flex-start}
@@ -224,26 +228,26 @@ td.dep small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
 <section class="slide s3">
  <div class="top"><div class="brand"><svg class="ic" style="font-size:30px;color:var(--saf);stroke-width:2.4"><use href="#wave"/></svg>EkBaar <span class="hi">एकबार</span></div><div class="tag">03 · How it works and why it is safe</div></div>
  <div class="head"><div class="kick">How it works</div><h1 class="t" style="margin-top:8px">Speech in, checked record out.</h1><p class="sub">The AI only listens. <b>Plain code decides money and safety.</b></p></div>
- <div class="pipe">
-  <div class="node"><div class="c"><svg class="ic"><use href="#mic"/></svg></div><b>Voice in</b><small>She speaks the visit in Hindi, Marathi or Hinglish</small></div>
+ <div class="pipe n8">
+  <div class="node"><div class="c"><svg class="ic"><use href="#mic"/></svg><i class="num">1</i></div><b>Speak</b><small>Wispr Flow bubble, in-app phone mic, or typing</small></div>
   <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
-  <div class="node"><div class="c"><svg class="ic"><use href="#search"/></svg></div><b>Understand</b><small>Splits visits, matches names. Gemini if key, offline rule parser always</small></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#search"/></svg><i class="num">2</i></div><b>Bolo box parses</b><small>Reads it after a short pause. Gemini if key, offline rules always</small></div>
   <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
-  <div class="node saf"><div class="c"><svg class="ic"><use href="#vol"/></svg></div><b>Read back</b><small>Speaks the visit back in Hindi or Marathi; she says "haan"</small></div>
+  <div class="node saf"><div class="c"><svg class="ic"><use href="#vol"/></svg><i class="num">3</i></div><b>Read-back</b><small>Hindi or Marathi voice, one sentence at a time</small></div>
   <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
-  <div class="node"><div class="c"><svg class="ic"><use href="#book"/></svg></div><b>Registers</b><small>ANC, HBNC, HBYC, immunisation, TB update</small></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#check"/></svg><i class="num">4</i></div><b>She confirms</b><small>Says or taps "haan". "Nahi, Hb 8.9" fixes one field</small></div>
   <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
-  <div class="node"><div class="c"><svg class="ic"><use href="#rupee"/></svg></div><b>Claim</b><small>NHM rulebook rate; missing proof and unclaimed money flagged</small></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#book"/></svg><i class="num">5</i></div><b>Registers update</b><small>ANC, HBNC, HBYC, immunisation, TB</small></div>
   <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
-  <div class="node wh"><div class="c"><svg class="ic"><use href="#usercheck"/></svg></div><b>ANM verifies</b><small>Approves, then print formats</small></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#rupee"/></svg><i class="num">6</i></div><b>Claim line</b><small>At the NHM rate; missing proof flagged</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#usercheck"/></svg><i class="num">7</i></div><b>ANM verifies</b><small>Sees the source words and proof</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node wh"><div class="c"><svg class="ic"><use href="#print"/></svg><i class="num">8</i></div><b>Print</b><small>Existing paper formats</small></div>
  </div>
  <div class="lcol">
-  <h3>Three ways to say it</h3>
-  <div class="inputs">
-   <div class="inp"><svg class="ic"><use href="#cloud"/></svg><div>Wispr Flow app<small>Bubble types into the Bolo box</small></div></div>
-   <div class="inp"><svg class="ic"><use href="#mic"/></svg><div>In-app mic<small>Phone speech recognition</small></div></div>
-   <div class="inp"><svg class="ic"><use href="#kbd"/></svg><div>Keyboard<small>Same parser, no internet</small></div></div>
-  </div>
+  <h3>Works end to end</h3>
+  <p class="e2e">The whole chain, from voice or typing to the printed claim, is covered by <b>automated end-to-end tests</b> (voice, typing and offline). It runs with <b>docker compose up</b>, no keys. It installs as a <b>phone app (PWA)</b> and works offline.</p>
   <h3>Trust rules</h3>
   <div class="badges">
    <span class="bd"><svg class="ic"><use href="#quote"/></svg>Source quote for every value</span>
@@ -253,7 +257,7 @@ td.dep small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
    <span class="bd"><svg class="ic"><use href="#lock"/></svg>No Aadhaar, synthetic data, data stays on the device</span>
    <span class="bd"><svg class="ic"><use href="#landmark"/></svg>Designed for DPDP Rules 2025 duties from 2027 (R14)</span>
   </div>
-  <p class="built"><b>Built with</b> Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Runs with <b>docker compose up</b>, no keys needed.</p>
+  <p class="built"><b>Built with</b> Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Local-first, no keys needed.</p>
  </div>
  <div class="phone" style="left:1000px;top:476px;width:268px;height:560px;transform:rotate(-4deg);z-index:1"><div class="scr"><img src="img/confirm.png" alt="Confirmation card"></div></div>
  <div class="phone" style="left:1182px;top:452px;width:268px;height:560px;z-index:2"><div class="scr"><img src="img/paisa2.png" alt="Paisa screen with earned but unclaimed money"></div></div>

@@ -38,10 +38,11 @@ Panels:
 
 ## Slide 3: HOW IT WORKS AND WHY IT IS SAFE
 Headline pill: "**Speech in, checked record out.** The AI only listens; plain code decides money and safety."
-Left: flow diagram drawn with HTML boxes and arrows (text in boxes): Wispr Flow app bubble / in-app mic (phone speech recognition) / keyboard -> Bolo box -> Understand (Gemini if key, offline rule parser always) -> Read-back and "haan" -> Registers (ANC, HBNC, HBYC, immunisation, TB) -> Claim (NHM rulebook) -> ANM verifies -> Print formats.
-Right: phone screenshot of the confirm card (image) plus caption text.
+Left: ONE numbered chain of 8 steps drawn with HTML boxes and arrows (real text): 1 Speak (Wispr Flow bubble, in-app phone mic, or typing) -> 2 Bolo box parses after a short pause (Gemini if key, offline rules always) -> 3 Read-back in Hindi or Marathi voice, one sentence at a time -> 4 She says or taps "haan" ("nahi, Hb 8.9" fixes one field) -> 5 Registers update (ANC, HBNC, HBYC, immunisation, TB) -> 6 Claim line at the NHM rate -> 7 ANM verifies with the source words and proof -> 8 Print.
+Under the chain, a "Works end to end" box: the whole chain is covered by automated end-to-end tests (voice, typing and offline), runs with `docker compose up` and no keys, installs as a phone app (PWA) and works offline.
+Right: three overlapping phone screenshots (confirm card, Paisa unclaimed card, ANM verify), retaken with `node scripts/capture-deck-shots.mjs` (390x844 at 2x, `?demoToday=2026-11-27`, fresh data, no install card or toast in frame).
 Bottom panel "Trust rules": source quote for every value · nothing saved without confirmation · range checks (Hb 3 to 20, BP 60 to 250) · very low Hb shows only a fixed referral line, no medical advice · no Aadhaar, synthetic data, data stays on the device · designed for DPDP Rules 2025 duties that start in 2027 (R14).
-Small text: "Built with Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Runs with `docker compose up`, no keys needed."
+Small text: "Built with Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Local-first, no keys needed."
 
 ## Slide 4: WHAT WE DEPEND ON
 Headline pill: "**Every outside service has a fallback.** If all of them fail, EkBaar still works offline by typing."
