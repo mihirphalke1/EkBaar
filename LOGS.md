@@ -426,3 +426,12 @@ Checked: slide 4 layout fine; grep for $ in PDF text returns 0.
 For Sunita: deck cites only sourced numbers.
 Next: none.
 - 2026-11-28 10:21 IST · commit · docs: deck cites only sourced numbers
+
+## 2026-11-28 10:21 IST · pm · Phase 8 DONE: release ready
+**Did:** Closed Phase 8. The build, docs and deck pass every automated submission check.
+**How it works:** One command (docker compose up) starts EkBaar on port 3000 with no keys. An ASHA says a visit once in Hindi, Marathi or Hinglish (through the Wispr Flow app or the phone mic), hears it read back in her language, confirms, and the registers, her claim and the ANM's dashboard all update. Money comes only from the NHM rule list.
+**Files:** docs/STATE.md
+**Checked:** bash scripts/final-check.sh -> ALL CHECKS PASSED; deck PDF 5 pages, no unsourced figures; qa-verifier release check -> 0 P0, 0 P1
+**For Sunita:** EkBaar is ready to show: say it once, and the paperwork and the money follow.
+**Next:** Mihir pushes, makes the repo public, records the video and submits.
+- 2026-11-28 10:21 IST · commit · release: EkBaar round 2 submission

@@ -10,14 +10,10 @@
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | DONE | 2026-11-28 | Paisa (unclaimed, proof camera, send to ANM, voice summary), ANM dashboard with quotes and remarks, print views with disclaimer, /about; full golden path 19/19 e2e on dev and Docker. |
 | 6 Hardening and polish | qa-verifier + owners | DONE | 2026-11-28 | QA re-check: 0 P0, 0 P1, 2 P2 open. Date-robust demo, contrast/a11y (axe clean on ASHA + about), eslint clean; VERIFY_OK 32 e2e, 350 unit. |
 | 7 README, deck, demo | docs-readme, deck-writer | DONE | 2026-11-28 | README, DEPLOY, redesigned 5-slide deck (text extractable), DEMO_SCRIPT; regional read-back voice fixed (Devanagari, hi/mr voices only). C3 checked. |
-| 8 Release | PM | IN PROGRESS | 2026-11-28 | |
+| 8 Release | PM | DONE | 2026-11-28 | Release QA: VERIFY_OK, final-check ALL CHECKS PASSED, 0 P0/P1. Awaiting Mihir's manual steps (push, public, deploy, video, submit). |
 
 ## Current phase
-Phase 8 Release, started 2026-11-28. (Phase 7 DONE, C3 checked.)
-1. qa-verifier final pass on the current build (verify.sh, final-check.sh, golden path on dev and Docker, read-back voice, deck PDF).
-2. Fix any P0/P1 with the owner.
-3. bash scripts/final-check.sh -> ALL CHECKS PASSED; release commit.
-4. Print Mihir's manual steps from docs/SUBMISSION_CHECKLIST.md (push, deploy, video, submit).
+All 8 phases DONE (2026-11-28). Remaining work is Mihir's manual steps in docs/SUBMISSION_CHECKLIST.md: push, make repo public, optional Vercel deploy, record video per docs/DEMO_SCRIPT.md, submit before 30 Nov 11:59 pm IST.
 
 ## Public APIs (owners keep these current)
 - lib/db: `getDb()` lazy Dexie singleton (`EkBaarDB`, db name "ekbaar"); tables beneficiaries, events, claimLines, proofs, syncQueue, settings (id "main"); types Beneficiary, VisitEvent, ClaimLine, Proof, SyncItem, Settings exported. lib/seed: `ensureSeeded(db,pin?)` (first load only), `resetDemoData(db,pin?)`, `seedDatabase`. lib/dates: `resolveOffset("T-7", today)`, `demoToday(pin)`.
