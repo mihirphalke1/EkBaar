@@ -2,17 +2,17 @@
 
 The judges' system reads only the TEXT in the PDF, never images. So every key point must be real HTML text. Screenshots are a bonus for human readers only. Required coverage (from the Round 2 brief): problem and solution; who it is for and how many; third-party dependencies with cost or availability risks and what happens if they fail; launch plan. Plus references.
 
-## Visual style (inspired by Mihir's Singapore India Hackathon deck, adapted)
-- 1600 x 900, white background. A solid band 36 px tall at the bottom in primary teal `#0B5D4B` with the slide number centred in white and "EkBaar · India Runs on Voice 2026" on the left.
-- Slide title: centred, uppercase, serif (Georgia / "Times New Roman"), 44 px, ink `#1C2230`.
-- One-line "headline sentence" under the title in a rounded pill with a thin border, bold key phrase.
-- Content in rounded panels (radius 24, 1.5 px border): peach `#FDEBDD` for problem, mint `#E3F1EC` for solution, light blue `#E8F0FA` for info, cream `#FFF4E0` for risks. Panel headings in sans (Mukta) 24 px bold with a lucide-style line icon (inline SVG).
-- Stat tiles: big number in colour (teal / saffron / blue) 56 px, caption 16 px to the right, white tile with light border.
-- Body text 17 to 19 px. Small "Sources: R3, R4" line at the bottom-right of each panel (11 px, grey) mapping to the references on slide 5.
-- No gradients, no emoji, no stock photos. One phone screenshot on slide 3 is allowed (from docs/screenshots).
+## Visual style (redesign, 2026-11-28)
+- 1600 x 900, warm cream background `#FBF6EC` with soft saffron and teal radial gradients. Brand teal `#0B5D4B` is the hero colour, saffron `#E07A00` the accent, ink `#1C2230` for text.
+- Fonts embedded from deck/fonts (Google Fonts files): Fraunces 800 for sentence-case titles (58 to 62 px; "Say it once." 132 px; key stats 76 to 112 px), Mukta for body (18 to 20 px, small print 11.5 to 13 px).
+- Brand mark top-left on every slide: speech-wave glyph (inline SVG) plus "EkBaar एकबार". Small uppercase saffron kicker above each title, page number bottom-right.
+- White cards (radius 24, 1.5 px warm border, soft shadow); lucide-style inline SVG icons from one sprite; rounded badge chips; zebra table with teal header and a teal "fallback" chip column.
+- Phone frames are CSS (rounded 48 px, notch) showing real app screenshots from deck/img (390 x 844 at 2x, demo date 2026-11-27). Slide 1: teal rail with two phones. Slide 3: three overlapping phones (confirm card, Paisa unclaimed card, ANM verify) bleeding off the bottom.
+- Every key point is real HTML text. No emoji, no stock photos. "Sources: R3" style tags kept as small grey text.
+- Preview PNGs of each slide live in deck/preview/.
 
 ## Slide 1: EKBAAR: SAY IT ONCE (problem and solution)
-Top-left small: "Track: Healthcare access · Team: Mihir's team · Mihir Mahesh Phalke, K. J. Somaiya College of Engineering, Mumbai".
+Top-left small: "Track: Healthcare access · Mihir Mahesh Phalke · K. J. Somaiya College of Engineering, Mumbai".
 Headline pill: "**ASHA workers write one visit into five registers to get paid.** EkBaar lets her say it once, and fills the registers and her claim for her."
 Left panel (peach) "The problem":
 - "The entry of a single name has to be done in five registers." (ASHA, Maharashtra, R3)
@@ -34,7 +34,7 @@ Stat tiles: "10.40 lakh · ASHAs in India (R1)", "70,267 · ASHAs in Maharashtra
 Panels:
 - "Who uses it": ASHA (speaks, confirms, claims) · ANM / ASHA facilitator (gat pravartak) (verifies) · Block accounts (receives clean claims).
 - "Why now": Wispr Flow brought Hindi and Hinglish dictation to Android phones in 2026 (R10); Maharashtra still processes claims by hand (R3); ASHA unions in Maharashtra protested pending payments in 2026 (R8).
-- "Market": serviceable first market = Maharashtra's 70,267 ASHAs and their ANMs; then other states with the same NHM incentive list (R4). Free for ASHAs; the state health mission or a CSR partner pays per active ASHA (pricing to be tested in pilot). Also reusable for Anganwadi workers and TB treatment supporters (new rulebook, same engine).
+- "Market": serviceable first market = Maharashtra's 70,267 ASHAs and their ANMs; then other states with the same NHM incentive list (R4). Free for ASHAs; the state health mission or a CSR partner pays per active ASHA (pricing to be tested in pilot). Also reusable for Anganwadi workers and TB course supporters (new rulebook, same engine).
 
 ## Slide 3: HOW IT WORKS AND WHY IT IS SAFE
 Headline pill: "**Speech in, checked record out.** The AI only listens; plain code decides money and safety."

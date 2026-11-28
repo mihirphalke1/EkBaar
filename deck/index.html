@@ -1,132 +1,314 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>EkBaar pitch deck</title>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EkBaar: Say it once</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 @page{size:1600px 900px;margin:0}
+:root{--teal:#0B5D4B;--teal2:#0E6E59;--teal50:#E8F3EF;--saf:#E07A00;--saf50:#FFF1DC;--ink:#1C2230;--mut:#5A6272;--cream:#FBF6EC;--line:#E6DFCF;--blue:#1D4E89;--blue50:#E8F0FA;--red:#B42318;--red50:#FDECEA}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#fff}
-body{font-family:Mukta,"Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif;color:#1C2230;font-size:18px;line-height:1.3}
-section{width:1600px;height:900px;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;padding:22px 48px 0}
-section:last-child{page-break-after:auto;break-after:auto}
-.band{position:absolute;left:0;right:0;bottom:0;height:36px;background:#0B5D4B;color:#fff;font-size:16px;display:flex;align-items:center;padding:0 48px}
-.band span{position:absolute;left:48px}.band b{margin:0 auto}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:44px;text-transform:uppercase;text-align:center;font-weight:700;line-height:1.1}
-.pill{margin:12px auto 14px;width:max-content;max-width:1500px;border:1.5px solid #C9D2D8;border-radius:40px;padding:8px 26px;font-size:21px;text-align:center;background:#fff}
-.pill b{color:#0B5D4B}
-.panel{border:1.5px solid #C9D2D8;border-radius:24px;padding:16px 22px 22px;position:relative}
-.peach{background:#FDEBDD}.mint{background:#E3F1EC}.blue{background:#E8F0FA}.cream{background:#FFF4E0}.white{background:#fff}
-h2{font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.ic{width:28px;height:28px;flex:none}
-.src{position:absolute;right:20px;bottom:6px;font-size:11px;color:#6B7280}
-ul{padding-left:22px}li{margin-bottom:5px}
-.row{display:flex;gap:20px}
-.top{font-size:15px;color:#4B5563;text-align:center;margin-bottom:6px}
-.num{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:22px}
-.num i{flex:none;width:30px;height:30px;border-radius:50%;background:#0B5D4B;color:#fff;font-style:normal;font-weight:700;text-align:center;line-height:30px}
-.tiles{display:flex;gap:16px;margin-bottom:16px}
-.tile{flex:1;background:#fff;border:1.5px solid #D5DCE2;border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px}
-.tile em{font-style:normal;font-size:56px;font-weight:700;line-height:1;white-space:nowrap}
-.tile span{font-size:16px;line-height:1.25}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:19px;background:#fff;border:1.5px solid #C9D2D8;border-radius:16px;overflow:hidden}
-th{background:#0B5D4B;color:#fff;text-align:left;padding:10px 12px;font-size:19px}
-td{padding:10px 12px;border-top:1px solid #DDE3E8;vertical-align:top}
-td:first-child{font-weight:700}
-.flow{display:flex;flex-direction:column;gap:2px;align-items:stretch}
-.box{background:#fff;border:1.5px solid #0B5D4B;border-radius:12px;padding:3px 12px;font-size:16px;text-align:center}
-.arr{text-align:center;color:#0B5D4B;font-weight:700;line-height:1;font-size:15px}
-.srcs{display:flex;gap:8px}.srcs .box{flex:1;font-size:15px;border-color:#9AA7B0}
-.tl{border-left:3px solid #0B5D4B;margin-left:12px;padding-left:20px}
-.tl div{margin-bottom:16px;position:relative}.tl div:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:#E8892B;border:2px solid #fff}
-.ref{font-size:13px;line-height:1.3;margin-bottom:6px}.ref b{color:#0B5D4B}
-.small{font-size:15px;color:#374151}
+html,body{background:#d9d4c8}
+body{font-family:Mukta,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);font-size:19px;line-height:1.3}
+.slide{position:relative;width:1600px;height:900px;overflow:hidden;page-break-after:always;break-after:page;background:var(--cream);
+ background-image:radial-gradient(900px 500px at 100% 0,rgba(224,122,0,.10),transparent 70%),radial-gradient(800px 600px at 0 100%,rgba(11,93,75,.08),transparent 70%)}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.disp{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:26px;color:var(--teal)}
+.brand .hi{font-weight:600;font-size:20px;color:var(--mut)}
+.top{position:absolute;left:64px;right:64px;top:34px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(28,34,48,.07)}
+.src{font-size:12px;color:var(--mut);font-weight:600}
+.kick{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--saf)}
+h1.t{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:62px;letter-spacing:-.02em;line-height:1.03;color:var(--ink)}
+.sub{font-size:24px;color:var(--mut);margin-top:10px}.sub b{color:var(--teal)}
+/* phone */
+.phone{position:absolute;background:#10151e;border-radius:48px;padding:11px;box-shadow:0 30px 60px rgba(16,21,30,.35),0 0 0 2px #2a303c inset}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#F7F6F2}
+.phone .scr img{display:block;width:100%;height:auto}
+.phone::before{content:"";position:absolute;z-index:3;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#10151e}
+/* slide 1 */
+.s1 .rail{position:absolute;right:0;top:0;bottom:0;width:640px;background:linear-gradient(160deg,#0E6E59 0%,#0B5D4B 55%,#08463a 100%)}
+.s1 .rail::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 300px at 80% 15%,rgba(224,122,0,.35),transparent 70%)}
+.s1 .left{position:absolute;left:64px;top:92px;width:860px}
+.s1 h1{font-size:132px;color:var(--teal);letter-spacing:-.035em}
+.s1 h1 span{color:var(--saf)}
+.s1 .lead{font-size:28px;line-height:1.25;margin-top:14px;max-width:840px}
+.s1 .lead b{color:var(--ink)}
+.facts{display:flex;gap:14px;margin-top:16px}
+.fact{background:var(--saf50);border:1.5px solid #F3D9AE;border-radius:16px;padding:10px 16px;font-size:18px;line-height:1.25;flex:1}
+.fact b{font-size:22px;color:#8A4D00;display:block;line-height:1.1}
+.collapse{display:flex;align-items:center;gap:0;margin-top:30px}
+.regs{display:flex;gap:8px}
+.reg{width:92px;text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+.reg i{display:flex;width:56px;height:56px;margin:0 auto 4px;border-radius:14px;background:#fff;border:1.5px solid var(--line);align-items:center;justify-content:center;font-size:28px;color:var(--saf);box-shadow:0 4px 10px rgba(28,34,48,.06)}
+.conv{width:120px;height:70px;margin-top:-18px}
+.voice{display:flex;align-items:center;gap:14px;background:var(--teal);color:#fff;border-radius:60px;padding:12px 28px 12px 14px;box-shadow:0 12px 26px rgba(11,93,75,.35);font-weight:800;font-size:23px;line-height:1.1}
+.voice i{display:flex;width:50px;height:50px;border-radius:50%;background:var(--saf);align-items:center;justify-content:center;font-size:26px}
+.voice small{display:block;font-weight:600;font-size:15px;opacity:.9}
+.quote{margin-top:34px;display:flex;gap:18px;align-items:flex-start}
+.quote .qm{font-family:Fraunces,serif;font-size:110px;line-height:.7;color:var(--saf);font-weight:800}
+.quote p{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+.quote cite{display:block;font-family:Mukta;font-style:normal;font-size:16px;color:var(--mut);margin-top:6px;font-weight:600}
+.diff{position:absolute;left:64px;bottom:62px;display:flex;gap:10px;width:860px}
+.diff span{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-size:15.5px;font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:flex-start}
+.diff .ic{color:var(--teal);font-size:19px;margin-top:1px}
+.s1 .track{position:absolute;left:64px;top:34px}
+/* slide 2 */
+.s2 .head{position:absolute;left:64px;top:92px;width:1472px}
+.stats{position:absolute;left:64px;top:278px;width:1472px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:20px}
+.stat{padding:22px 26px;border-radius:28px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 28px rgba(28,34,48,.07);display:flex;flex-direction:column;justify-content:space-between;height:208px}
+.stat em{font-family:Fraunces,serif;font-style:normal;font-weight:800;letter-spacing:-.03em;line-height:.95;font-size:76px;white-space:nowrap}
+.stat span{font-size:18px;line-height:1.25;color:var(--mut)}
+.stat span b{color:var(--ink)}
+.stat.hero{background:linear-gradient(150deg,#0E6E59,#0B5D4B);border:0;color:#fff}
+.stat.hero em{font-size:112px;color:#fff}.stat.hero span{color:#D6EBE4;font-size:20px}.stat.hero span b{color:#fff}
+.stat.hero em small{font-size:36px;letter-spacing:0;margin-left:8px;color:#FFD08A}
+.stat .src{display:block;margin-top:4px}
+.stat.hero .src{color:#9DCFC1}
+.cols{position:absolute;left:64px;top:520px;width:1472px;display:grid;grid-template-columns:1fr 1.15fr 1.25fr;gap:20px;height:320px}
+.col{padding:24px 28px}
+.col h2{font-size:26px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.col h2 .b{display:flex;width:44px;height:44px;border-radius:14px;align-items:center;justify-content:center;font-size:24px}
+.col ul{list-style:none;font-size:20px;line-height:1.3}
+.col li{margin-bottom:12px;padding-left:20px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--saf)}
+.col li b{color:var(--teal)}
+.col .src{position:absolute;right:26px;bottom:14px}
+.col{position:relative}
+/* slide 3 */
+.s3 .head{position:absolute;left:64px;top:92px}
+.pipe{position:absolute;left:64px;top:262px;width:1472px;display:flex;align-items:flex-start}
+.node{width:196px;text-align:center;position:relative}
+.node .c{width:84px;height:84px;margin:0 auto 10px;border-radius:26px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 12px 24px rgba(11,93,75,.28)}
+.node.saf .c{background:var(--saf);box-shadow:0 12px 24px rgba(224,122,0,.3)}
+.node.wh .c{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.node b{display:block;font-size:20px;line-height:1.15}
+.node small{display:block;font-size:14.5px;color:var(--mut);line-height:1.25;margin-top:3px}
+.link{flex:1;height:84px;display:flex;align-items:center;color:var(--saf);min-width:0}
+.link svg{width:100%;height:20px}
+.s3 .lcol{position:absolute;left:64px;top:470px;width:830px}
+.s3 h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--saf);font-weight:800;margin-bottom:8px}
+.inputs{display:flex;gap:10px;margin-bottom:18px}
+.inp{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;font-size:16px;font-weight:700;line-height:1.2;display:flex;gap:9px;align-items:flex-start}
+.inp small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+.inp .ic{font-size:22px;color:var(--teal);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:9px}
+.bd{display:flex;align-items:center;gap:8px;background:var(--teal50);color:var(--teal);border-radius:40px;padding:7px 14px 7px 10px;font-size:16px;font-weight:700;line-height:1.15}
+.bd .ic{font-size:19px}
+.bd.w{background:var(--saf50);color:#8A4D00}
+.built{margin-top:14px;font-size:15px;color:var(--mut);line-height:1.35}
+.built b{color:var(--ink)}
+/* slide 4 */
+.s4 .head{position:absolute;left:64px;top:92px}
+table{position:absolute;left:64px;top:248px;width:1472px;border-collapse:separate;border-spacing:0;background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(28,34,48,.07);font-size:17.5px;line-height:1.25}
+th{background:var(--teal);color:#fff;text-align:left;padding:12px 16px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+td{padding:12px 16px;vertical-align:top;border-top:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:#FAF6EC}
+td.dep{font-weight:800;font-size:18px;white-space:nowrap}
+td.dep span{display:flex;align-items:center;gap:10px}
+td.dep .b{display:flex;width:36px;height:36px;border-radius:11px;background:var(--teal50);color:var(--teal);align-items:center;justify-content:center;font-size:20px;flex:none}
+td.dep small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
+.risk{color:#8A4D00}
+.chip{display:inline-block;background:var(--teal50);color:var(--teal);font-weight:800;border-radius:12px;padding:6px 11px;border:1.5px solid #BFDDD3}
+.bot{position:absolute;left:64px;right:64px;bottom:52px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.bot .card{padding:18px 24px;display:flex;gap:16px;align-items:flex-start;font-size:18px;line-height:1.3}
+.bot .b{display:flex;width:48px;height:48px;border-radius:15px;align-items:center;justify-content:center;font-size:26px;flex:none}
+.bot h4{font-size:20px;font-weight:800;margin-bottom:3px}
+/* slide 5 */
+.s5 .head{position:absolute;left:64px;top:92px}
+.tl{position:absolute;left:64px;top:300px;width:790px}
+.tl::before{content:"";position:absolute;left:27px;top:20px;bottom:210px;width:4px;background:linear-gradient(var(--teal),var(--saf));border-radius:4px}
+.step{position:relative;padding-left:78px;margin-bottom:26px}
+.step .n{position:absolute;left:0;top:0;width:58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;font-family:Fraunces,serif;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--cream)}
+.step:nth-child(4) .n,.step:nth-child(3) .n{background:var(--saf)}
+.step h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--saf);font-weight:800}
+.step p{font-size:20.5px;line-height:1.28}
+.step p b{color:var(--teal)}
+.risk2{margin-left:78px;background:var(--saf50);border:1.5px solid #F3D9AE;border-radius:18px;padding:12px 18px;font-size:17px;line-height:1.28;display:flex;gap:12px;align-items:flex-start}
+.risk2 .ic{font-size:24px;color:var(--saf);margin-top:2px}
+.refs{position:absolute;left:900px;top:92px;right:64px;bottom:56px;padding:20px 26px 14px;background:#fff;border:1.5px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(28,34,48,.07)}
+.refs h2{font-family:Fraunces,serif;font-size:30px;font-weight:800;margin-bottom:10px;color:var(--teal)}
+.rc{columns:2;column-gap:24px;font-size:13px;line-height:1.32}
+.ref{break-inside:avoid;margin-bottom:11px;color:#323a4b;word-break:break-word}
+.ref b{color:var(--teal);font-size:13.5px}.ref u{text-decoration:none;color:var(--blue)}
 </style></head><body>
-<section>
-<div class="top">Track: Healthcare access · Team: Mihir's team · Mihir Mahesh Phalke, K. J. Somaiya College of Engineering, Mumbai</div>
-<h1>EkBaar: Say it once</h1>
-<div class="pill"><b>ASHA workers write one visit into five registers to get paid.</b> EkBaar lets her say it once, and fills the registers and her claim for her.</div>
-<div class="row">
-<div class="panel peach" style="flex:1;height:590px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>The problem</h2>
-<ul style="font-size:25px;line-height:1.35">
-<li>"The entry of a single name has to be done in five registers." (ASHA, Maharashtra)</li>
-<li>An ASHA keeps more than ten registers.</li>
-<li>Rs 150 to 200 a month on photocopies for proof, about 5% of her pay.</li>
-<li>In Maharashtra, recording, claiming and verification are still manual.</li>
-<li><b>Result:</b> earned money missed, claims cut for missing proof, evenings spent copying.</li></ul>
-<div class="src">Sources: R3</div></div>
-<div style="flex:1.25;display:flex;flex-direction:column;gap:14px">
-<div class="panel mint" style="height:410px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>The solution: EkBaar</h2>
-<div class="num"><i>1</i><div>She speaks the visit in Hindi, Marathi or Hinglish through Wispr Flow</div></div>
-<div class="num"><i>2</i><div>EkBaar splits it into visits and matches names to her list</div></div>
-<div class="num"><i>3</i><div>It reads the visit back; she says "haan"</div></div>
-<div class="num"><i>4</i><div>Every register updates, and the claim line is added at the NHM rate</div></div>
-<div class="num"><i>5</i><div>Month end: claim with missing proof and earned-but-unclaimed money flagged; ANM verifies</div></div>
-<div class="src">Sources: R4, R10</div></div>
-<div class="panel white" style="height:166px"><h2 style="font-size:21px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>What makes it different</h2>
-<div class=X;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:20px"><span>Digitises the money, not just the register</span><span>Every value shows the words it came from</span><span>AI never decides money; code does</span><span>Works offline and with no keys</span></div></div>
-</div></div><div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>1</b></div></section>
-<section>
-<h1 style="margin-top:14px">Who it is for</h1>
-<div class="pill"><b>10.40 lakh ASHAs</b> are paid per task, and every task needs paperwork.</div>
-<div class="tiles">
-<div class="tile" style="flex:1.35"><em style="color:#0B5D4B">10.40 lakh</em><span>ASHAs in India (R1)</span></div>
-<div class="tile"><em style="color:#E8892B">70,267</em><span>ASHAs in Maharashtra, our first state (R2)</span></div>
-<div class="tile"><em style="color:#2B62B0">₹250</em><span>for six newborn home visits, paid only if all six are recorded (R4)</span></div>
-<div class="tile"><em style="color:#0B5D4B">5</em><span>registers one name goes into (R3)</span></div></div>
-<div class="row">
-<div class="panel blue" style="flex:1;height:500px;font-size:22px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg>Who uses it</h2>
-<ul style="font-size:22px"><li><b>ASHA:</b> speaks, confirms, claims</li><li><b>ANM / ASHA facilitator (gat pravartak):</b> verifies</li><li><b>Block accounts:</b> receives clean claims</li></ul><div class="src">Sources: R9</div></div>
-<div class="panel peach" style="flex:1;height:500px;font-size:22px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Why now</h2>
-<ul style="font-size:22px"><li>Wispr Flow brought Hindi and Hinglish dictation to Android phones in 2026 (R10).</li><li>Maharashtra still processes claims by hand (R3).</li><li>ASHA unions in Maharashtra protested pending payments in 2026 (R8).</li></ul><div class="src">Sources: R3, R8, R10</div></div>
-<div class="panel mint" style="flex:1.2;height:500px;font-size:22px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-6.5 8-12a8 8 0 0 0-16 0c0 5.5 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg>Market</h2>
-<ul style="font-size:22px"><li>Serviceable first market: Maharashtra's 70,267 ASHAs and their ANMs.</li><li>Then other states with the same NHM incentive list (R4).</li><li>Free for ASHAs; the state health mission or a CSR partner pays per active ASHA (pricing to be tested in pilot).</li><li>Also reusable for Anganwadi workers and TB treatment supporters (new rulebook, same engine).</li></ul><div class="src">Sources: R2, R4</div></div>
-</div><div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>2</b></div></section>
-<section>
-<h1 style="margin-top:14px;font-size:40px">How it works and why it is safe</h1>
-<div class="pill" style="margin:8px auto 12px"><b>Speech in, checked record out.</b> The AI only listens; plain code decides money and safety.</div>
-<div class="row">
-<div class="panel blue" style="flex:1.5;height:500px;padding-top:12px"><h2 style="margin-bottom:6px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6l3-8 3 16 3-8h3"/></svg>From voice to claim</h2>
-<div class="flow">
-<div class="srcs"><div class="box">Wispr Flow app bubble</div><div class="box">In-app mic (phone speech recognition)</div><div class="box">Keyboard</div></div>
-<div class="arr">&#8595;</div><div class="box">Bolo box</div><div class="arr">&#8595;</div>
-<div class="box">Understand: Gemini if key, offline rule parser always</div><div class="arr">&#8595;</div>
-<div class="box">Read-back and "haan"</div><div class="arr">&#8595;</div>
-<div class="box">Registers: ANC, HBNC, HBYC, immunisation, TB</div><div class="arr">&#8595;</div>
-<div class="box">Claim (NHM rulebook)</div><div class="arr">&#8595;</div>
-<div class="box">ANM verifies</div><div class="arr">&#8595;</div>
-<div class="box">Print formats</div></div>
-<div class="src">Sources: R4, R10, R11, R12</div></div>
-<div class="panel white" style="flex:1;height:500px;display:flex;gap:18px;align-items:center;padding:14px 18px">
-<img src="confirm-sheet.png" style="height:468px;border:1.5px solid #C9D2D8;border-radius:18px">
-<div style="font-size:18px"><b>The confirm card.</b><br><br>One card per event, with numbers read aloud first. She says or taps "haan" or "nahi". Every value shows the words she spoke.</div></div>
-</div>
-<div class="panel cream" style="margin-top:14px;height:178px;padding-top:10px"><h2 style="font-size:22px;margin-bottom:4px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Trust rules</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px 22px;font-size:16.5px;line-height:1.25"><span>Source quote for every value</span><span>Nothing saved without confirmation</span><span>Range checks (Hb 3 to 20, BP 60 to 250)</span><span>Very low Hb shows only a fixed referral line, no medical advice</span><span>No Aadhaar, synthetic data, data stays on the device</span><span>Designed for DPDP Rules 2025 duties that start in 2027</span></div>
-<div class="small" style="font-size:13.5px;margin-top:5px">Built with Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Runs with docker compose up, no keys needed.</div>
-<div class="src">Sources: R14</div></div>
-<div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>3</b></div></section>
-<section>
-<h1 style="margin-top:14px">What we depend on</h1>
-<div class="pill"><b>Every outside service has a fallback.</b> If all of them fail, EkBaar still works offline by typing.</div>
-<table><tr><th style="width:190px">Dependency</th><th style="width:250px">Used for</th><th style="width:330px">Cost today</th><th style="width:340px">Risk</th><th>If it fails or gets costly</th></tr>
-<tr><td>Wispr Flow app</td><td>Dictation into the Bolo and remark boxes</td><td>Free tier with weekly word limit; Pro about $12 to $15 a month, lower India pricing</td><td>Needs internet; Marathi support not confirmed (R10)</td><td>In-app mic or typing; same parser</td></tr>
-<tr><td>Google Gemini</td><td>Understanding free-form speech</td><td>Free tier with daily limits; paid Flash-Lite is low cost</td><td>Quotas, model renames, free-tier data use (R11)</td><td>Offline rule parser runs automatically; model name is a setting</td></tr>
-<tr><td>Browser speech (Web Speech API)</td><td>In-app mic and read-back voice</td><td>Free</td><td>Needs HTTPS; voices and on-device packs vary by phone (R12)</td><td>Wispr Flow or typing; read-back text always on screen</td></tr>
-<tr><td>Hosting (Vercel / Render free)</td><td>Live demo link</td><td>Free</td><td>Render sleeps after 15 minutes idle (R13)</td><td>Data lives on the phone; run locally with Docker</td></tr>
-<tr><td>NHM incentive rules</td><td>Claim amounts</td><td>Free (public PDF)</td><td>Rates and state top-ups change (R4)</td><td>Rules are one data file; update without code changes</td></tr></table>
-<div class="row" style="margin-top:18px"><div class="panel cream" style="flex:1.4;height:150px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg>Real deployment</h2><div style="font-size:19px">Wispr Flow enterprise or Privacy Mode, a paid Gemini tier with no training on data, state-hosted server for sync.</div></div>
-<div class="panel mint" style="flex:1;height:150px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-4 2z"/></svg>Future work</h2><div style="font-size:19px">A Wispr Flow API integration is possible, so our own mic could use Flow too.</div></div></div>
-<div class="small" style="margin-top:14px;font-size:16px">The Gemini path is built into the code but has not been tested live; the demo runs on the offline rule parser.</div>
-<div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>4</b></div></section>
-<section>
-<h1 style="margin-top:14px">Launch plan and references</h1>
-<div class="row" style="margin-top:14px">
-<div style="flex:1;display:flex;flex-direction:column;gap:14px">
-<div class="panel mint" style="height:560px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-4 2z"/></svg>Launch plan</h2>
-<div class="tl" style="font-size:22px">
-<div><b>1. Weeks 1 to 4:</b> one PHC in Wada taluka, Palghar; about 20 ASHAs with their ANM and gat pravartak. Training at the monthly PHC meeting.</div>
-<div><b>2. Measure</b> against last quarter's paper claims: entries per visit, proof gaps caught before submission, unclaimed rupees surfaced, ANM minutes per claim, accuracy per language.</div>
-<div><b>3. Months 2 to 4:</b> whole block; agree with the taluka health officer that EkBaar claims and photo proof are accepted.</div>
-<div><b>4. Then</b> NHM Maharashtra; rulebooks for other states; same engine for Anganwadi workers.</div></div></div>
-<div class="panel cream" style="height:150px;padding-top:12px"><b>Main risk:</b> if supervisors still demand paper, ASHAs do double work. So we start only where the block accepts EkBaar claims, and EkBaar prints the existing formats.</div></div>
-<div class="panel white" style="flex:1.25;height:724px;padding-top:14px"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#0B5D4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM6.5 17H20v4H6.5"/></svg>References</h2><div class="ref"><b>R1</b> More than 10.40 lakh ASHAs in India. Government factsheet reported by IANS, 20 Sep 2026. https://www.newkerala.com/news/a/over-1040-lakh-ashas-1058-lakh-anganwadi-workers-427.htm</div><div class="ref"><b>R2</b> 70,267 ASHAs in Maharashtra. NHSRC ASHA state table. https://nhsrcindia.org/asha-map-table</div><div class="ref"><b>R3</b> Furtado, Mehndiratta et al., Community health worker payment processes: a qualitative assessment of experience in two Indian states. Health Policy and Planning 2025, 40(4):483-495, doi:10.1093/heapol/czaf010. https://chwcentral.org/wp-content/uploads/Community-health-worker-payment-processes-a-qualitative-assessment-of-experience-in-two-Indian-states.pdf</div><div class="ref"><b>R4</b> NHM, ASHA Incentives, July 2025. https://nhm.gov.in/New-update-2024-25/ASHA/ASHA-Incentives-July-2025.pdf</div><div class="ref"><b>R5</b> Lok Sabha unstarred question 2280, 1 Aug 2025 (fixed monthly incentive Rs 3,500). https://eparlib.sansad.in/bitstream/123456789/2994026/2/AU2280_hwKryr_hindi.pdf</div><div class="ref"><b>R6</b> NHSRC Induction Training Module for ASHA. https://nhsrcindia.org/sites/default/files/2021-02/Induction-Training-Module-for-ASHA-English_0.pdf</div><div class="ref"><b>R7</b> NHM HBNC and HBYC handbook for ASHA Facilitators. https://nhm.gov.in/New-Update-2022-24/CH-Programmes/HBNC-&amp;-HBYC-Resource-%20Material/HBYC-Handbook-for-Asha-Facilator-Book.pdf</div><div class="ref"><b>R8</b> Navbharat Live, Nashik, Mar 2026: Maharashtra ASHA unions, pending honorarium. https://navbharatlive.com/maharashtra/nashik/nashik-asha-workers-memorandum-pending-honorarium-demands-1601335.html</div><div class="ref"><b>R9</b> NHM Maharashtra, ASHA scheme page (gat pravartak structure). https://nhm.maharashtra.gov.in/en/scheme/accredited-social-health-activist-asha/</div><div class="ref"><b>R10</b> Wispr Flow Android page (floating bubble, needs internet). https://wisprflow.ai/android</div><div class="ref"><b>R11</b> Google AI for Developers, Gemini structured output with JSON schema. https://ai.google.dev/api/generate-content</div><div class="ref"><b>R12</b> MDN, Web Speech API. https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API</div><div class="ref"><b>R13</b> Render docs and pricing, free web services spin down after 15 minutes idle. https://render.com/docs/free</div><div class="ref"><b>R14</b> PIB, DPDP Rules 2025 notified Nov 2025. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014</div></div>
-</div><div class="band"><span>EkBaar · India Runs on Voice 2026</span><b>5</b></div></section>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.7 0 6.7-10 0-10"/></symbol>
+<symbol id="usercheck" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.500 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.900"/><path d="M16 3.100a4 4 0 0 1 0 7.800"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="kbd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 17v4M17 19h4"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="m21.700 18-8-14a2 2 0 0 0-3.500 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.700-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.300 15.300 0 0 1 4 10 15.300 15.300 0 0 1-4 10 15.300 15.300 0 0 1-4-10 15.300 15.300 0 0 1 4-10z"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8M8 9h2"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.100-.9-2-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4"/><path d="M15 21c3 0 7-1 7-8V5c0-1.100-.9-2-2-2h-4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 8 2a6 6 0 0 0 4-1v12a6 6 0 0 1-4 1c-3 0-5-2-8-2a6 6 0 0 0-4 1"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M17.500 19H9a7 7 0 1 1 6.700-9h1.800a4.500 4.500 0 1 1 0 9Z"/></symbol>
+<symbol id="landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18z"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+<symbol id="wave" viewBox="0 0 32 24"><path d="M2 12v0M7 8v8M12 4v16M17 7v10M22 2v20M27 9v6"/></symbol>
+</defs></svg>
+
+<!-- SLIDE 1 -->
+<section class="slide s1">
+ <div class="rail"></div>
+ <div class="top"><div class="brand"><svg class="ic" style="font-size:34px;color:var(--saf);stroke-width:2.4"><use href="#wave"/></svg>EkBaar <span class="hi">एकबार</span></div></div>
+ <div class="left" style="top:98px">
+  <div class="tag" style="margin-bottom:2px">Healthcare access · India Runs on Voice 2026</div>
+  <h1 class="disp">Say it once<span>.</span></h1>
+  <p class="lead"><b>ASHA workers write one visit into five registers to get paid.</b> EkBaar lets her say it once, and fills the registers and her claim for her.</p>
+  <div class="facts">
+   <div class="fact"><b>More than 10 registers</b>kept by one ASHA (R3)</div>
+   <div class="fact"><b>Rs 150 to 200 a month</b>on photocopies for proof, about 5% of her pay (R3)</div>
+   <div class="fact"><b>Still manual</b>recording, claiming and verification in Maharashtra (R3)</div>
+  </div>
+  <div class="collapse">
+   <div class="regs">
+    <div class="reg"><i><svg class="ic"><use href="#book"/></svg></i>ANC</div>
+    <div class="reg"><i><svg class="ic"><use href="#book"/></svg></i>HBNC</div>
+    <div class="reg"><i><svg class="ic"><use href="#book"/></svg></i>HBYC</div>
+    <div class="reg"><i><svg class="ic"><use href="#book"/></svg></i>Immunisation</div>
+    <div class="reg"><i><svg class="ic"><use href="#book"/></svg></i>TB</div>
+   </div>
+   <svg class="conv" viewBox="0 0 120 70" fill="none" stroke="#E07A00" stroke-width="3" stroke-linecap="round"><path d="M6 6C60 6 60 35 112 35"/><path d="M6 20C50 20 60 35 112 35"/><path d="M6 35H112"/><path d="M6 50C50 50 60 35 112 35"/><path d="M6 64C60 64 60 35 112 35"/><path d="m104 28 8 7-8 7"/></svg>
+   <div class="voice"><i><svg class="ic"><use href="#mic"/></svg></i><div>One voice note<small>Hindi, Marathi or Hinglish</small></div></div>
+  </div>
+  <div class="quote"><div class="qm">&ldquo;</div><div><p>The entry of a single name has to be done in five registers.</p><cite>An ASHA worker, Maharashtra (R3)</cite></div></div>
+ </div>
+ <div class="diff">
+  <span><svg class="ic"><use href="#rupee"/></svg>Digitises the money, not just the register</span>
+  <span><svg class="ic"><use href="#quote"/></svg>Every value shows the words it came from</span>
+  <span><svg class="ic"><use href="#shield"/></svg>AI never decides money; code does</span>
+  <span><svg class="ic"><use href="#plug"/></svg>Works offline and with no keys</span>
+ </div>
+ <div class="phone" style="left:1060px;top:112px;width:330px;height:690px;transform:rotate(-3deg);z-index:2"><div class="scr"><img src="img/aaj.png" alt="EkBaar home screen"></div></div>
+ <div class="phone" style="left:1250px;top:196px;width:300px;height:626px;transform:rotate(4deg);z-index:3"><div class="scr"><img src="img/confirm.png" alt="EkBaar confirmation card"></div></div>
+ <div class="foot" style="left:64px;right:700px"><span>Mihir Mahesh Phalke · K. J. Somaiya College of Engineering, Mumbai</span></div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide s2">
+ <div class="top"><div class="brand"><svg class="ic" style="font-size:30px;color:var(--saf);stroke-width:2.4"><use href="#wave"/></svg>EkBaar <span class="hi">एकबार</span></div><div class="tag">02 · Who it is for</div></div>
+ <div class="head"><div class="kick">Who it is for</div><h1 class="t" style="margin-top:8px"><span style="color:var(--teal)">10.40 lakh ASHAs</span> are paid per task,<br>and every task needs paperwork.</h1></div>
+ <div class="stats">
+  <div class="stat hero"><em>10.40<small>lakh</small></em><span><b>ASHAs in India</b><i class="src" style="font-style:normal">R1</i></span></div>
+  <div class="stat"><em style="color:var(--saf)">70,267</em><span><b>ASHAs in Maharashtra</b>, our first state<i class="src" style="display:block;font-style:normal">R2</i></span></div>
+  <div class="stat"><em style="color:var(--blue)">₹250</em><span>for six newborn home visits, <b>paid only if all six are recorded</b><i class="src" style="display:block;font-style:normal">R4</i></span></div>
+  <div class="stat"><em style="color:var(--teal)">5</em><span><b>registers</b> one name goes into<i class="src" style="display:block;font-style:normal">R3</i></span></div>
+ </div>
+ <div class="cols">
+  <div class="card col"><h2><span class="b" style="background:var(--teal50);color:var(--teal)"><svg class="ic"><use href="#users"/></svg></span>Who uses it</h2>
+   <ul><li><b>ASHA</b>: speaks, confirms, claims</li><li><b>ANM / ASHA facilitator</b> (gat pravartak): verifies</li><li><b>Block accounts</b>: receives clean claims</li></ul><span class="src">R9</span></div>
+  <div class="card col"><h2><span class="b" style="background:var(--saf50);color:var(--saf)"><svg class="ic"><use href="#clock"/></svg></span>Why now</h2>
+   <ul><li>Wispr Flow brought Hindi and Hinglish dictation to Android phones in 2026</li><li>Maharashtra still processes claims by hand</li><li>ASHA unions in Maharashtra protested pending payments in 2026</li></ul><span class="src">R10, R3, R8</span></div>
+  <div class="card col"><h2><span class="b" style="background:var(--blue50);color:var(--blue)"><svg class="ic"><use href="#pin"/></svg></span>Market</h2>
+   <ul><li><b>First market:</b> Maharashtra's 70,267 ASHAs and their ANMs; then other states with the same NHM incentive list</li><li><b>Free for ASHAs.</b> The state health mission or a CSR partner pays per active ASHA (pricing to be tested in pilot)</li><li>Reusable for Anganwadi workers and TB course supporters: new rulebook, same engine</li></ul><span class="src">R2, R4</span></div>
+ </div>
+ <div class="foot"><span></span><span>2 / 5</span></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide s3">
+ <div class="top"><div class="brand"><svg class="ic" style="font-size:30px;color:var(--saf);stroke-width:2.4"><use href="#wave"/></svg>EkBaar <span class="hi">एकबार</span></div><div class="tag">03 · How it works and why it is safe</div></div>
+ <div class="head"><div class="kick">How it works</div><h1 class="t" style="margin-top:8px">Speech in, checked record out.</h1><p class="sub">The AI only listens. <b>Plain code decides money and safety.</b></p></div>
+ <div class="pipe">
+  <div class="node"><div class="c"><svg class="ic"><use href="#mic"/></svg></div><b>Voice in</b><small>She speaks the visit in Hindi, Marathi or Hinglish</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#search"/></svg></div><b>Understand</b><small>Splits visits, matches names. Gemini if key, offline rule parser always</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node saf"><div class="c"><svg class="ic"><use href="#vol"/></svg></div><b>Read back</b><small>Speaks the visit back in Hindi or Marathi; she says "haan"</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#book"/></svg></div><b>Registers</b><small>ANC, HBNC, HBYC, immunisation, TB update</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node"><div class="c"><svg class="ic"><use href="#rupee"/></svg></div><b>Claim</b><small>NHM rulebook rate; missing proof and unclaimed money flagged</small></div>
+  <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10H92"/><path d="m86 4 8 6-8 6"/></svg></div>
+  <div class="node wh"><div class="c"><svg class="ic"><use href="#usercheck"/></svg></div><b>ANM verifies</b><small>Approves, then print formats</small></div>
+ </div>
+ <div class="lcol">
+  <h3>Three ways to say it</h3>
+  <div class="inputs">
+   <div class="inp"><svg class="ic"><use href="#cloud"/></svg><div>Wispr Flow app<small>Bubble types into the Bolo box</small></div></div>
+   <div class="inp"><svg class="ic"><use href="#mic"/></svg><div>In-app mic<small>Phone speech recognition</small></div></div>
+   <div class="inp"><svg class="ic"><use href="#kbd"/></svg><div>Keyboard<small>Same parser, no internet</small></div></div>
+  </div>
+  <h3>Trust rules</h3>
+  <div class="badges">
+   <span class="bd"><svg class="ic"><use href="#quote"/></svg>Source quote for every value</span>
+   <span class="bd"><svg class="ic"><use href="#check"/></svg>Nothing saved without confirmation</span>
+   <span class="bd"><svg class="ic"><use href="#shield"/></svg>Range checks (Hb 3 to 20, BP 60 to 250)</span>
+   <span class="bd w"><svg class="ic"><use href="#warn"/></svg>Very low Hb: fixed referral line only, no medical advice</span>
+   <span class="bd"><svg class="ic"><use href="#lock"/></svg>No Aadhaar, synthetic data, data stays on the device</span>
+   <span class="bd"><svg class="ic"><use href="#landmark"/></svg>Designed for DPDP Rules 2025 duties from 2027 (R14)</span>
+  </div>
+  <p class="built"><b>Built with</b> Next.js, Dexie (on-device storage), Wispr Flow app, Google Gemini (optional), Web Speech API, Docker. Runs with <b>docker compose up</b>, no keys needed.</p>
+ </div>
+ <div class="phone" style="left:1000px;top:476px;width:268px;height:560px;transform:rotate(-4deg);z-index:1"><div class="scr"><img src="img/confirm.png" alt="Confirmation card"></div></div>
+ <div class="phone" style="left:1182px;top:452px;width:268px;height:560px;z-index:2"><div class="scr"><img src="img/paisa2.png" alt="Paisa screen with earned but unclaimed money"></div></div>
+ <div class="phone" style="left:1364px;top:488px;width:268px;height:560px;transform:rotate(4deg);z-index:3"><div class="scr"><img src="img/anm-700.png" alt="ANM verification screen"></div></div>
+ <div class="foot" style="right:auto"><span>3 / 5</span></div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide s4">
+ <div class="top"><div class="brand"><svg class="ic" style="font-size:30px;color:var(--saf);stroke-width:2.4"><use href="#wave"/></svg>EkBaar <span class="hi">एकबार</span></div><div class="tag">04 · What we depend on</div></div>
+ <div class="head"><div class="kick">What we depend on</div><h1 class="t" style="margin-top:8px">Every outside service has a fallback.</h1><p class="sub">If all of them fail, <b>EkBaar still works offline by typing.</b></p></div>
+ <table>
+  <thead><tr><th>Dependency</th><th>Used for</th><th>Cost today</th><th>Risk</th><th>If it fails or gets costly</th></tr></thead>
+  <tbody>
+   <tr><td class="dep"><span><i class="b"><svg class="ic"><use href="#cloud"/></svg></i>Wispr Flow app</span></td><td>Dictation into the Bolo and remark boxes</td><td>Free tier with weekly word limit; Pro about $12 to $15 a month, lower India pricing</td><td class="risk">Needs internet; Marathi support not confirmed</td><td><span class="chip">In-app mic or typing; same parser</span></td></tr>
+   <tr><td class="dep"><span><i class="b"><svg class="ic"><use href="#spark"/></svg></i>Google Gemini</span></td><td>Understanding free-form speech</td><td>Free tier with daily limits; paid Flash-Lite is low cost</td><td class="risk">Quotas, model renames, free-tier data use</td><td><span class="chip">Offline rule parser runs automatically; model name is a setting</span></td></tr>
+   <tr><td class="dep"><span><i class="b"><svg class="ic"><use href="#vol"/></svg></i><div>Browser speech<small>Web Speech API</small></div></span></td><td>In-app mic and read-back voice</td><td>Free</td><td class="risk">Needs HTTPS; voices and on-device packs vary by phone (R12)</td><td><span class="chip">Wispr Flow or typing; read-back text always on screen</span></td></tr>
+   <tr><td class="dep"><span><i class="b"><svg class="ic"><use href="#server"/></svg></i><div>Hosting<small>Vercel / Render free</small></div></span></td><td>Live demo link</td><td>Free</td><td class="risk">Render sleeps after 15 minutes idle (R13)</td><td><span class="chip">Data lives on the phone; run locally with Docker</span></td></tr>
+   <tr><td class="dep"><span><i class="b"><svg class="ic"><use href="#landmark"/></svg></i>NHM incentive rules</span></td><td>Claim amounts</td><td>Free (public PDF) (R4)</td><td class="risk">Rates and state top-ups change</td><td><span class="chip">Rules are one data file; update without code changes</span></td></tr>
+  </tbody>
+ </table>
+ <div class="bot">
+  <div class="card"><span class="b" style="background:var(--teal50);color:var(--teal)"><svg class="ic"><use href="#shield"/></svg></span><div><h4>Real deployment</h4>Wispr Flow enterprise or Privacy Mode, a paid Gemini tier with no training on data, and a state-hosted server for sync.</div></div>
+  <div class="card" style="background:var(--saf50);border-color:#F3D9AE"><span class="b" style="background:#fff;color:var(--saf)"><svg class="ic"><use href="#plug"/></svg></span><div><h4>Future work</h4>A Wispr Flow API integration is possible, so our own mic could use Flow too.</div></div>
+ </div>
+ <div class="foot"><span></span><span>4 / 5</span></div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide s5">
+ <div class="top"><div class="brand"><svg class="ic" style="font-size:30px;color:var(--saf);stroke-width:2.4"><use href="#wave"/></svg>EkBaar <span class="hi">एकबार</span></div></div>
+ <div class="head" style="top:84px"><div class="kick">Launch plan</div><h1 class="t" style="margin-top:6px;font-size:58px">Start in one block,<br>then grow.</h1></div>
+ <div class="tl">
+  <div class="step"><span class="n">1</span><h4>Weeks 1 to 4</h4><p><b>One PHC in Wada taluka, Palghar.</b> About 20 ASHAs with their ANM and gat pravartak. Training at the monthly PHC meeting.</p></div>
+  <div class="step"><span class="n">2</span><h4>Measure</h4><p>Against last quarter's paper claims: entries per visit, proof gaps caught before submission, unclaimed rupees surfaced, ANM minutes per claim, accuracy per language.</p></div>
+  <div class="step"><span class="n">3</span><h4>Months 2 to 4</h4><p><b>Whole block.</b> Agree with the taluka health officer that EkBaar claims and photo proof are accepted.</p></div>
+  <div class="step"><span class="n">4</span><h4>Then</h4><p><b>NHM Maharashtra</b>; rulebooks for other states; same engine for Anganwadi workers.</p></div>
+  <div class="risk2"><svg class="ic"><use href="#warn"/></svg><div><b>Main risk.</b> If supervisors still demand paper, ASHAs do double work. So we start only where the block accepts EkBaar claims, and EkBaar prints the existing formats.</div></div>
+ </div>
+ <div class="refs"><h2>References</h2><div class="rc">
+  <div class="ref"><b>R1</b> More than 10.40 lakh ASHAs in India. Government factsheet reported by IANS, 20 Sep 2026. <u>newkerala.com/news/a/over-1040-lakh-ashas-1058-lakh-anganwadi-workers-427.htm</u></div>
+  <div class="ref"><b>R2</b> 70,267 ASHAs in Maharashtra. NHSRC ASHA state table. <u>nhsrcindia.org/asha-map-table</u></div>
+  <div class="ref"><b>R3</b> Furtado, Mehndiratta et al., "Community health worker payment processes: a qualitative assessment of experience in two Indian states", Health Policy and Planning 2025, 40(4):483-495, doi:10.1093/heapol/czaf010. <u>chwcentral.org/wp-content/uploads/Community-health-worker-payment-processes-a-qualitative-assessment-of-experience-in-two-Indian-states.pdf</u></div>
+  <div class="ref"><b>R4</b> NHM, ASHA Incentives, July 2025 (HBNC Rs 250, HBYC Rs 50, full immunisation Rs 100, JSY Rs 300, TB completion Rs 1,000). <u>nhm.gov.in/New-update-2024-25/ASHA/ASHA-Incentives-July-2025.pdf</u></div>
+  <div class="ref"><b>R5</b> Lok Sabha unstarred question 2280, 1 Aug 2025: fixed monthly incentive revised to Rs 3,500. <u>eparlib.sansad.in/bitstream/123456789/2994026/2/AU2280_hwKryr_hindi.pdf</u></div>
+  <div class="ref"><b>R6</b> NHSRC, Induction Training Module for ASHA (Village Health Register, ASHA Diary). <u>nhsrcindia.org/sites/default/files/2021-02/Induction-Training-Module-for-ASHA-English_0.pdf</u></div>
+  <div class="ref"><b>R7</b> NHM, HBNC and HBYC handbook for ASHA Facilitators (recording format fields). <u>nhm.gov.in/New-Update-2022-24/CH-Programmes/HBNC-&amp;-HBYC-Resource-%20Material/HBYC-Handbook-for-Asha-Facilator-Book.pdf</u></div>
+  <div class="ref"><b>R8</b> Navbharat Live, Nashik, Mar 2026: Maharashtra ASHA unions, pending honorarium Nov 2025 to Mar 2026. <u>navbharatlive.com/maharashtra/nashik/nashik-asha-workers-memorandum-pending-honorarium-demands-1601335.html</u></div>
+  <div class="ref"><b>R9</b> NHM Maharashtra, ASHA scheme page (gat pravartak structure). <u>nhm.maharashtra.gov.in/en/scheme/accredited-social-health-activist-asha/</u></div>
+  <div class="ref"><b>R10</b> Wispr Flow Android page (floating bubble, types into any text box, needs internet). <u>wisprflow.ai/android</u></div>
+  <div class="ref"><b>R11</b> Google AI for Developers, Gemini structured output with JSON schema. <u>ai.google.dev/api/generate-content</u></div>
+  <div class="ref"><b>R12</b> MDN, Web Speech API (on-device recognition availability). <u>developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API</u></div>
+  <div class="ref"><b>R13</b> Render docs and pricing: free web services spin down after 15 minutes idle. <u>render.com/docs/free</u></div>
+  <div class="ref"><b>R14</b> PIB, DPDP Rules 2025 notified Nov 2025; most duties in force 18 months after publication. <u>pib.gov.in/PressReleasePage.aspx?PRID=2190014</u></div>
+ </div></div>
+ <div class="foot"><span>EkBaar · India Runs on Voice 2026</span><span style="margin-right:0">5 / 5</span></div>
+</section>
 </body></html>

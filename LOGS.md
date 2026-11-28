@@ -367,3 +367,20 @@ For Sunita: the phone needs a Hindi or Marathi voice installed.
 Next: none.
 - 2026-11-28 09:32 IST · commit · fix: read-back in Hindi and Marathi voices
 - 2026-11-28 09:33 IST · commit · fix: read-back says the name first
+
+## 2026-11-28 09:33 IST · pm · verified parser-voice (regional read-back)
+**Did:** Checked the read-back voice fix (Mihir reported English diction) and the name-first order.
+**How it works:** The screen still shows what she said, but the voice now reads a separate Devanagari sentence: name first, then the visit, then the readings, then "सही है?". Only a Hindi or Marathi voice may speak it; if the phone has none, a short note tells her how to download one.
+**Files:** none (verification only)
+**Checked:** git log -> e9b6b7c; npx vitest run -> 371 passed; parser-voice reported verify.sh VERIFY_OK on 01ba411
+**For Sunita:** She hears her own language, with her patient's name first.
+**Next:** deck-writer redesigns the deck.
+
+## 2026-11-28 09:38 IST · deck-writer · Redesigned pitch deck
+Did: Rebuilt the 5-slide deck from scratch with a warm teal, saffron and cream design system, phone frames, pipeline, timeline.
+How it works: deck/index.html with embedded Fraunces and Mukta (deck/fonts), real app screenshots in deck/img, all text is HTML.
+Files: deck/index.html, deck/fonts, deck/img, deck/preview/slide-1..5.png, deck/EkBaar_Deck.pdf, docs/DECK_SPEC.md (Visual style section replaced).
+Checked: 5 pages, 1.4 MB, R1 to R14 extract, one "Wispr Flow API" mention, banned words grep clean, each slide viewed twice.
+For Sunita: nothing needed.
+Next: none.
+- 2026-11-28 09:39 IST · commit · docs: redesigned pitch deck
