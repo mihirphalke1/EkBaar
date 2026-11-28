@@ -9,7 +9,7 @@
 | 4 ASHA experience | ui-asha | DONE | 2026-11-27 | Shell, Aaj (Bolo + Flow hint, Web Speech mic, confirm sheet with quotes, read-back, safety), registers with HBNC/HBYC steppers, hi/mr/en; 8 e2e green at 390x844. C2 checked. |
 | 5 Money, ANM, reports | ui-asha, ui-anm-reports | DONE | 2026-11-28 | Paisa (unclaimed, proof camera, send to ANM, voice summary), ANM dashboard with quotes and remarks, print views with disclaimer, /about; full golden path 19/19 e2e on dev and Docker. |
 | 6 Hardening and polish | qa-verifier + owners | DONE | 2026-11-28 | QA re-check: 0 P0, 0 P1, 2 P2 open. Date-robust demo, contrast/a11y (axe clean on ASHA + about), eslint clean; VERIFY_OK 32 e2e, 350 unit. |
-| 7 README, deck, demo | docs-readme, deck-writer | IN PROGRESS | 2026-11-28 | |
+| 7 README, deck, demo | docs-readme, deck-writer | DONE | 2026-11-28 | README (13 sections, links resolve), DEPLOY, deck 5 pages text-extractable, DEMO_SCRIPT with real labels; final-check ALL CHECKS PASSED. Awaiting MIHIR CHECK C3. |
 | 8 Release | PM | TODO | | |
 
 ## Current phase

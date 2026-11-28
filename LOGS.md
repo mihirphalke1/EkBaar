@@ -348,3 +348,12 @@ Checked: pdfinfo shows 5 pages, 0.3 MB; pdftotext shows slide text and R1 to R14
 For Sunita: nothing to do.
 Next: final-check, commit.
 - 2026-11-28 09:23 IST · commit · docs: pitch deck and PDF
+
+## 2026-11-28 09:24 IST · pm · Phase 7 DONE, C3 pending
+**Did:** Verified the deck and finalised DEMO_SCRIPT.md with the real on-screen labels, the Reset step, and a warning not to tap Meena's JSY card. Filled the README clone URL.
+**How it works:** The README explains the app and runs in two commands; the 5-slide deck tells the story with real screenshots; the demo script lists each shot with exact buttons so the numbers match the rulebook on camera.
+**Files:** docs/DEMO_SCRIPT.md, README.md, docs/STATE.md
+**Checked:** pdfinfo deck/EkBaar_Deck.pdf -> 5 pages; pdftotext shows the single Wispr Flow API future-work line; bash scripts/final-check.sh -> ALL CHECKS PASSED
+**For Sunita:** Judges see her day as it really is.
+**Next:** MIHIR CHECK C3, then Phase 8 release.
+- 2026-11-28 09:24 IST · commit · docs: final demo script
