@@ -10,9 +10,10 @@ import { UnclaimedCard } from "@/components/unclaimed-card";
 import { showToast } from "@/components/toast";
 import { getDb } from "@/lib/db";
 import { sendToAnm } from "@/lib/claims";
-import { inr, speechLang } from "@/lib/i18n";
+import { inr } from "@/lib/i18n";
 import { findMissingProof, findUnclaimed, lineState } from "@/lib/rules";
-import { speak } from "@/lib/speech";
+import { speakOrNote } from "@/components/use-speak";
+import { spokenSummary } from "@/lib/speech-text";
 
 const K_NO = "ekbaar.unclaimed.no";
 const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -53,7 +54,7 @@ export default function ClaimPage() {
     pending: inr(summary.pending).replace("₹", ""),
     n: summary.missingProofCount,
   });
-  const say = () => void speak(summaryText, speechLang(lang));
+  const say = () => void speakOrNote(spokenSummary(summary, lang), lang);
 
   // "Is mahine ka claim banao" from the Bolo box lands here with ?speak=1 and reads the summary once data is ready.
   useEffect(() => {

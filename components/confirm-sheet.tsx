@@ -6,12 +6,14 @@ import { Avatar } from "@/components/avatar";
 import { useVoice } from "@/components/use-voice";
 import { extract } from "@/lib/extract";
 import { getDb, type Beneficiary } from "@/lib/db";
-import { speak, stopSpeaking } from "@/lib/speech";
+import { stopSpeaking } from "@/lib/speech";
+import { speakOrNote } from "@/components/use-speak";
+import { spokenReadBack } from "@/lib/speech-text";
 import { REFERRAL_TEXT, RECHECK_TEXT } from "@/lib/safety";
 import { speechLang, type Lang, dateShort } from "@/lib/i18n";
 import {  } from "@/lib/rules";
 import { addBeneficiary, toService, type Card } from "@/lib/visits";
-import { applyFix, benName, readBack, safetyOf, serviceLabel, serviceQuote, valueChips, type FixField } from "@/lib/card-utils";
+import { applyFix, benName, safetyOf, serviceLabel, serviceQuote, valueChips, type FixField } from "@/lib/card-utils";
 
 interface SheetProps {
   cards: Card[];
@@ -95,7 +97,7 @@ function ConfirmCard({ card, onChange, onConfirm, onDiscard }: {
   const [heard, setHeard] = useState<string | null>(null);
   const [changed, setChanged] = useState<string | null>(null);
   const sLang = speechLang(lang);
-  const text = useMemo(() => readBack(card, ben, lang), [card, ben, lang]);
+  const text = useMemo(() => spokenReadBack(card, ben, lang), [card, ben, lang]);
   const noService = toService(d.service) === null;
   const canConfirm = !!card.benId && !noService && safety.outOfRange.length === 0 && !card.editing;
 
@@ -104,9 +106,9 @@ function ConfirmCard({ card, onChange, onConfirm, onDiscard }: {
   useEffect(() => {
     if (!card.benId || spoken.current === text) return;
     spoken.current = text;
-    void speak(text, sLang);
+    void speakOrNote(text, lang);
     return () => stopSpeaking();
-  }, [text, card.benId, sLang]);
+  }, [text, card.benId, lang]);
 
   function bareFix(text2: string) {
     return extract(text2, bens, { today });
@@ -292,7 +294,7 @@ function ConfirmCard({ card, onChange, onConfirm, onDiscard }: {
             <button
               type="button"
               data-testid="replay"
-              onClick={() => void speak(text, sLang)}
+              onClick={() => void speakOrNote(text, lang)}
               className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-2 text-base font-medium"
             >
               <Volume2 className="size-5" aria-hidden />

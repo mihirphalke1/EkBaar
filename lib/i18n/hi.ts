@@ -36,6 +36,7 @@ export const hi = {
   "mic.start": "Mic dabaiye",
   "mic.stop": "Rukiye",
   "mic.listening": "Sun raha hai...",
+  "voice.none": "Is phone mein Hindi awaaz nahi hai. Settings > Google Text-to-speech mein Hindi/Marathi awaaz download karein.",
   "mic.denied": "Mic is phone par nahi chalta. Wispr Flow bubble se boliye ya keyboard se likhiye.",
   "via.mic": "Phone mic",
   "via.typed": "Wispr Flow / typed",

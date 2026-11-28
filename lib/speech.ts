@@ -124,44 +124,86 @@ export function isSpeakSupported(): boolean {
   return synth() !== null && typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance === "function";
 }
 
-function loadVoices(s: SpeechSynthesis, waitMs = 1500): Promise<SpeechSynthesisVoice[]> {
+export type VoiceLang = SpeechLang | "en";
+export type SpeakResult = { ok: true; voice: string } | { ok: false; reason: "unsupported" | "empty" | "no-voice" | "error" };
+
+let cachedVoices: SpeechSynthesisVoice[] = [];
+
+/** Android Chrome can report an empty list for a while: listen to voiceschanged and also poll. */
+function loadVoices(s: SpeechSynthesis, waitMs = 3000): Promise<SpeechSynthesisVoice[]> {
   const now = s.getVoices();
-  if (now.length) return Promise.resolve(now);
+  if (now.length) { cachedVoices = now; return Promise.resolve(now); }
   return new Promise((resolve) => {
     let done = false;
-    const finish = () => { if (done) return; done = true; s.removeEventListener?.("voiceschanged", finish); resolve(s.getVoices()); };
-    s.addEventListener?.("voiceschanged", finish);
-    setTimeout(finish, waitMs);
+    const finish = () => {
+      if (done) return;
+      done = true;
+      s.removeEventListener?.("voiceschanged", check);
+      clearInterval(poll);
+      clearTimeout(stop);
+      const v = s.getVoices();
+      if (v.length) cachedVoices = v;
+      resolve(v.length ? v : cachedVoices);
+    };
+    const check = () => { if (s.getVoices().length) finish(); };
+    s.addEventListener?.("voiceschanged", check);
+    const poll = setInterval(check, 250);
+    const stop = setTimeout(finish, waitMs);
   });
 }
 
-/** Pick a voice for the language: exact locale, then Hindi (also used for Marathi), then any same-language voice. */
-export function pickVoice(voices: SpeechSynthesisVoice[], lang: SpeechLang): SpeechSynthesisVoice | null {
-  const norm = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-").toLowerCase();
-  const find = (pred: (l: string) => boolean) => voices.find((v) => pred(norm(v))) ?? null;
-  return (
-    find((l) => l === LOCALE[lang].toLowerCase()) ??
-    (lang === "mr" ? find((l) => l.startsWith("mr")) : null) ??
-    find((l) => l === "hi-in") ??
-    find((l) => l.startsWith("hi"))
-  );
+const norm = (v: SpeechSynthesisVoice) => (v.lang ?? "").replace("_", "-").toLowerCase();
+
+function quality(v: SpeechSynthesisVoice): number {
+  let q = 0;
+  if (/google|natural|enhanced|premium/i.test(v.name ?? "")) q += 2;
+  if (v.localService === false) q += 1;
+  return q;
 }
 
-/** Read text aloud. Safe no-op when speech synthesis is missing. Resolves true if it started speaking. */
-export async function speak(text: string, lang: SpeechLang): Promise<boolean> {
+function best(list: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+  let top: SpeechSynthesisVoice | null = null;
+  for (const v of list) if (!top || quality(v) > quality(top)) top = v;
+  return top;
+}
+
+/**
+ * Pick a voice whose language matches: mr -> mr, then hi; hi -> hi; en -> en. Never returns a voice of
+ * another language (an English voice reading Devanagari sounds wrong). Among matches prefer
+ * Google / Natural / Enhanced / network voices. Null when nothing matches.
+ */
+export function pickVoice(voices: SpeechSynthesisVoice[], lang: VoiceLang): SpeechSynthesisVoice | null {
+  const prefixes = lang === "mr" ? ["mr", "hi"] : [lang];
+  for (const p of prefixes) {
+    const group = voices.filter((v) => norm(v) === p || norm(v).startsWith(p + "-"));
+    const exact = group.filter((v) => norm(v) === `${p}-in`);
+    const pick = best(exact.length ? exact : group);
+    if (pick) return pick;
+  }
+  return null;
+}
+
+/**
+ * Read text aloud. Never speaks with a voice of the wrong language: with no Hindi/Marathi voice it
+ * returns {ok:false, reason:"no-voice"} so the UI can show a short note. Safe no-op when unsupported.
+ */
+export async function speak(text: string, lang: VoiceLang): Promise<SpeakResult> {
   const s = synth();
-  if (!s || !text.trim() || typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance !== "function") return false;
+  if (!s || typeof (globalThis as { SpeechSynthesisUtterance?: unknown }).SpeechSynthesisUtterance !== "function") return { ok: false, reason: "unsupported" };
+  if (!text.trim()) return { ok: false, reason: "empty" };
   try {
     const voices = await loadVoices(s);
-    const u = new SpeechSynthesisUtterance(text);
     const voice = pickVoice(voices, lang);
-    u.lang = voice?.lang ?? "hi-IN";
-    if (voice) u.voice = voice;
+    if (!voice) return { ok: false, reason: "no-voice" };
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = 0.9;
     s.cancel();
     s.speak(u);
-    return true;
+    return { ok: true, voice: voice.name };
   } catch {
-    return false;
+    return { ok: false, reason: "error" };
   }
 }
 

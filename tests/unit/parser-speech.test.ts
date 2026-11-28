@@ -44,12 +44,46 @@ describe("listen()", () => {
 
 describe("speak()", () => {
   it("is a safe no-op when unsupported", async () => {
-    expect(await speak("namaste", "hi")).toBe(false);
+    expect(await speak("नमस्ते", "hi")).toEqual({ ok: false, reason: "unsupported" });
   });
-  it("prefers mr-IN, falls back to hi-IN", () => {
-    const v = (lang: string) => ({ lang } as SpeechSynthesisVoice);
+  it("does not speak with an English voice: no-voice", async () => {
+    const synth = { getVoices: () => [{ lang: "en-US", name: "Samantha" }], speak: vi.fn(), cancel: vi.fn(), addEventListener() {}, removeEventListener() {} };
+    vi.stubGlobal("speechSynthesis", synth);
+    vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+    expect(await speak("नमस्ते", "hi")).toEqual({ ok: false, reason: "no-voice" });
+    expect(synth.speak).not.toHaveBeenCalled();
+  });
+  it("speaks with the Hindi voice at rate 0.9", async () => {
+    const hi = { lang: "hi-IN", name: "Google हिन्दी" };
+    const synth = { getVoices: () => [{ lang: "en-US", name: "Samantha" }, hi], speak: vi.fn(), cancel: vi.fn(), addEventListener() {}, removeEventListener() {} };
+    vi.stubGlobal("speechSynthesis", synth);
+    vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+    expect((await speak("नमस्ते", "hi")).ok).toBe(true);
+    const u = synth.speak.mock.calls[0][0];
+    expect(u.voice).toBe(hi);
+    expect(u.lang).toBe("hi-IN");
+    expect(u.rate).toBe(0.9);
+  });
+});
+
+describe("pickVoice()", () => {
+  const v = (lang: string, name = "x", localService = true) => ({ lang, name, localService } as SpeechSynthesisVoice);
+  it("mr prefers mr-IN, falls back to hi, never en", () => {
     expect(pickVoice([v("en-US"), v("hi-IN"), v("mr-IN")], "mr")?.lang).toBe("mr-IN");
     expect(pickVoice([v("en-US"), v("hi-IN")], "mr")?.lang).toBe("hi-IN");
-    expect(pickVoice([v("en-US")], "hi")).toBeNull();
+    expect(pickVoice([v("en-US"), v("en-IN")], "mr")).toBeNull();
+    expect(pickVoice([v("en-US"), v("en-IN")], "hi")).toBeNull();
+  });
+  it("hi never uses a Marathi or English voice", () => {
+    expect(pickVoice([v("mr-IN"), v("en-US")], "hi")).toBeNull();
+  });
+  it("prefers Google / Natural / network voices among matches", () => {
+    const plain = v("hi-IN", "Lekha");
+    const google = v("hi-IN", "Google हिन्दी", false);
+    expect(pickVoice([plain, google], "hi")).toBe(google);
+    expect(pickVoice([plain, v("hi-IN", "Microsoft Swara Online (Natural)")], "hi")?.name).toContain("Natural");
+  });
+  it("en picks an English voice", () => {
+    expect(pickVoice([v("hi-IN"), v("en-IN")], "en")?.lang).toBe("en-IN");
   });
 });

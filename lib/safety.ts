@@ -16,6 +16,13 @@ export const REFERRAL_TEXT = {
   mr: "Hb खूप कमी आहे. लगेच ANM किंवा PHC कडे पाठवा.",
 } as const;
 
+/** The same fixed referral, written in Devanagari for the voice only (Indic voices read Latin letters with English sounds). */
+export const REFERRAL_SPOKEN = {
+  hi: "एचबी बहुत कम है। तुरंत एएनएम या पीएचसी को रेफर करें।",
+  mr: "एचबी खूप कमी आहे. लगेच एएनएम किंवा पीएचसी कडे पाठवा.",
+  en: "Hb is very low. Refer to the ANM or PHC at once.",
+} as const;
+
 export const REFERRAL_HB_BELOW = 7;
 
 export const RECHECK_TEXT = {

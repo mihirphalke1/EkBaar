@@ -357,3 +357,12 @@ Next: final-check, commit.
 **For Sunita:** Judges see her day as it really is.
 **Next:** MIHIR CHECK C3, then Phase 8 release.
 - 2026-11-28 09:24 IST · commit · docs: final demo script
+
+## 2026-11-28 09:32 IST · parser-voice · Read-back in Devanagari voices
+Did: spoken text in Devanagari (lib/speech-text.ts), strict voice picking, no-voice note.
+How it works: speak() only uses a voice of the matching language, else returns no-voice and the UI toasts voice.none.
+Files: lib/speech-text.ts, lib/speech.ts, lib/safety.ts, components/use-speak.ts, confirm-sheet, app/page, claim page, i18n, tests.
+Checked: tsc, eslint, vitest 370, verify.sh VERIFY_OK.
+For Sunita: the phone needs a Hindi or Marathi voice installed.
+Next: none.
+- 2026-11-28 09:32 IST · commit · fix: read-back in Hindi and Marathi voices

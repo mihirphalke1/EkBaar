@@ -38,6 +38,7 @@ export const en: Record<Key, string> = {
   "mic.start": "Tap the mic",
   "mic.stop": "Stop",
   "mic.listening": "Listening...",
+  "voice.none": "This phone has no Hindi or Marathi voice. In Settings > Google Text-to-speech, download a Hindi or Marathi voice.",
   "mic.denied": "The mic does not work on this phone. Speak with the Wispr Flow bubble or type on the keyboard.",
   "via.mic": "Phone mic",
   "via.typed": "Wispr Flow / typed",
