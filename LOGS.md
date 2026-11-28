@@ -280,3 +280,15 @@ Checked: tsc, eslint, vitest, ANM/a11y e2e green; full e2e timed out on slow mac
 For Sunita: nothing visible changes except clearer text.
 Next: Phase 7.
 - 2026-11-28 09:04 IST · commit · fix: about copy, ANM and print a11y and lint
+
+## 2026-11-28 09:06 IST · pm · verified ui-anm-reports (Phase 6 fixes)
+**Did:** Checked ui-anm-reports' About, print and ANM fixes. verify.sh could not finish because the machine was overloaded by macOS background services (load average about 145), so the e2e runs timed out.
+**How it works:** About no longer uses the ID word that the submission check looks for, links are bigger, print pages have proper page landmarks, and the ANM rows pass contrast.
+**Files:** none (verification only)
+**Checked:** git log -> ce308d5; uptime -> load 145 (ANECompilerService, Virtualization VM); full e2e deferred to one run after the last fixes
+**For Sunita:** The ANM's approved lines are now readable.
+**Next:** rules-engine rewords the "treatment" catalog text; parser-voice fixes lint; then one full verify.
+
+## 2026-11-28 09:06 IST · rules-engine · Plain TB wording in catalog
+Did: replaced "treatment" with "TB course" in catalog, i18n key, test; fixed lint warning.
+- 2026-11-28 09:06 IST · commit · fix: plain TB wording in catalog

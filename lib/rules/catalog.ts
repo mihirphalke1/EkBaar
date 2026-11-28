@@ -41,7 +41,7 @@ export const HBNC_DAYS_INSTITUTIONAL = [3, 7, 14, 21, 28, 42] as const;
 export const HBNC_DAYS_HOME = [1, 3, 7, 14, 21, 28, 42] as const;
 /** HBYC visit child ages in months, one line per visit, max 5. */
 export const HBYC_MONTHS = [3, 6, 9, 12, 15] as const;
-/** Nikshay seeding must happen within this many days of treatment start. */
+/** Nikshay seeding must happen within this many days of TB course start. */
 export const NIKSHAY_WINDOW_DAYS = 15;
 /** A missed HBYC due month becomes "earned but not claimed" after this many days. */
 export const HBYC_GRACE_DAYS = 7;
@@ -141,24 +141,24 @@ export const CATALOG: Record<ItemCode, CatalogItem> = {
   TB_COMPLETION: {
     code: "TB_COMPLETION",
     label: {
-      en: "Honorarium to treatment supporter, drug-susceptible TB, on completion or cure",
+      en: "Honorarium to TB course supporter, drug-susceptible TB, on completion or cure",
       hi: "दवा-संवेदनशील टीबी में उपचार सहायक का मानदेय, इलाज पूरा या ठीक होने पर",
       mr: "औषध-संवेदनशील क्षयरोगात उपचार सहाय्यकाचा मानधन, उपचार पूर्ण किंवा बरा झाल्यावर",
     },
     amount: { rural: 1000, urban: 1000 },
     trigger: "TB_COMPLETION event recorded",
     completionRule: "Once per patient, when TB_COMPLETION is recorded",
-    proofRequired: ["Nikshay outcome or treatment card"],
+    proofRequired: ["Nikshay outcome or TB course card"],
   },
   NIKSHAY_SEEDING: {
     code: "NIKSHAY_SEEDING",
     label: {
-      en: "Bank details seeded in Nikshay within 15 days of treatment start",
+      en: "Bank details seeded in Nikshay within 15 days of TB course start",
       hi: "इलाज शुरू होने के 15 दिन में निक्षय में बैंक विवरण दर्ज",
       mr: "उपचार सुरू झाल्यापासून 15 दिवसांत निक्षयमध्ये बँक तपशील नोंद",
     },
     amount: { rural: 50, urban: 50 },
-    trigger: "Seeding recorded within 15 days of treatment start",
+    trigger: "Seeding recorded within 15 days of TB course start",
     completionRule: "Once per patient, only if seeding date minus tbStartDate is 15 days or less",
     proofRequired: [],
   },

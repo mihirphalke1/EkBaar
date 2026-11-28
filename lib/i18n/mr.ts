@@ -177,7 +177,7 @@ export const mr: Record<Key, string> = {
   "proof.l.Discharge slip": "डिस्चार्ज स्लिप",
   "proof.l.HBNC format signed by ANM": "ANM ची सही असलेला HBNC फॉर्म",
   "proof.l.HBYC card": "HBYC कार्ड",
-  "proof.l.Nikshay outcome or treatment card": "निक्षय निकाल किंवा TB कोर्स कार्ड",
+  "proof.l.Nikshay outcome or TB course card": "निक्षय निकाल किंवा TB कोर्स कार्ड",
   "proof.l.Facility record": "दवाखान्याची नोंद",
   "bolo.tryThis": "असे सांगा:",
   "bolo.tryBtn": "हे वापरून पहा",

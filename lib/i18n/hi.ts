@@ -175,7 +175,7 @@ export const hi = {
   "proof.l.Discharge slip": "Discharge slip",
   "proof.l.HBNC format signed by ANM": "ANM ke sign wala HBNC format",
   "proof.l.HBYC card": "HBYC card",
-  "proof.l.Nikshay outcome or treatment card": "Nikshay result ya TB course card",
+  "proof.l.Nikshay outcome or TB course card": "Nikshay result ya TB course card",
   "proof.l.Facility record": "Aspatal ka record",
   "bolo.tryThis": "Aise boliye:",
   "bolo.tryBtn": "Ye aazmaiye",

@@ -177,7 +177,7 @@ export const en: Record<Key, string> = {
   "proof.l.Discharge slip": "Discharge slip",
   "proof.l.HBNC format signed by ANM": "HBNC format signed by ANM",
   "proof.l.HBYC card": "HBYC card",
-  "proof.l.Nikshay outcome or treatment card": "Nikshay result or TB course card",
+  "proof.l.Nikshay outcome or TB course card": "Nikshay result or TB course card",
   "proof.l.Facility record": "Facility record",
   "bolo.tryThis": "Say it like this:",
   "bolo.tryBtn": "Try this",

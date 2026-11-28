@@ -241,7 +241,7 @@ describe("NIKSHAY_SEEDING", () => {
   it("no line on day 16", () => {
     expect(deriveClaimLines([ev("t", "NIKSHAY_SEEDING", "2026-11-17")], [tb], MONTH)).toEqual([]);
   });
-  it("no line without a treatment start date", () => {
+  it("no line without a TB course start date", () => {
     expect(deriveClaimLines([ev("x", "NIKSHAY_SEEDING", "2026-11-17")], [ben("x", { category: "tb" })], MONTH)).toEqual([]);
   });
 });
