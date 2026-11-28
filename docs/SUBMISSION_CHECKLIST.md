@@ -2,7 +2,7 @@
 
 ## Automated (`bash scripts/final-check.sh`)
 - [ ] verify.sh: fresh `docker compose up` with no .env and no keys shows EkBaar on port 3000
-- [ ] No Claude/Anthropic/co-author lines anywhere in git history; one author (you)
+- [ ] No AI attribution or co-author lines in git history; one author (you)
 - [ ] .env not tracked; .env.example present
 - [ ] README explains the problem simply
 - [ ] deck/EkBaar_Deck.pdf exists, 5 pages, text extractable, < 10 MB

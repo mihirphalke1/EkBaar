@@ -15,7 +15,6 @@ We tested about ten ideas (technician ledger, tailor register, chemist H1 regist
 - Maharashtra ASHA unions: pending payments Nov 2025 to Mar 2026 (R8).
 
 ## Technical findings
-- Claude Code: project subagents in `.claude/agents`, `attribution` setting with empty strings removes co-author lines, deny rules beat allow rules, Pro limits are shared and rolling, so run agents sequentially and checkpoint state.
 - Wispr Flow app: Android floating bubble over any text field, Android 13+, needs internet, Hindi/Hinglish supported, Marathi not confirmed.
 - Wispr Flow API: exclusive access; REST `POST https://platform-api.wisprflow.ai/api/v1/dash/api`, base64 16 kHz WAV, `language` list, `context.dictionary_context` for names and rare words; billed by usage tokens; no dashboard limits (R10). Details in WISPR_FLOW.md.
 - Web Speech API: Chrome recognition is server-based by default; on-device packs exist per language; mic needs HTTPS (R12).
