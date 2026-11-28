@@ -48,7 +48,7 @@ const SIGNERS = ["Signature of ASHA", "Verified by ASHA Facilitator", "Verified 
 /** Four signature, name and date boxes that never split across pages. */
 export function Signatures({ labels = SIGNERS }: { labels?: string[] }) {
   return (
-    <div className="sigs" style={{ gridTemplateColumns: `repeat(${labels.length}, 1fr)` }} data-testid="print-signatures">
+    <div className="sigs" style={{ gridTemplateColumns: `repeat(${labels.length}, minmax(0, 1fr))` }} data-testid="print-signatures">
       {labels.map((l) => (
         <div key={l} className="sig">
           <p className="sig-label">{l}</p>

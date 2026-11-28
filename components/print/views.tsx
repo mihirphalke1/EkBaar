@@ -240,6 +240,12 @@ export function rupeesInWords(n: number): string {
 
 const STATUS_LABEL: Record<ClaimLine["status"], string> = { ready: "Not yet sent", submitted: "Sent, awaiting ANM", approved: "Approved", query: "Query" };
 
+const SERVICE_OF: Record<string, string[]> = {
+  JSY_ANC: ["ANC"], JSY_DELIVERY: ["JSY_DELIVERY"], HBNC: ["HBNC"], HBYC_VISIT: ["HBYC"],
+  FULL_IMMUNISATION: ["FULL_IMMUNISATION", "IMMUNISATION"], COMPLETE_IMMUNISATION_1_2: ["FULL_IMMUNISATION", "IMMUNISATION"],
+  TB_COMPLETION: ["TB_COMPLETION"], NIKSHAY_SEEDING: ["NIKSHAY_SEEDING"], PPIUCD_ESCORT: ["PPIUCD"],
+};
+
 export function ClaimView() {
   const { lines, proofs, bens, events, summary } = useApp();
   const order = (Object.keys(CATALOG) as ItemCode[]).filter((c) => lines.some((l) => l.itemCode === c));
@@ -255,7 +261,10 @@ export function ClaimView() {
         <tbody>
           {sorted.map((l, i) => {
             const b = bens.find((x) => x.id === l.beneficiaryId);
-            const last = events.filter((e) => l.triggerEventIds.includes(e.id)).sort(byDate).pop();
+            // Seeded lines have no trigger ids: fall back to her latest matching visit, then the line date.
+            const last = events.filter((e) => l.triggerEventIds.includes(e.id)).sort(byDate).pop()
+              ?? events.filter((e) => e.beneficiaryId === l.beneficiaryId && (SERVICE_OF[l.itemCode] ?? []).includes(e.service)).sort(byDate).pop();
+            const serviceDate = last?.date ?? (l.updatedAt ? new Date(l.updatedAt).toISOString().slice(0, 10) : undefined);
             const have = proofs.filter((p) => p.claimLineId === l.id);
             const miss = isMissingProof(l, proofs);
             return (
@@ -263,7 +272,7 @@ export function ClaimView() {
                 <td className="c">{i + 1}</td>
                 <td>{CATALOG[l.itemCode as ItemCode].label.en}</td>
                 <td>{b?.name ?? l.beneficiaryId}</td>
-                <td>{fmt(last?.date)}</td>
+                <td>{fmt(serviceDate)}</td>
                 <td>{l.proofRequired.join(", ") || "None"}: <b>{miss ? `Missing (${have.length}/${l.proofRequired.length})` : "Attached"}</b></td>
                 <td className="num">{inr(l.amount)}</td>
                 <td>{STATUS_LABEL[l.status]}{l.anmRemark ? `: ${l.anmRemark}` : ""}</td>
