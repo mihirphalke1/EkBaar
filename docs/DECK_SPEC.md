@@ -2,14 +2,12 @@
 
 The judges' system reads only the TEXT in the PDF, never images. So every key point must be real HTML text. Screenshots are a bonus for human readers only. Required coverage (from the Round 2 brief): problem and solution; who it is for and how many; third-party dependencies with cost or availability risks and what happens if they fail; launch plan. Plus references.
 
-## Visual style (redesign, 2026-11-28)
-- 1600 x 900, warm cream background `#FBF6EC` with soft saffron and teal radial gradients. Brand teal `#0B5D4B` is the hero colour, saffron `#E07A00` the accent, ink `#1C2230` for text.
-- Fonts embedded from deck/fonts (Google Fonts files): Fraunces 800 for sentence-case titles (58 to 62 px; "Say it once." 132 px; key stats 76 to 112 px), Mukta for body (18 to 20 px, small print 11.5 to 13 px).
-- Brand mark top-left on every slide: speech-wave glyph (inline SVG) plus "EkBaar एकबार". Small uppercase saffron kicker above each title, page number bottom-right.
-- White cards (radius 24, 1.5 px warm border, soft shadow); lucide-style inline SVG icons from one sprite; rounded badge chips; zebra table with teal header and a teal "fallback" chip column.
-- Phone frames are CSS (rounded 48 px, notch) showing real app screenshots from deck/img (390 x 844 at 2x, demo date 2026-11-27). Slide 1: teal rail with two phones. Slide 3: three overlapping phones (confirm card, Paisa unclaimed card, ANM verify) bleeding off the bottom.
-- Every key point is real HTML text. No emoji, no stock photos. "Sources: R3" style tags kept as small grey text.
-- Preview PNGs of each slide live in deck/preview/.
+## Visual style (redesign 2, 2026-11-28)
+- 1600 x 900, warm cream background with soft saffron and teal gradients; teal `#0B5D4B` hero, saffron `#E07A00` accent, ink `#1C2230`. Fraunces 800 for titles and big numbers, Mukta for body, fonts embedded from deck/fonts. Brand mark top-left, kicker above each title, page number bottom-right, white rounded cards, inline icon sprite.
+- Fewer, larger visuals. Screenshots are real app captures from `node scripts/capture-deck-shots.mjs` against `npx next dev -p 3100` (stop it afterwards): phone 390x844 at 3x (1170x2532), ANM 1024x768 at 3x, demo date `?demoToday=2026-11-27`, fresh data, no install card or toast. Tight crops (confirm card with "Hb 9.8" highlighted, HBNC 2 of 6, unclaimed card, ANM totals and Rekha's line with her words) are shot as clips, not shrunken full screens. PNG, shown at about 1x or larger of the CSS size so text stays sharp. Text stays text in the PDF.
+- Slide 1: one hero phone (confirm card) on a teal rail, two callout pills, before/after cards (paper vs EkBaar) under the title and the R3 quote.
+- Slide 3: 8-step chain, three aligned crops (steps 2 to 4, 5 to 6, 7 to 8), trust rules strip, proof-of-work tile (379 unit tests, 40 end-to-end tests, docker compose with no keys, PWA, offline).
+- `node scripts/preview-deck.mjs` writes deck/preview/slide-1..5.png for checking.
 
 ## Slide 1: EKBAAR: SAY IT ONCE (problem and solution)
 Top-left small: "Track: Healthcare access · Mihir Mahesh Phalke · K. J. Somaiya College of Engineering, Mumbai".

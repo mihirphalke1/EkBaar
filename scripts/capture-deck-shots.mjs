@@ -1,4 +1,4 @@
-// Retakes the app screenshots used by deck/index.html (390x844 @2x, demo date pinned, fresh data).
+// Retakes the app screenshots used by deck/index.html (390x844 @3x, ANM 1024x768 @3x, demo date pinned, fresh data).
 // Usage: node scripts/capture-deck-shots.mjs [baseUrl]   (default http://localhost:3100)
 import { chromium } from "playwright";
 import path from "node:path";
@@ -11,7 +11,7 @@ const GOLDEN = "Aaj Rekha Pawar ka chautha ANC hua, BP 110 by 70, Hb 9.8. Meena 
 const D = "demoToday=2026-11-27";
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
 const page = await ctx.newPage();
 await page.addInitScript(() => { const st = document.createElement("style"); st.textContent = "nextjs-portal{display:none!important}"; document.addEventListener("DOMContentLoaded", () => document.head.appendChild(st)); });
 const tid = (id) => page.getByTestId(id);
@@ -35,6 +35,7 @@ await tid("chip-hb").click();
 await page.waitForTimeout(400);
 await noOverlay();
 await page.screenshot({ path: out("confirm.png") });
+await page.screenshot({ path: out("confirm-card.png"), clip: { x: 0, y: 152, width: 390, height: 425 } });
 
 await tid("confirm-yes").click();
 await tid("card-name").filter({ hasText: "Meena Bhoir" }).waitFor();
@@ -49,12 +50,19 @@ const meena = tid("hbnc-row").filter({ hasText: "Meena Bhoir" });
 await meena.scrollIntoViewIfNeeded();
 await page.waitForTimeout(800);
 await page.screenshot({ path: out("hbnc.png") });
+await meena.screenshot({ path: out("hbnc-meena.png") });
 
 await tid("nav-claim").click();
 await tid("claim-page").waitFor();
 await page.waitForTimeout(1500);
 await noOverlay();
 await page.screenshot({ path: out("paisa2.png") });
+await page.addStyleTag({ content: "nav{visibility:hidden!important}" });
+await page.evaluate(() => window.scrollTo(0, 0));
+{ const bb = await tid("unclaimed-card").first().boundingBox();
+  await page.screenshot({ path: out("unclaimed.png"), clip: { x: bb.x, y: bb.y, width: bb.width, height: bb.height - 72 } }); }
+await page.addStyleTag({ content: "nav{visibility:visible!important}" });
+await tid("money-meter").first().screenshot({ path: out("meter.png") }).catch(() => {});
 
 await page.evaluate(() => window.scrollTo(0, 0));
 await tid("unclaimed-card").first().getByTestId("unclaimed-yes").click();
@@ -70,13 +78,25 @@ await page.waitForTimeout(500);
 
 await tid("role-anm").click();
 await tid("anm-page").waitFor();
-// ANM view is desktop-first: shoot it at 700 px wide, same aspect as the phone frame.
-await page.setViewportSize({ width: 700, height: 1462 });
-const line = page.locator('[data-testid="anm-line"][data-code="JSY_ANC"]').filter({ hasText: "Rekha Pawar" });
-await line.evaluate((el) => { const y = el.getBoundingClientRect().top + window.scrollY - 24; window.scrollTo(0, y); });
-await page.waitForTimeout(1200);
-await noOverlay();
-await page.screenshot({ path: out("anm-700.png") });
-
+await page.waitForTimeout(500);
+// ANM view is desktop-first: a second page in the same context (same IndexedDB), 1024x768.
+const ap = await ctx.newPage();
+await ap.setViewportSize({ width: 1024, height: 768 });
+await ap.addInitScript(() => { const st = document.createElement("style"); st.textContent = "nextjs-portal{display:none!important}"; document.addEventListener("DOMContentLoaded", () => document.head.appendChild(st)); });
+await ap.goto(`${base}/anm?${D}`);
+await ap.getByTestId("anm-page").waitFor();
+await ap.waitForTimeout(1500);
+const aline = ap.locator('[data-testid="anm-line"][data-code="JSY_ANC"]').filter({ hasText: "Rekha Pawar" });
+await aline.evaluate((el) => { window.scrollTo(0, 0); });
+await ap.waitForTimeout(800);
+await ap.screenshot({ path: out("anm.png") });
+await ap.screenshot({ path: out("anm-totals.png"), clip: { x: 296, y: 144, width: 704, height: 86 } });
+await aline.first().scrollIntoViewIfNeeded();
+await aline.first().screenshot({ path: out("anm-line.png") });
+const pr = await ctx.newPage();
+await pr.setViewportSize({ width: 1024, height: 768 });
+await pr.goto(`${base}/print/claim?${D}&o=landscape`);
+await pr.waitForTimeout(2000);
+await pr.screenshot({ path: out("print-claim.png") });
 await browser.close();
 console.log("deck shots written");
