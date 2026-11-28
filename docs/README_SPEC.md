@@ -26,4 +26,4 @@ Audience: hackathon judges skimming in 2 minutes, and anyone who wants to run it
 10. **Deploy your own**: link to docs/DEPLOY.md (Vercel and Render).
 11. **Honest limits**: prototype; ASHA and ANM views share on-device demo data; state top-ups not modelled; Marathi read-back depends on the phone's voices; Flow needs internet.
 12. **References**: numbered list R1 to R14 with links.
-13. **Team**: Mihir Mahesh Phalke (K. J. Somaiya College of Engineering, Mumbai) and Aakanksha Singh.
+13. **Team**: Mihir Mahesh Phalke and Aakanksha Singh, both K. J. Somaiya College of Engineering, Mumbai.

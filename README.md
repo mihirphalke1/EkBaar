@@ -176,5 +176,7 @@ See [docs/DEPLOY.md](docs/DEPLOY.md) for Docker, Vercel and Render. Render's fre
 
 ## Team
 
-- Mihir Mahesh Phalke, K. J. Somaiya College of Engineering, Mumbai
+- Mihir Mahesh Phalke
 - Aakanksha Singh
+
+Both from K. J. Somaiya College of Engineering (KJSCE), Mumbai.

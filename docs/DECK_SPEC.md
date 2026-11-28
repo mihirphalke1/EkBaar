@@ -10,7 +10,7 @@ The judges' system reads only the TEXT in the PDF, never images. So every key po
 - `node scripts/preview-deck.mjs` writes deck/preview/slide-1..5.png for checking.
 
 ## Slide 1: EKBAAR: SAY IT ONCE (problem and solution)
-Top-left small: "Track: Healthcare access · Team: Mihir Mahesh Phalke (K. J. Somaiya College of Engineering, Mumbai) and Aakanksha Singh"; slide 5 footer also names the team.
+Top-left small: "Track: Healthcare access · Team: Mihir Mahesh Phalke and Aakanksha Singh · K. J. Somaiya College of Engineering, Mumbai"; slide 5 footer also names the team.
 Headline pill: "**ASHA workers write one visit into five registers to get paid.** EkBaar lets her say it once, and fills the registers and her claim for her."
 Left panel (peach) "The problem":
 - "The entry of a single name has to be done in five registers." (ASHA, Maharashtra, R3)
