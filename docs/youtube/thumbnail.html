@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EkBaar thumbnail</title>
+<link rel="stylesheet" href="../../deck/fonts/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: Mukta, sans-serif; background: #FBF6EC; color: #1C2230; position: relative; }
+  .left { position: absolute; left: 64px; top: 56px; width: 700px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; background: #0B5D4B; color: #fff; font-weight: 800;
+            font-size: 26px; letter-spacing: .04em; padding: 8px 18px; border-radius: 999px; }
+  .kicker i { width: 12px; height: 12px; border-radius: 50%; background: #E07A00; display: inline-block; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 800; font-size: 150px; line-height: .92; letter-spacing: -.03em;
+       color: #0B5D4B; margin-top: 30px; }
+  h1 .dot { color: #E07A00; }
+  .sub { margin-top: 26px; font-size: 46px; font-weight: 800; line-height: 1.12; color: #1C2230; }
+  .sub b { color: #E07A00; }
+  .chips { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chips span { font-size: 26px; font-weight: 700; padding: 6px 18px; border-radius: 999px; border: 2px solid #0B5D4B; color: #0B5D4B; background: #fff; }
+  .rail { position: absolute; right: 0; top: 0; width: 470px; height: 720px; background: #0B5D4B; }
+  .phone { position: absolute; right: 70px; top: 70px; width: 400px; border-radius: 44px; background: #1C2230; padding: 14px; }
+  .phone img { display: block; width: 100%; border-radius: 32px; }
+  .money { position: absolute; right: 110px; bottom: 120px; background: #FFF3E0; border: 3px solid #E07A00; border-radius: 22px;
+           padding: 14px 22px; font-weight: 800; font-size: 34px; line-height: 1.1; color: #1C2230; }
+  .money small { display: block; font-size: 22px; font-weight: 700; color: #A15C00; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <span class="kicker"><i></i>VOICE FOR ASHA WORKERS</span>
+    <h1>Say it<br>once<span class="dot">.</span></h1>
+    <p class="sub">One visit, spoken.<br>Not written in <b>5 registers</b>.</p>
+    <div class="chips"><span>हिंदी</span><span>मराठी</span><span>Hinglish</span><span>Works offline</span></div>
+  </div>
+  <div class="rail"></div>
+  <div class="phone"><img src="../../deck/img/confirm-card.png" alt=""></div>
+  <div class="money"><small>Found for her</small>₹1,000 unclaimed</div>
+</body>
+</html>
